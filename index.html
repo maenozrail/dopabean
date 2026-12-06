@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<title>havbeen · متابعة المشروع</title>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8EFE2;color:#2B1418;font-family:'Readex Pro','Poppins',sans-serif;line-height:1.7}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#5B1F2A;color:#E8D7B5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.wm{font-family:Poppins,sans-serif;font-weight:300;font-size:22px;letter-spacing:.06em;line-height:1.2}
+.sub{font-size:13px;opacity:.85}
+.me{display:flex;align-items:center;gap:4px;background:rgba(232,215,181,.12);padding:4px;border-radius:999px}
+.me button{font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:#E8D7B5}
+.me button.on{background:#E8D7B5;color:#5B1F2A}
+.sync{font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:18px 0 0}
+.tab{font:inherit;font-size:15px;padding:8px 18px;min-height:44px;border-radius:999px;border:1px solid #E1CFAE;background:transparent;color:#5B1F2A;cursor:pointer;white-space:nowrap}
+.tab.on{background:#5B1F2A;color:#F8EFE2;border-color:#5B1F2A}
+main{display:flex;flex-direction:column;gap:22px;padding:18px 0 48px}
+h1{margin:0;font-size:25px;font-weight:500}
+h2{margin:0;font-size:20px;font-weight:500;color:#5B1F2A}
+h3{margin:0;font-size:16px;font-weight:500;color:#5B1F2A}
+.card{background:#FFFBF4;border:1px solid #EADCC2;border-radius:16px}
+.well{background:#F1E6D2;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.lbl{font-size:12px;color:#7A3B46}
+.num{font-family:Poppins,sans-serif;font-weight:500;font-size:30px;color:#5B1F2A}
+.grid{display:grid;gap:12px}
+.g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.pill{font:inherit;font-size:12px;padding:5px 12px;min-height:34px;border-radius:999px;border:1px solid #E1CFAE;background:#FFFBF4;color:#7A3B46;cursor:pointer;white-space:nowrap}
+.pill.on{background:#5B1F2A;border-color:#5B1F2A;color:#F8EFE2}
+.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:#5B1F2A;color:#F8EFE2;cursor:pointer}
+.btn:hover{background:#7A3B46}
+.btn2{font:inherit;font-size:13px;font-weight:500;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid #5B1F2A;background:transparent;color:#5B1F2A;cursor:pointer}
+.btn2:hover{background:#5B1F2A;color:#F8EFE2}
+.fld{font:inherit;font-size:15px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #D9C49C;background:#fff;color:#2B1418;width:100%}
+label.f{display:flex;flex-direction:column;gap:3px}
+.chip{font-size:12px;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.c-owner{background:#F1E3C4;color:#5B1F2A}
+.c-todo{background:#F1E3C4;color:#5B1F2A}.c-doing{background:#7A3B46;color:#F8EFE2}.c-done{background:#DDE6E3;color:#2B1418}
+.c-late{background:#F6DADA;color:#8E1F22}
+.c-dec{border:1px solid #5B1F2A;color:#5B1F2A}
+.pri{font:inherit;font-size:12px;font-weight:500;min-height:28px;padding:0 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.p1{background:#5B1F2A;color:#F8EFE2;border:1px solid #5B1F2A}.p2{background:#FFFBF4;color:#5B1F2A;border:1px solid #5B1F2A}.p3{background:#EFE2C8;color:#7A3B46;border:1px solid #EFE2C8}
+.hero{background:#5B1F2A;color:#F8EFE2;border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.hero .item{background:#FFFBF4;color:#2B1418;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.trow{display:flex;flex-wrap:wrap;gap:10px 20px;padding:14px 0;border-bottom:1px solid #EFE2C8;align-items:flex-start}
+.trow:last-child{border-bottom:0}
+.grow{flex:2 1 200px;min-width:0}
+.list>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #EFE2C8;font-size:14px}
+.split{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.split>section{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.split>aside{flex:1 1 330px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.bar{height:8px;background:#EFE2C8;border-radius:6px;overflow:hidden}.bar>div{height:100%;background:#5B1F2A;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:right;color:#7A3B46;font-size:12px;font-weight:500;padding:8px}
+td{padding:11px 8px;border-top:1px solid #EFE2C8;vertical-align:top}
+.scroll{overflow-x:auto}
+.muted{font-size:13px;color:#7A3B46}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2B1418;color:#F8EFE2;padding:10px 18px;border-radius:12px;font-size:14px;display:none;z-index:9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kcard{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;border-top:1px dashed #E1CFAE;padding-top:10px}
+#app.loading{opacity:.6}
+textarea.fld{padding:10px 12px;min-height:70px;resize:vertical;line-height:1.6}
+.notes{font-size:13px;background:#FBF4E8;border-radius:10px;padding:8px 10px;white-space:pre-wrap;line-height:1.6}
+.subs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.subs label{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer;line-height:1.5}
+.subs input{margin-top:3px;accent-color:#5B1F2A;width:16px;height:16px;flex:none}
+.subs .dn{text-decoration:line-through;color:#9C7A6E}
+.subadd{display:flex;gap:6px}.subadd .fld{min-height:34px;font-size:13px}
+.danger{border-color:#A23B3B;color:#A23B3B}.danger.on,.danger:hover{background:#A23B3B;color:#fff;border-color:#A23B3B}
+.atts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.att{font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:5px;max-width:240px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #D9C49C;background:#fff;color:#5B1F2A;cursor:pointer}
+.att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att:hover{border-color:#5B1F2A}
+.up{font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:8px;border:1px dashed #C9A66B;background:transparent;color:#7A3B46;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(43,20,24,.72);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#FFFBF4;border-radius:16px;width:min(960px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #EADCC2}
+.mname{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mbody{overflow:auto;padding:12px;background:#EFE2C8;flex:1;min-height:200px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.mbody img,.mbody canvas,.mbody video{max-width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.mbody pre{white-space:pre-wrap;background:#fff;padding:14px;border-radius:8px;width:100%;margin:0;font-size:13px}
+.mbody iframe{width:100%;height:75vh;border:0;background:#fff;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="54" height="40" viewBox="-8 -8 213 154" role="img" aria-label="havbeen"><g fill="none" stroke="#E8D7B5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V136"/><path d="M0 83A36 36 0 0 1 72 83V98A38 38 0 0 0 110 136H146A45 45 0 0 0 146 46A45 45 0 0 0 101 91"/><path d="M100 0V98"/></g></svg>
+      <div><div class="wm" dir="ltr">havbeen</div><div class="sub">متابعة المشروع · معن وأبو تيم وطارق</div></div>
+    </div>
+    <div class="row">
+      <span class="sync" id="sync">بيحمّل…</span>
+      <div class="me" id="me"></div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="tabs" aria-label="الأقسام"></nav>
+  <main id="app"><div class="muted">بيحمّل البيانات من الشيت…</div></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mname">
+  <div class="mbox">
+    <div class="mhead">
+      <div class="mname" id="mname"></div>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="btn2" data-act="dl">تحميل</button>
+        <button class="pill" data-act="close" aria-label="إغلاق">إغلاق ✕</button>
+      </div>
+    </div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<script>
+var S = { data: null, me: 'معن', tab: 'overview', phase: 'تأسيس', who: 'all', conv: null, deciding: null, editing: null };
+try { S.me = localStorage.getItem('hb_me') || 'معن'; } catch (e) {}
+
+var PRI = { 'عالية': 1, 'متوسطة': 2, 'منخفضة': 3 };
+var PRI_CLS = { 'عالية': 'p1', 'متوسطة': 'p2', 'منخفضة': 'p3' };
+var STAT = ['لازم نعملها', 'شغالين عليها', 'خلصت'];
+var STAT_CLS = { 'لازم نعملها': 'c-todo', 'شغالين عليها': 'c-doing', 'خلصت': 'c-done' };
+var DOT = { 'لازم نعملها': '#C9A66B', 'شغالين عليها': '#7A3B46', 'خلصت': '#6F8A84' };
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var TABS = [['overview','نظرة عامة'],['tasks','المهام'],['decisions','سجل القرارات'],['suppliers','الموردين والأسعار'],['expenses','المصاريف والميزانية']];
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function fmtDate(d) { if (!d) return 'بدون موعد'; var p = String(d).slice(0, 10).split('-'); return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1]; }
+function days(a, b) { return Math.round((Date.parse(String(b).slice(0, 10)) - Date.parse(String(a).slice(0, 10))) / 86400000); }
+function ago(ts) {
+  if (!ts) return '';
+  var n = days(ts, today());
+  if (n <= 0) return 'اليوم'; if (n === 1) return 'أمس'; if (n === 2) return 'قبل يومين';
+  if (n < 7) return 'قبل ' + n + ' أيام'; if (n < 14) return 'قبل أسبوع'; return fmtDate(ts);
+}
+function money(n) { return Number(n || 0).toLocaleString('en-US'); }
+function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(function () { el.style.display = 'none'; }, 2600); }
+
+/* ---------- الاتصال بالشيت ---------- */
+var API_URL = 'https://script.google.com/macros/s/AKfycbymLSKo7vLpc9ISFLjg7dHBVDNkWwyzy5wXv6OoQENrjRTkx4_SCnInA5TFUpeNppCLLQ/exec';
+var API_KEY = (function () {
+  var m = location.hash.match(/k=([A-Za-z0-9]+)/), k = m ? m[1] : '';
+  try { if (k) localStorage.setItem('hb_key', k); else k = localStorage.getItem('hb_key') || ''; } catch (e) {}
+  return k;
+})();
+function api(fn, args, ok, fail) {
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: API_KEY, fn: fn, args: args || [] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) { if (res && res.ok) ok(res.data); else fail(new Error(res && res.error || 'رد غير متوقع')); })
+    .catch(function (e) { fail(new Error('ما في اتصال: ' + (e && e.message || e))); });
+}
+function call(fn, args, msg) {
+  document.getElementById('sync').textContent = 'بيحفظ…';
+  api(fn, args, function (d) { S.data = d; document.getElementById('sync').textContent = 'محفوظ بالشيت ✓'; if (msg) toast(msg); render(); },
+    function (e) { document.getElementById('sync').textContent = 'صار خطأ بالحفظ'; toast('ما انحفظ: ' + (e && e.message || e)); load(); });
+}
+function load() {
+  api('getData', [], function (d) { S.data = d; document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); render(); },
+    function (e) { if (S.data) { document.getElementById('sync').textContent = 'ما قدرنا نحدّث'; return; } document.getElementById('app').innerHTML = '<div class="card" style="padding:16px">ما قدرنا نقرأ الشيت: ' + esc(e && e.message || e) + '</div>'; });
+}
+
+/* ---------- تجهيز البيانات ---------- */
+function prep() {
+  var t0 = today();
+  return S.data.tasks.map(function (t) {
+    var open = t.status !== 'خلصت';
+    var late = open && t.due && String(t.due).slice(0, 10) < t0;
+    var w = t.since ? days(t.since, t0) : 0;
+    return Object.assign({}, t, {
+      open: open, late: late, p: PRI[t.pri] || 2, needsDec: t.needs === 'نعم' && open,
+      dueText: late ? 'متأخرة · ' + fmtDate(t.due) : fmtDate(t.due),
+      wait: w <= 0 ? 'انطلب اليوم' : 'بانتظار القرار من ' + w + (w === 1 ? ' يوم' : (w === 2 ? ' يومين' : ' أيام'))
+    });
+  }).sort(function (a, b) { return a.p - b.p || (String(a.due || '9') < String(b.due || '9') ? -1 : 1); });
+}
+
+function priBtn(t) { return '<button class="pri ' + (PRI_CLS[t.pri] || 'p2') + '" data-act="pri" data-id="' + t.id + '" aria-label="الأولوية ' + esc(t.pri) + '، اضغط للتغيير">' + esc(t.pri || 'متوسطة') + '</button>'; }
+function chips(t, withStatus) {
+  var h = '<span class="chip c-owner">' + esc(t.owner) + '</span>';
+  if (withStatus) h += '<span class="chip ' + STAT_CLS[t.status] + '">' + esc(t.status) + '</span>';
+  h += '<span class="chip ' + (t.late ? 'c-late' : '') + '" style="' + (t.late ? '' : 'color:#7A3B46;padding:1px 0') + '">' + esc(t.dueText) + '</span>';
+  if (t.needsDec) h += '<span class="chip c-dec">قرار عند ' + esc(t.decider) + '</span>';
+  return '<div class="row" style="gap:6px">' + h + '</div>';
+}
+function decideBox(t) {
+  if (S.deciding !== String(t.id)) return '<button class="btn" data-act="deciding" data-id="' + t.id + '">تم القرار</button>';
+  return '<form data-form="decide" data-id="' + t.id + '" class="row" style="flex:1 1 100%"><label class="f" style="flex:1 1 220px"><span class="lbl">شو قرّرت؟ (اختياري)</span><input class="fld" name="answer" placeholder="مثلاً: موافق، أو جوي"></label><button class="btn" type="submit">حفظ القرار</button><button class="pill" type="button" data-act="deciding" data-id="">إلغاء</button></form>';
+}
+
+/* ---------- المرفقات ---------- */
+var CLIP = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>';
+function attsFor(type, id) { return (S.data.attachments || []).filter(function (a) { return a.refType === type && String(a.refId) === String(id); }); }
+function taskIdByTitle(title) { var t = S.data.tasks.filter(function (x) { return x.title === title; })[0]; return t ? t.id : null; }
+function attBar(type, id, withUpload, extra) {
+  var list = attsFor(type, id).concat(extra || []);
+  if (!list.length && !withUpload) return '';
+  var h = list.map(function (a) { return '<button class="att" data-act="view" data-fid="' + esc(a.fileId) + '" title="' + esc(a.name) + '">' + CLIP + '<span>' + esc(a.name) + '</span></button>'; }).join('');
+  if (withUpload) h += '<button class="up" data-act="upload" data-type="' + type + '" data-id="' + id + '">' + CLIP + 'إرفاق ملف</button>';
+  return '<div class="atts">' + h + '</div>';
+}
+var FILES = {}, CUR = null;
+function b64ToBytes(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+function pickAndUpload(type, id) {
+  var inp = document.createElement('input');
+  inp.type = 'file';
+  inp.onchange = function () {
+    var f = inp.files[0]; if (!f) return;
+    var max = (S.data.maxUploadMb || 10) * 1024 * 1024;
+    if (f.size > max) { toast('الملف أكبر من ' + (S.data.maxUploadMb || 10) + ' ميغا'); return; }
+    var r = new FileReader();
+    r.onload = function () { var b64 = String(r.result).split(',')[1] || ''; toast('بيرفع «' + f.name + '»…'); call('uploadFile', [type, id, f.name, f.type || 'application/octet-stream', b64, S.me], 'انرفع الملف'); };
+    r.onerror = function () { toast('ما قدرنا نقرأ الملف'); };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+function openViewer(fid) {
+  var a = (S.data.attachments || []).filter(function (x) { return x.fileId === fid; })[0];
+  CUR = { fid: fid, name: a ? a.name : 'ملف' };
+  document.getElementById('mname').textContent = CUR.name;
+  document.getElementById('mbody').innerHTML = '<div class="muted" style="padding:40px">بيفتح الملف…</div>';
+  document.getElementById('modal').classList.add('on');
+  if (FILES[fid]) return showFile(FILES[fid]);
+  api('getFileData', [fid], function (f) { FILES[fid] = f; if (CUR && CUR.fid === fid) showFile(f); },
+    function (e) { document.getElementById('mbody').innerHTML = '<div class="muted" style="padding:40px">ما قدرنا نفتح الملف: ' + esc(e && e.message || e) + '</div>'; });
+}
+function showFile(f) {
+  var box = document.getElementById('mbody'), m = (f.mime || '').toLowerCase(), url = 'data:' + m + ';base64,' + f.b64;
+  if (m.indexOf('image/') === 0) { box.innerHTML = '<img alt="' + esc(f.name) + '" src="' + url + '">'; }
+  else if (m === 'application/pdf') { box.innerHTML = '<div class="muted" style="padding:20px">بيجهّز الصفحات…</div>'; renderPdf(f.b64, box); }
+  else if (m.indexOf('video/') === 0) { box.innerHTML = '<video controls src="' + url + '"></video>'; }
+  else if (m.indexOf('audio/') === 0) { box.innerHTML = '<audio controls src="' + url + '"></audio>'; }
+  else if (m.indexOf('text/') === 0 || /json|csv|xml/.test(m)) { box.innerHTML = '<pre></pre>'; box.firstChild.textContent = new TextDecoder('utf-8').decode(b64ToBytes(f.b64)); }
+  else { box.innerHTML = '<iframe title="معاينة ' + esc(f.name) + '" src="https://drive.google.com/file/d/' + encodeURIComponent(CUR.fid) + '/preview"></iframe><div class="muted">إذا ما بانت المعاينة، اضغط «تحميل» فوق.</div>'; }
+}
+var pdfReady = null;
+function loadPdfJs() {
+  if (pdfReady) return pdfReady;
+  pdfReady = new Promise(function (ok, bad) {
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = function () { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(pdfjsLib); };
+    s.onerror = bad; document.head.appendChild(s);
+  });
+  return pdfReady;
+}
+function renderPdf(b64, box) {
+  loadPdfJs().then(function (lib) { return lib.getDocument({ data: b64ToBytes(b64) }).promise; }).then(function (doc) {
+    box.innerHTML = '';
+    var w = Math.min(box.clientWidth - 24, 900), chain = Promise.resolve();
+    for (var i = 1; i <= doc.numPages; i++) (function (n) {
+      chain = chain.then(function () { return doc.getPage(n); }).then(function (p) {
+        var v1 = p.getViewport({ scale: 1 }), sc = w / v1.width, dpr = window.devicePixelRatio || 1, vp = p.getViewport({ scale: sc * dpr });
+        var cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; cv.style.width = (vp.width / dpr) + 'px';
+        box.appendChild(cv); return p.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      });
+    })(i);
+  }).catch(function () { box.innerHTML = '<div class="muted" style="padding:40px">ما قدرنا نعرض الـ PDF هون. اضغط «تحميل».</div>'; });
+}
+function closeViewer() { document.getElementById('modal').classList.remove('on'); document.getElementById('mbody').innerHTML = ''; CUR = null; }
+function downloadCur() {
+  if (!CUR) return;
+  var f = FILES[CUR.fid];
+  if (!f) { toast('استنى لحتى يفتح الملف'); return; }
+  try {
+    var u = URL.createObjectURL(new Blob([b64ToBytes(f.b64)], { type: f.mime }));
+    var a = document.createElement('a'); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  } catch (e) { window.open('https://drive.google.com/uc?export=download&id=' + encodeURIComponent(CUR.fid), '_blank'); }
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && CUR) closeViewer(); });
+document.getElementById('modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeViewer(); });
+
+/* ---------- العرض ---------- */
+function render() {
+  var d = S.data; if (!d) return;
+  document.getElementById('me').innerHTML = '<span style="font-size:13px;padding:0 8px">أنا:</span>' + d.people.map(function (p) { return '<button data-act="me" data-v="' + esc(p) + '" class="' + (S.me === p ? 'on' : '') + '">' + esc(p) + '</button>'; }).join('');
+  document.getElementById('tabs').innerHTML = TABS.map(function (t) { return '<button class="tab ' + (S.tab === t[0] ? 'on' : '') + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+  var all = prep();
+  var html = '';
+  if (S.tab === 'overview' || S.tab === 'tasks') {
+    html += '<div class="row"><span class="lbl">المرحلة:</span>' + ['تأسيس', 'تشغيل'].map(function (p) {
+      var n = all.filter(function (t) { return t.phase === p && t.open; }).length;
+      return '<button class="tab ' + (S.phase === p ? 'on' : '') + '" data-act="phase" data-v="' + p + '" style="font-size:14px;min-height:40px">' + (p === 'تأسيس' ? 'تأسيس الشركة' : 'التشغيل') + ' · ' + n + '</button>';
+    }).join('') + '<span class="muted">' + (S.phase === 'تأسيس' ? 'الأولوية هلأ: تأسيس الشركة' : 'الطلبيات والتشغيل') + '</span></div>';
+  }
+  if (S.tab === 'overview') html += overview(all);
+  if (S.tab === 'tasks') html += tasksTab(all);
+  if (S.tab === 'decisions') html += decisionsTab();
+  if (S.tab === 'suppliers') html += suppliersTab();
+  if (S.tab === 'expenses') html += expensesTab();
+  document.getElementById('app').innerHTML = html;
+}
+
+function whoFilter() {
+  return '<div class="row" role="group" aria-label="حسب الشخص">' + [['all', 'الكل']].concat(S.data.people.map(function (p) { return [p, p]; })).map(function (w) {
+    return '<button class="pill ' + (S.who === w[0] ? 'on' : '') + '" data-act="who" data-v="' + esc(w[0]) + '">' + esc(w[1]) + '</button>';
+  }).join('') + '</div>';
+}
+
+function overview(all) {
+  var d = S.data;
+  var inPhase = all.filter(function (t) { return t.phase === S.phase; });
+  var open = inPhase.filter(function (t) { return t.open; });
+  var decAll = all.filter(function (t) { return t.needsDec; });
+  var myDecs = decAll.filter(function (t) { return t.decider === S.me; });
+  var myOpen = all.filter(function (t) { return t.open && t.owner === S.me && t.phase === S.phase; });
+  var h = '';
+  // المطلوب منك
+  h += '<section class="hero"><div class="row between"><h1>المطلوب منك يا ' + esc(S.me) + '</h1><span style="font-size:14px;color:#E8D7B5">' + myDecs.length + ' قرار · ' + myOpen.length + ' مهمة مفتوحة</span></div>';
+  h += myDecs.map(function (t) {
+    return '<article class="item"><div style="flex:999 1 300px;min-width:0;display:flex;flex-direction:column;gap:4px"><div class="row" style="gap:6px"><span class="chip ' + PRI_CLS[t.pri] + '">' + esc(t.pri) + '</span><span class="lbl">' + esc(t.wait) + '</span></div><div style="font-size:17px;font-weight:500;line-height:1.5">' + esc(t.q) + '</div><div class="muted">المهمة: ' + esc(t.title) + ' · ' + esc(t.dueText) + '</div>' + attBar('مهمة', t.id, true) + '</div>' + decideBox(t) + '</article>';
+  }).join('');
+  if (!myDecs.length) h += '<div style="color:#E8D7B5">ما في قرارات مطلوبة منك هلأ.</div>';
+  if (myOpen[0]) h += '<div style="font-size:14px;color:#E8D7B5;border-top:1px solid rgba(232,215,181,.25);padding-top:10px">أهم مهمة إلك هلأ: <b style="color:#F8EFE2;font-weight:500">' + esc(myOpen[0].title) + '</b> · الخطوة الجاية: ' + esc(myOpen[0].next) + '</div>';
+  h += '</section>';
+  // الأرقام السريعة
+  var k = [['مهام مفتوحة', open.length, '#5B1F2A'], ['أولوية عالية', open.filter(function (t) { return t.p === 1; }).length, '#5B1F2A'], ['بحاجة قرار', open.filter(function (t) { return t.needsDec; }).length, '#5B1F2A'], ['شغالين عليها', open.filter(function (t) { return t.status === 'شغالين عليها'; }).length, '#7A3B46'], ['متأخرة', open.filter(function (t) { return t.late; }).length, '#8E1F22']];
+  h += '<div class="grid g5">' + k.map(function (x) { return '<div class="card" style="padding:12px 18px"><div class="lbl">' + x[0] + '</div><div class="num" style="color:' + x[2] + '">' + x[1] + '</div></div>'; }).join('') + '</div>';
+  // القرارات حسب الشخص
+  h += '<section style="display:flex;flex-direction:column;gap:12px"><h2>القرارات المعلّقة، عند مين</h2><div class="grid g3">' + d.people.map(function (p) {
+    var items = decAll.filter(function (t) { return t.decider === p; });
+    return '<div class="well"><div class="row between"><h3>عند ' + esc(p) + '</h3><span class="chip" style="background:#5B1F2A;color:#F8EFE2;font-family:Poppins">' + items.length + '</span></div>' +
+      (items.length ? items.map(function (t) { return '<div class="card" style="padding:10px 12px"><div class="row" style="gap:6px"><span class="chip ' + PRI_CLS[t.pri] + '" style="font-size:11px">' + esc(t.pri) + '</span><span class="lbl" style="font-size:11px">' + esc(t.wait) + '</span></div><div style="font-size:14px;font-weight:500;line-height:1.5">' + esc(t.q) + '</div>' + attBar('مهمة', t.id, false) + '</div>'; }).join('') : '<div class="muted">ما في شي معلّق</div>') + '</div>';
+  }).join('') + '</div></section>';
+  // المهام حسب الأولوية
+  var list = open.filter(function (t) { return S.who === 'all' || t.owner === S.who; });
+  h += '<section style="display:flex;flex-direction:column;gap:12px"><div class="row between"><h2>المهام حسب الأولوية</h2>' + whoFilter() + '</div><div class="card" style="padding:2px 18px">' +
+    (list.length ? list.map(function (t) {
+      return '<div class="trow"><div style="padding-top:2px">' + priBtn(t) + '</div><div class="grow" style="display:flex;flex-direction:column;gap:4px"><div style="font-size:16px;font-weight:500">' + esc(t.title) + '</div>' + chips(t, true) + attBar('مهمة', t.id, false) + '</div><div class="grow"><div class="lbl">الخطوة الحالية</div><div style="font-size:14px">' + esc(t.now) + '</div></div><div class="grow"><div class="lbl">الخطوة الجاية</div><div style="font-size:14px;color:#5B1F2A;font-weight:500">' + esc(t.next) + '</div></div></div>';
+    }).join('') : '<div class="muted" style="padding:14px 0">ما في مهام مفتوحة هون.</div>') + '</div></section>';
+  // الأرقام + الأفكار
+  var inP = inPhase.length || 1, done = inPhase.filter(function (t) { return t.status === 'خلصت'; }).length, doing = inPhase.filter(function (t) { return t.status === 'شغالين عليها'; }).length;
+  var C = 326.7, dd = C * done / inP, dg = C * doing / inP, pct = Math.round(100 * done / inP);
+  var s = d.settings, spentPct = s.budget ? Math.round(100 * s.spent / s.budget) : 0;
+  var launchDays = s.launch ? days(today(), s.launch) : '—';
+  h += '<div class="split"><section><h2>الأرقام</h2><div class="grid g5">' +
+    '<div class="card" style="padding:14px 18px"><div class="lbl">إنجاز ' + (S.phase === 'تأسيس' ? 'التأسيس' : 'التشغيل') + '</div><div class="num" style="font-size:26px">' + pct + '%</div><div class="muted" style="font-size:12px">' + done + ' من ' + inPhase.length + ' خلصت</div></div>' +
+    '<div class="card" style="padding:14px 18px"><div class="lbl">المصروف من الدفعة ' + s.batch + '</div><div class="num" style="font-size:26px">' + spentPct + '%</div><div class="muted" style="font-size:12px">' + money(s.spent) + ' من ' + money(s.budget) + ' ر.ق</div></div>' +
+    '<div class="card" style="padding:14px 18px"><div class="lbl">للإطلاق</div><div class="num" style="font-size:26px">' + launchDays + '</div><div class="muted" style="font-size:12px">يوم لـ ' + esc(fmtDate(s.launch)) + '</div></div></div>' +
+    '<div class="grid g3"><div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap"><svg width="130" height="130" viewBox="0 0 140 140" role="img" aria-label="نسبة الإنجاز ' + pct + '%"><circle cx="70" cy="70" r="52" fill="none" stroke="#EFE2C8" stroke-width="16"/><circle cx="70" cy="70" r="52" fill="none" stroke="#6F8A84" stroke-width="16" stroke-dasharray="' + dd.toFixed(1) + ' ' + C + '" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#7A3B46" stroke-width="16" stroke-dasharray="' + dg.toFixed(1) + ' ' + C + '" stroke-dashoffset="' + (-dd).toFixed(1) + '" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-family="Poppins" font-size="24" fill="#5B1F2A">' + pct + '%</text></svg><div style="display:flex;flex-direction:column;gap:6px">' +
+    STAT.map(function (st) { return '<div class="row" style="gap:8px;font-size:13px"><span style="width:11px;height:11px;border-radius:4px;background:' + DOT[st] + '"></span>' + st + ' <span style="font-family:Poppins;color:#7A3B46">' + inPhase.filter(function (t) { return t.status === st; }).length + '</span></div>'; }).join('') + '</div></div>' +
+    '<div class="card" style="padding:16px 20px;display:flex;flex-direction:column;gap:10px"><div class="lbl">المصاريف حسب البند</div>' + expByCat() + '</div></div>' +
+    '<div class="card" style="padding:14px 20px"><div class="lbl">شو الجديد</div><div class="list">' + d.log.map(function (l) { return '<div><span>' + esc(l.text) + '</span><span class="muted" style="white-space:nowrap">' + esc(l.who) + ' · ' + esc(ago(l.when)) + '</span></div>'; }).join('') + '</div></div></section>';
+  h += '<aside><h2>أفكار للنقاش</h2><div class="well"><form data-form="idea" class="row" style="flex-wrap:nowrap"><label style="flex:1"><span class="sr">فكرة جديدة</span><input class="fld" name="text" placeholder="عندك فكرة؟ اكتبها هون…" required></label><button class="btn" type="submit" style="padding:0 16px">أضف</button></form>' +
+    d.ideas.filter(function (i) { return i.status === 'للنقاش'; }).map(ideaCard).join('') + '</div></aside></div>';
+  return h;
+}
+
+function expByCat() {
+  var m = {};
+  S.data.expenses.forEach(function (x) { m[x.cat || 'غير مصنّف'] = (m[x.cat || 'غير مصنّف'] || 0) + Number(x.amount || 0); });
+  var keys = Object.keys(m);
+  if (!keys.length) return '<div class="muted">لسا ما في مصاريف مسجّلة.</div>';
+  var max = Math.max.apply(null, keys.map(function (k) { return m[k]; })) || 1;
+  return keys.sort(function (a, b) { return m[b] - m[a]; }).map(function (k) { return '<div><div class="row between" style="font-size:13px"><span>' + esc(k) + '</span><span style="font-family:Poppins;color:#7A3B46">' + money(m[k]) + '</span></div><div class="bar"><div style="width:' + Math.round(100 * m[k] / max) + '%"></div></div></div>'; }).join('');
+}
+
+function opts(list, sel) { return list.map(function (v) { return '<option' + (v === sel ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join(''); }
+
+function ideaCard(i) {
+  var h = '<article class="card kcard"><div style="font-size:15px;font-weight:500;line-height:1.5">' + esc(i.text) + '</div><div class="lbl">اقترحها ' + esc(i.by) + ' · ' + esc(ago(i.date)) + '</div>';
+  if (S.conv !== String(i.id)) {
+    h += '<div class="row" style="gap:6px"><button class="btn2" data-act="conv" data-id="' + i.id + '">حوّلها لمهمة</button><button class="pill" data-act="drop" data-id="' + i.id + '">استبعدها</button></div>';
+  } else {
+    h += '<form data-form="conv" data-id="' + i.id + '" style="display:flex;flex-direction:column;gap:8px;border-top:1px dashed #E1CFAE;padding-top:10px"><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">' +
+      '<label class="f"><span class="lbl">الأولوية</span><select class="fld" name="pri" style="font-size:13px;padding:0 6px">' + opts(['عالية', 'متوسطة', 'منخفضة'], 'متوسطة') + '</select></label>' +
+      '<label class="f"><span class="lbl">مين يمسكها</span><select class="fld" name="owner" style="font-size:13px;padding:0 6px">' + opts(S.data.people, S.me) + '</select></label>' +
+      '<label class="f"><span class="lbl">المرحلة</span><select class="fld" name="phase" style="font-size:13px;padding:0 6px">' + opts(['تأسيس', 'تشغيل'], S.phase) + '</select></label></div>' +
+      '<div class="row" style="gap:6px"><button class="btn2" type="submit">تأكيد</button><button class="pill" type="button" data-act="conv" data-id="">إلغاء</button></div></form>';
+  }
+  return h + '</article>';
+}
+
+function tasksTab(all) {
+  var list = all.filter(function (t) { return t.phase === S.phase && (S.who === 'all' || t.owner === S.who); });
+  var h = '<div class="row between"><h2>مهام ' + (S.phase === 'تأسيس' ? 'التأسيس' : 'التشغيل') + '</h2>' + whoFilter() + '</div>';
+  h += '<form data-form="task" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
+    '<label class="f" style="flex:999 1 240px"><span class="lbl">مهمة جديدة</span><input class="fld" name="title" placeholder="شو لازم ينعمل؟" required></label>' +
+    '<label class="f" style="flex:1 1 120px"><span class="lbl">الأولوية</span><select class="fld" name="pri">' + opts(['عالية', 'متوسطة', 'منخفضة'], 'متوسطة') + '</select></label>' +
+    '<label class="f" style="flex:1 1 120px"><span class="lbl">مين ماسكها</span><select class="fld" name="owner">' + opts(S.data.people, S.me) + '</select></label>' +
+    '<label class="f" style="flex:1 1 150px"><span class="lbl">الموعد</span><input class="fld" type="date" name="due"></label>' +
+    '<button class="btn" type="submit">+ أضف</button></form>';
+  h += '<div class="grid g3">' + STAT.map(function (st) {
+    var items = list.filter(function (t) { return t.status === st; });
+    return '<div class="well"><div class="row" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:' + DOT[st] + '"></span><h3>' + st + '</h3><span class="chip" style="background:#FFFBF4;color:#7A3B46;font-family:Poppins">' + items.length + '</span></div>' + items.map(taskCard).join('') + '</div>';
+  }).join('') + '</div>';
+  return h;
+}
+
+function taskCard(t) {
+  var h = '<article class="card kcard" style="border-top:4px solid ' + DOT[t.status] + '"><div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div style="font-size:16px;font-weight:500;line-height:1.5">' + esc(t.title) + '</div>' + priBtn(t) + '</div>' + chips(t, false);
+  if (t.open) h += '<div style="font-size:13px"><span class="lbl">الحالية: </span>' + esc(t.now) + '</div><div style="font-size:13px"><span class="lbl">الجاية: </span>' + esc(t.next) + '</div>';
+  if (t.needsDec) h += '<div style="font-size:13px;color:#5B1F2A"><span class="lbl">القرار: </span>' + esc(t.q) + '</div>';
+  if (t.notes) h += '<div class="notes"><span class="lbl">ملاحظات: </span>' + esc(t.notes) + '</div>';
+  var subs = parseSubs(t.subs);
+  if (subs.length) {
+    var done = subs.filter(function (s) { return s.done; }).length;
+    h += '<div><div class="lbl" style="margin-bottom:4px">خطوات فرعية · ' + done + '/' + subs.length + '</div><ul class="subs">' + subs.map(function (s, i) {
+      return '<li><label><input type="checkbox" data-act="sub" data-id="' + t.id + '" data-v="' + i + '"' + (s.done ? ' checked' : '') + '><span class="' + (s.done ? 'dn' : '') + '">' + esc(s.text) + '</span></label></li>';
+    }).join('') + '</ul></div>';
+  }
+  h += '<form data-form="sub" data-id="' + t.id + '" class="subadd"><input class="fld" name="text" placeholder="+ خطوة فرعية" aria-label="أضف خطوة فرعية"><button class="pill" type="submit">أضف</button></form>';
+  h += attBar('مهمة', t.id, true);
+  h += '<div class="row" role="group" aria-label="غيّر الحالة" style="gap:6px">' + STAT.map(function (st) { return '<button class="pill ' + (st === t.status ? 'on' : '') + '" data-act="status" data-id="' + t.id + '" data-v="' + st + '">' + st + '</button>'; }).join('') + '<button class="pill" data-act="edit" data-id="' + (S.editing === String(t.id) ? '' : t.id) + '">' + (S.editing === String(t.id) ? 'إغلاق' : 'تعديل') + '</button></div>';
+  if (S.editing === String(t.id)) {
+    h += '<form data-form="edit" data-id="' + t.id + '" class="edit">' +
+      '<label class="f" style="grid-column:1/-1"><span class="lbl">اسم المهمة</span><input class="fld" name="title" value="' + esc(t.title) + '" required></label>' +
+      '<label class="f"><span class="lbl">الأولوية</span><select class="fld" name="pri">' + opts(['عالية', 'متوسطة', 'منخفضة'], t.pri || 'متوسطة') + '</select></label>' +
+      '<label class="f" style="grid-column:1/-1"><span class="lbl">الخطوة الحالية</span><input class="fld" name="now" value="' + esc(t.now) + '"></label>' +
+      '<label class="f" style="grid-column:1/-1"><span class="lbl">الخطوة الجاية</span><input class="fld" name="next" value="' + esc(t.next) + '"></label>' +
+      '<label class="f"><span class="lbl">الموعد</span><input class="fld" type="date" name="due" value="' + esc(String(t.due).slice(0, 10)) + '"></label>' +
+      '<label class="f"><span class="lbl">مين ماسكها</span><select class="fld" name="owner">' + opts(S.data.people, t.owner) + '</select></label>' +
+      '<label class="f"><span class="lbl">المرحلة</span><select class="fld" name="phase">' + opts(['تأسيس', 'تشغيل'], t.phase) + '</select></label>' +
+      '<label class="f"><span class="lbl">بحاجة قرار؟</span><select class="fld" name="needs">' + opts(['لا', 'نعم'], t.needs === 'نعم' ? 'نعم' : 'لا') + '</select></label>' +
+      '<label class="f"><span class="lbl">القرار عند</span><select class="fld" name="decider">' + opts([''].concat(S.data.people), t.decider) + '</select></label>' +
+      '<label class="f" style="grid-column:1/-1"><span class="lbl">شو القرار المطلوب</span><input class="fld" name="q" value="' + esc(t.q) + '"></label>' +
+      '<label class="f" style="grid-column:1/-1"><span class="lbl">ملاحظات</span><textarea class="fld" name="notes" rows="3">' + esc(t.notes) + '</textarea></label>' +
+      '<label class="f" style="grid-column:1/-1"><span class="lbl">خطوات فرعية (كل سطر خطوة)</span><textarea class="fld" name="subs" rows="4">' + esc(parseSubs(t.subs).map(function (s) { return s.text; }).join('\n')) + '</textarea></label>' +
+      '<div class="row between" style="grid-column:1/-1"><button class="btn" type="submit">حفظ</button>' +
+      (S.delAsk === String(t.id)
+        ? '<span class="row" style="gap:6px"><span class="lbl">متأكد؟ ما بترجع</span><button class="pill danger on" type="button" data-act="delyes" data-id="' + t.id + '">احذف نهائياً</button><button class="pill" type="button" data-act="del" data-id="">لا</button></span>'
+        : '<button class="pill danger" type="button" data-act="del" data-id="' + t.id + '">حذف المهمة</button>') +
+      '</div></form>';
+  }
+  h += '<div class="lbl" style="border-top:1px dashed #E1CFAE;padding-top:6px">آخر تعديل: ' + esc(ago(t.edited)) + ' · ' + esc(t.by) + '</div></article>';
+  return h;
+}
+
+function decisionsTab() {
+  return '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">سجل القرارات</h2>' + S.data.decisions.map(function (d) {
+    return '<div style="display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #EFE2C8"><div class="muted" style="font-family:Poppins">' + esc(String(d.date).slice(0, 10)) + '</div><div><div style="font-size:16px">' + esc(d.text) + '</div><div class="lbl">قرّرها: ' + esc(d.by) + (d.task ? ' · المهمة: ' + esc(d.task) : '') + '</div>' + attBar('قرار', d.id, true, d.task && taskIdByTitle(d.task) ? attsFor('مهمة', taskIdByTitle(d.task)) : []) + '</div></div>';
+  }).join('') + '</section>';
+}
+
+function suppliersTab() {
+  return '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">الموردين والأسعار</h2><div class="scroll"><table style="min-width:720px"><thead><tr><th>المورد</th><th>المنتج</th><th>السعر</th><th>أقل كمية</th><th>الحالة</th><th>ملاحظات</th><th>آخر تعديل</th></tr></thead><tbody>' +
+    S.data.suppliers.map(function (s) { return '<tr><td style="font-weight:500">' + esc(s.name) + '</td><td>' + esc(s.item) + '</td><td>' + esc(s.price || '—') + '</td><td>' + esc(s.moq || '—') + '</td><td><span class="chip c-owner">' + esc(s.status) + '</span></td><td class="muted">' + esc(s.notes) + '</td><td class="lbl">' + esc(ago(s.edited)) + ' · ' + esc(s.editor) + '</td></tr>'; }).join('') +
+    '</tbody></table></div><div class="muted" style="margin-top:10px">لتعديل الموردين والأسعار: من الشيت مباشرة، تبويب «الموردين والأسعار».</div></section>';
+}
+
+function expensesTab() {
+  var s = S.data.settings, pct = s.budget ? Math.round(100 * s.spent / s.budget) : 0;
+  return '<section class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px"><h2>المصاريف والميزانية</h2><div class="row between" style="font-size:14px"><span>الدفعة ' + s.batch + ' من التمويل</span><span style="font-family:Poppins">' + money(s.spent) + ' / ' + money(s.budget) + ' ر.ق</span></div><div class="bar" style="height:14px"><div style="width:' + Math.min(pct, 100) + '%"></div></div><div class="muted">باقي ' + money(s.budget - s.spent) + ' ر.ق</div></section>' +
+    '<form data-form="exp" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
+    '<label class="f" style="flex:1 1 150px"><span class="lbl">البند</span><input class="fld" name="cat" list="cats" placeholder="مثلاً: تأسيس وسجل" required><datalist id="cats"><option>تأسيس وسجل</option><option>طلبية الصين</option><option>الموقع والدومين</option><option>هوية وتصميم</option><option>تسويق</option><option>شحن وتخليص</option></datalist></label>' +
+    '<label class="f" style="flex:2 1 200px"><span class="lbl">الوصف</span><input class="fld" name="desc"></label>' +
+    '<label class="f" style="flex:1 1 120px"><span class="lbl">المبلغ (ر.ق)</span><input class="fld" name="amount" type="number" min="0" step="1" required></label>' +
+    '<label class="f" style="flex:1 1 140px"><span class="lbl">التاريخ</span><input class="fld" name="date" type="date" value="' + today() + '"></label>' +
+    '<label class="f" style="flex:1 1 110px"><span class="lbl">مين دفع</span><select class="fld" name="paidBy">' + opts(S.data.people, S.me) + '</select></label>' +
+    '<button class="btn" type="submit">+ سجّل</button></form>' +
+    '<section class="card" style="padding:18px 22px"><div class="scroll"><table style="min-width:600px"><thead><tr><th>التاريخ</th><th>البند</th><th>الوصف</th><th>المبلغ</th><th>مين دفع</th></tr></thead><tbody>' +
+    (S.data.expenses.length ? S.data.expenses.slice().reverse().map(function (x) { return '<tr><td style="font-family:Poppins" class="muted">' + esc(String(x.date).slice(0, 10)) + '</td><td>' + esc(x.cat) + '</td><td>' + esc(x.desc) + '</td><td style="font-family:Poppins">' + money(x.amount) + '</td><td class="lbl">' + esc(x.paidBy) + '</td></tr>'; }).join('') : '<tr><td colspan="5" class="muted">لسا ما في مصاريف مسجّلة.</td></tr>') +
+    '</tbody></table></div></section>';
+}
+
+/* ---------- الأحداث ---------- */
+function task(id) { return S.data.tasks.filter(function (t) { return String(t.id) === String(id); })[0]; }
+
+/* الخطوات الفرعية بتنحفظ بخلية وحدة: كل سطر «[x] نص» أو «[ ] نص» */
+function parseSubs(str) {
+  return String(str || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+    var m = l.match(/^\[( |x|X)\]\s*(.*)$/);
+    return m ? { done: m[1] !== ' ', text: m[2] } : { done: false, text: l };
+  }).filter(function (s) { return s.text; });
+}
+function joinSubs(list) { return list.map(function (s) { return (s.done ? '[x] ' : '[ ] ') + s.text; }).join('\n'); }
+function saveSubs(id, list) { var t = task(id); t.subs = joinSubs(list); t.edited = S.data.now; t.by = S.me; render(); call('saveTask', [id, { subs: t.subs }, S.me]); }
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-act]'); if (!b) return;
+  var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
+  if (a === 'me') { S.me = v; try { localStorage.setItem('hb_me', v); } catch (x) {} render(); }
+  else if (a === 'tab') { S.tab = v; render(); }
+  else if (a === 'phase') { S.phase = v; render(); }
+  else if (a === 'who') { S.who = v; render(); }
+  else if (a === 'conv') { S.conv = id || null; render(); }
+  else if (a === 'deciding') { S.deciding = id || null; render(); }
+  else if (a === 'edit') { S.editing = id || null; S.delAsk = null; render(); }
+  else if (a === 'del') { S.delAsk = id || null; render(); }
+  else if (a === 'delyes') { S.delAsk = null; S.editing = null; S.data.tasks = S.data.tasks.filter(function (x) { return String(x.id) !== String(id); }); render(); call('deleteTask', [id, S.me], 'انحذفت المهمة'); }
+  else if (a === 'sub') { var ls = parseSubs(task(id).subs); var i = Number(v); if (ls[i]) { ls[i].done = !ls[i].done; saveSubs(id, ls); } }
+  else if (a === 'view') { openViewer(b.getAttribute('data-fid')); }
+  else if (a === 'upload') { pickAndUpload(b.getAttribute('data-type'), id); }
+  else if (a === 'dl') { downloadCur(); }
+  else if (a === 'close') { closeViewer(); }
+  else if (a === 'drop') { call('dropIdea', [id, S.me], 'انستبعدت الفكرة'); }
+  else if (a === 'status') { var t = task(id); t.status = v; t.edited = S.data.now; t.by = S.me; render(); call('saveTask', [id, { status: v }, S.me]); }
+  else if (a === 'pri') { var t2 = task(id); var nx = { 'عالية': 'متوسطة', 'متوسطة': 'منخفضة', 'منخفضة': 'عالية' }[t2.pri] || 'عالية'; t2.pri = nx; render(); call('saveTask', [id, { pri: nx }, S.me]); }
+});
+
+document.addEventListener('submit', function (e) {
+  var f = e.target.closest('form[data-form]'); if (!f) return;
+  e.preventDefault();
+  var k = f.getAttribute('data-form'), id = f.getAttribute('data-id');
+  var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.value.trim(); });
+  if (k === 'decide') { S.deciding = null; call('decide', [id, v.answer, S.me], 'انحفظ القرار'); }
+  else if (k === 'idea') { if (v.text) call('addIdea', [v.text, S.me], 'انضافت الفكرة'); }
+  else if (k === 'conv') { S.conv = null; call('ideaToTask', [id, v, S.me], 'صارت مهمة'); }
+  else if (k === 'task') { if (v.title) { v.phase = S.phase; call('addTask', [v, S.me], 'انضافت المهمة'); } }
+  else if (k === 'edit') {
+    if (v.needs === 'نعم' && !v.decider) { toast('اختار مين عنده القرار'); return; }
+    var t = task(id);
+    if (v.needs === 'نعم' && t.needs !== 'نعم') v.since = today();
+    if (!v.title) delete v.title;
+    var old = parseSubs(t.subs);
+    v.subs = joinSubs(v.subs.split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (txt) {
+      var m = old.filter(function (s) { return s.text === txt; })[0];
+      return { text: txt, done: m ? m.done : false };
+    }));
+    S.editing = null; S.delAsk = null; call('saveTask', [id, v, S.me], 'انحفظ التعديل');
+  }
+  else if (k === 'sub') { if (v.text) { var ls2 = parseSubs(task(id).subs); ls2.push({ text: v.text, done: false }); saveSubs(id, ls2); } }
+  else if (k === 'exp') { call('addExpense', [v, S.me], 'انسجّل المصروف'); }
+});
+
+load();
+setInterval(function () {
+  if (CUR) return;
+  var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.value;
+  if (!document.hidden && !S.editing && !S.conv && !S.deciding && !typing) load();
+}, 60000);
+</script>
+</body>
+</html>
