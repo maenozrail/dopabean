@@ -58,6 +58,7 @@ label.f{display:flex;flex-direction:column;gap:3px}
 .grow{flex:2 1 200px;min-width:0}
 .list>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #EFE2C8;font-size:14px}
 .mcard{font:inherit;color:inherit;text-align:start;padding:16px 20px;display:flex;flex-direction:column;gap:4px}.mcard small{font-size:14px;font-family:'Readex Pro',sans-serif}
+.owed{background:#4F5B30;border-color:#4F5B30}.owed .lbl,.owed .muted{color:#F3E7D3}.owed .num{color:#fff}
 button.mcard{cursor:pointer}button.mcard:hover{border-color:#4F5B30}
 .split{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .split>section{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -502,16 +503,14 @@ function summary() {
     moneyCard('مجموع المبيعات', t.sales, 'مقبوض ' + money(t.got) + ' · آجل ' + money(t.due), '#4F5B30', 'sales') +
     moneyCard('مجموع المشتريات والمصاريف', t.buy, 'بضاعة ' + money(t.goods) + ' · مصاريف تانية ' + money(t.other), '#B4430F', 'expenses') +
     moneyCard(t.profit < 0 ? 'الخسارة' : 'الأرباح', t.profit, 'المبيعات ناقص المشتريات والمصاريف' + (t.toBuy ? '<br>بعد ما نشتري الناقص (~' + money(t.toBuy) + '): تقريباً ' + signed(Math.round(t.profit - t.toBuy)) : ''), t.profit < 0 ? '#8E1F22' : '#4F5B30', '') +
-    '</div>' + account(t) + stockCard() + '<div class="row"><button class="btn" data-act="tab" data-v="expenses">+ أضف مشتريات</button><button class="btn2" style="min-height:44px" data-act="tab" data-v="sales">+ أضف مبيعة</button></div>' + months() + '</section>';
+    account(t) + '</div>' + stockCard() + '<div class="row"><button class="btn" data-act="tab" data-v="expenses">+ أضف مشتريات</button><button class="btn2" style="min-height:44px" data-act="tab" data-v="sales">+ أضف مبيعة</button></div>' + months() + '</section>';
 }
-// حساب اللي بيدفع من جيبه مع الشركة: المقبوض من الزباين بيغطي اللي اندفع، والباقي دين على الشركة
+// اللي اندفع من الجيب ناقص اللي انقبض من الزباين = كم الشركة مديونة
 function account(t) {
   var by = {}; S.data.expenses.forEach(function (x) { var p = x.paidBy || 'غير محدد'; by[p] = (by[p] || 0) + (Number(x.amount) || 0); });
-  var ppl = Object.keys(by), one = ppl.length === 1;
-  return '<h2 style="margin-top:10px">حساب الشركة' + (one ? ' مع ' + esc(ppl[0]) : '') + '</h2><div class="grid g3">' +
-    moneyCard('مدفوع من ' + (one ? 'جيب ' + esc(ppl[0]) : 'جيوبنا'), t.buy, one ? 'كل المشتريات والمصاريف' : ppl.map(function (p) { return esc(p) + ' ' + money(Math.round(by[p] * 100) / 100); }).join(' · '), '#B4430F', 'expenses') +
-    moneyCard('مقبوض من الزباين', t.got, 'لسا بدنا نقبض ' + money(t.due) + ' (آجل)', '#4F5B30', 'sales') +
-    moneyCard(t.cash < 0 ? 'ناقص: الشركة مديونة' + (one ? ' لـ' + esc(ppl[0]) : '') : 'زيادة بحساب الشركة', t.cash, 'المقبوض ناقص المدفوع' + (t.due ? '<br>لما ينقبض الآجل: ' + signed(t.profit) : ''), t.cash < 0 ? '#8E1F22' : '#4F5B30', '') + '</div>';
+  var ppl = Object.keys(by), one = ppl.length === 1, owed = -t.cash;
+  return '<div class="card mcard owed"><span class="lbl">' + (owed > 0 ? 'الشركة مديونة ' + (one ? 'لـ' + esc(ppl[0]) : 'إلنا') : 'زيادة بحساب الشركة') + '</span><span class="num" style="font-size:32px">' + money(Math.abs(owed)) + ' <small>ر.ق</small></span><span class="muted">' +
+    (one ? 'دفع ' + esc(ppl[0]) + ' من جيبه ' + money(t.buy) : 'مدفوع: ' + ppl.map(function (p) { return esc(p) + ' ' + money(Math.round(by[p] * 100) / 100); }).join(' · ')) + '<br>ناقص المقبوض من الزباين ' + money(t.got) + '</span></div>';
 }
 
 /* ---------- الستوك ---------- */
@@ -727,11 +726,21 @@ document.addEventListener('submit', function (e) {
   else if (k === 'exp') { call('addExpense', [v, S.me], 'انسجّل المصروف'); }
 });
 
+// إذا نزلت نسخة جديدة من الصفحة، بتتحدّث لحالها (بس إذا ما حدا عم يكتب)
+var PAGE_VER = null;
+function checkVersion() {
+  fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+    var v = r.headers.get('last-modified'); if (!r.ok || !v) return;
+    if (!PAGE_VER) PAGE_VER = document.lastModified ? Date.parse(document.lastModified) : Date.parse(v);
+    if (Date.parse(v) > PAGE_VER + 1000) { PAGE_VER = Date.parse(v); location.replace(location.pathname + '?v=' + PAGE_VER); }
+  }).catch(function () {});
+}
+
 load();
 setInterval(function () {
   if (CUR || S.dirty) return;
   var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.value;
-  if (!document.hidden && !S.editing && !S.conv && !S.deciding && !typing) load();
+  if (!document.hidden && !S.editing && !S.conv && !S.deciding && !typing) { load(); checkVersion(); }
 }, 60000);
 </script>
 </body>
