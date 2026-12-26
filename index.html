@@ -158,26 +158,8 @@ function toast(t) { var el = document.getElementById('toast'); el.textContent = 
 
 /* ---------- الاتصال بالشيت ---------- */
 var API_URL = 'https://script.google.com/macros/s/AKfycbymLSKo7vLpc9ISFLjg7dHBVDNkWwyzy5wXv6OoQENrjRTkx4_SCnInA5TFUpeNppCLLQ/exec';
-var BAD_KEY = 'الرابط ناقص أو المفتاح غلط';
-function hashKey() { var m = location.hash.match(/k=([A-Za-z0-9]+)/); return m ? m[1] : ''; }
-function savedKey() { try { return localStorage.getItem('hb_key') || ''; } catch (e) { return ''; } }
-var API_KEY = hashKey() || savedKey();
-// المفتاح بينحفظ بس بعد ما يشتغل، عشان رابط غلط ما يخرّب جهاز شغّال
-function keepKey() { try { if (savedKey() !== API_KEY) localStorage.setItem('hb_key', API_KEY); } catch (e) {} }
-// لزق الرابط الكامل بنفس التبويب ما بيعيد تحميل الصفحة لحاله
-window.addEventListener('hashchange', function () { var k = hashKey(); if (k && k !== API_KEY) { API_KEY = k; load(); } });
-function lockCard(tried) {
-  return '<form data-form="unlock" class="card row" style="padding:18px 20px;align-items:flex-end;gap:10px;max-width:640px"><h2 style="flex:1 0 100%">' + (tried ? 'الرابط ناقص أو غلط' : 'افتح الداشبورد على هالجهاز') + '</h2>' +
-    '<div class="muted" style="flex:1 0 100%">على الجهاز اللي شغّالة عليه الداشبورد، اكبس «نسخ الرابط» فوق، وابعته لحالك. بعدها افتحه هون أو الزقه بالخانة. مرة وحدة بس لكل متصفح.</div>' +
-    '<label class="f" style="flex:1 1 240px"><span class="lbl">الرابط الكامل</span><input class="fld" name="link" type="password" autocomplete="off" dir="ltr" required></label><button class="btn" type="submit">افتح</button></form>';
-}
-function copyLink() {
-  var link = location.origin + location.pathname + '#k=' + API_KEY, done = function () { toast('انتسخ الرابط الكامل. اللي معه الرابط بيقدر يشوف ويعدّل'); };
-  function old() { var t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); if (ok) done(); else toast('المتصفح منع النسخ'); }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, old); else old();
-}
 function api(fn, args, ok, fail) {
-  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: API_KEY, fn: fn, args: args || [] }) })
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args || [] }) })
     .then(function (r) { return r.json(); })
     .then(function (res) { if (res && res.ok) ok(res.data); else fail(new Error(res && res.error || 'رد غير متوقع')); })
     .catch(function (e) { fail(new Error('ما في اتصال: ' + (e && e.message || e))); });
@@ -188,13 +170,9 @@ function call(fn, args, msg) {
     function (e) { document.getElementById('sync').textContent = 'صار خطأ بالحفظ'; toast('ما انحفظ: ' + (e && e.message || e)); load(); });
 }
 function load() {
-  api('getData', [], function (d) { keepKey(); S.data = d; document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); render(); },
+  api('getData', [], function (d) { S.data = d; document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); render(); },
     function (e) {
       if (S.data) { document.getElementById('sync').textContent = 'ما قدرنا نحدّث'; return; }
-      if (e && e.message === BAD_KEY) {
-        var old = savedKey(); if (old && old !== API_KEY) { API_KEY = old; load(); return; }
-        document.getElementById('sync').textContent = 'مقفول'; document.getElementById('app').innerHTML = lockCard(!!API_KEY); return;
-      }
       document.getElementById('app').innerHTML = '<div class="card" style="padding:16px">ما قدرنا نقرأ الشيت: ' + esc(e && e.message || e) + '</div>'; });
 }
 
@@ -313,7 +291,7 @@ document.getElementById('modal').addEventListener('click', function (e) { if (e.
 /* ---------- العرض ---------- */
 function render() {
   var d = S.data; if (!d) return;
-  document.getElementById('me').innerHTML = '<span style="font-size:13px;padding:0 8px">أنا:</span>' + d.people.map(function (p) { return '<button data-act="me" data-v="' + esc(p) + '" class="' + (S.me === p ? 'on' : '') + '">' + esc(p) + '</button>'; }).join('') + '<button data-act="copylink" title="رابط كامل بيفتح على أي جهاز">نسخ الرابط</button>';
+  document.getElementById('me').innerHTML = '<span style="font-size:13px;padding:0 8px">أنا:</span>' + d.people.map(function (p) { return '<button data-act="me" data-v="' + esc(p) + '" class="' + (S.me === p ? 'on' : '') + '">' + esc(p) + '</button>'; }).join('');
   document.getElementById('tabs').innerHTML = TABS.map(function (t) { return '<button class="tab ' + (S.tab === t[0] ? 'on' : '') + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
   var all = prep();
   var html = '';
@@ -739,7 +717,6 @@ document.addEventListener('click', function (e) {
   var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
   if (a === 'me') { S.me = v; try { localStorage.setItem('hb_me', v); } catch (x) {} render(); }
   else if (a === 'tab') { S.tab = v; S.dirty = false; S.itemEdit = null; S.rowEdit = null; render(); }
-  else if (a === 'copylink') copyLink();
   else if (a === 'rowedit') { S.rowEdit = id ? { k: v, id: id } : null; S.dirty = false; render(); var rf = document.querySelector('form[data-form=rowedit]'); if (rf) rf.scrollIntoView({ block: 'center' }); }
   else if (a === 'addprice') { S.dirty = true; b.closest('form').querySelector('[data-prices]').insertAdjacentHTML('beforeend', priceRow({ kind: 'شراء', label: '', price: '' })); }
   else if (a === 'delprice') { S.dirty = true; b.closest('[data-prow]').remove(); }
@@ -796,7 +773,6 @@ document.addEventListener('submit', function (e) {
   var k = f.getAttribute('data-form'), id = f.getAttribute('data-id');
   var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.value.trim(); });
   S.dirty = false;
-  if (k === 'unlock') { var um = v.link.match(/k=([A-Za-z0-9]+)/); API_KEY = um ? um[1] : v.link.replace(/[^A-Za-z0-9]/g, ''); document.getElementById('sync').textContent = 'بيحمّل…'; load(); return; }
   if (k === 'buy') {
     if (v.item === NEW) v.item = v.itemNew;
     if (v.supplier === NEW) v.supplier = v.supplierNew;
