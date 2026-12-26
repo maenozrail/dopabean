@@ -564,12 +564,26 @@ function stockRows() {
     return o;
   });
 }
+// أشياء ما بتدخل بحساب الناقص، فالربح بيطلع أعلى من الحقيقي
+function stockGaps() {
+  var reg = {}, out = {};
+  (S.data.items || []).forEach(function (i) { reg[i.name] = i.cat; });
+  S.data.expenses.forEach(function (x) { if (x.item && !(x.item in reg)) out['«' + x.item + '» موجود بالمشتريات ومش مسجّل بالأصناف'] = 1; });
+  (S.data.sales || []).forEach(function (x) {
+    if (x.stock && reg[x.stock] !== 'مشتريات') out['«' + x.stock + '» موجود بالمبيعات ومش مسجّل بالأصناف كمشتريات'] = 1;
+    else if (!x.stock && x.delivered === 'لسا') out['مبيعة «' + x.item + '»' + (x.client ? ' لـ ' + x.client : '') + ' لسا ما تسلّمت ومش مربوطة بصنف'] = 1;
+  });
+  stockRows().forEach(function (r) { if (r.need > 0 && !Number(r.price)) out['«' + r.name + '» لازم ينشرى ومش مسجّل إله سعر'] = 1; });
+  return Object.keys(out);
+}
 function stockCard() {
   var rows = stockRows(), n = function (v) { return '<td style="font-family:Poppins">' + money(v) + '</td>'; },
     big = function (v, c) { return '<td class="' + c + (v ? '' : ' zero') + '">' + signed(v) + '</td>'; };
   if (!rows.length) return '';
   var need = rows.filter(function (r) { return r.need > 0; });
+  var gaps = stockGaps();
   return '<h2 style="margin-top:10px">الستوك</h2>' +
+    (gaps.length ? '<div class="card" style="padding:12px 18px;background:#8F1D22;color:#fff"><b style="font-weight:500">انتبه: الناقص والأرباح مش كاملين</b>' + gaps.map(function (g) { return '<div>' + esc(g) + '</div>'; }).join('') + '</div>' : '') +
     need.map(function (r) { return '<div class="card" style="padding:12px 18px;border-color:#F2662B;background:#FDEBDD"><b style="font-weight:500">لازم نشتري ' + money(r.need) + ' ' + esc(r.name) + '</b><div class="muted">باقي نسلّم ' + money(r.wait) + ' وموجود ' + money(r.have) + (Number(r.price) ? ' · التكلفة تقريباً ' + money(Math.round(r.need * r.price)) + ' ر.ق' : '') + '</div></div>'; }).join('') +
     '<div class="card" style="padding:12px 20px"><div class="scroll"><table class="stock"><thead><tr><th>الصنف</th><th class="s-have">موجود هلأ</th><th class="s-need">لازم نشتري</th><th>انشرى</th><th>انباع</th><th>تسلّم</th><th>باقي نسلّمه</th></tr></thead><tbody>' +
     rows.map(function (r) { return '<tr><td style="font-weight:500">' + esc(r.name) + (r.adj ? '<div class="lbl">تعديل جرد ' + signed(r.adj) + '</div>' : '') + '</td>' + big(r.have, 's-have') + big(r.need, 's-need') + n(r.bought) + n(r.sold) + n(r.given) + n(r.wait) + '</tr>'; }).join('') +
