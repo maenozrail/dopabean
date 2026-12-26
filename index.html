@@ -612,6 +612,7 @@ function salesTab() {
     '<label class="f" style="flex:1 1 150px"><span class="lbl">طريقة الدفع</span><input class="fld" name="method" list="methods"><datalist id="methods"><option>كاش</option><option>فورا (تحويل بنكي)</option></datalist></label>' +
     '<label class="f" style="flex:2 1 200px"><span class="lbl">الوصف</span><input class="fld" name="desc"></label>' +
     '<button class="btn" type="submit">+ سجّل مبيعة</button><div data-chips class="row" style="flex:1 0 100%;gap:6px"></div></form>' +
+    rowEditCard('sale') +
     '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">كل المبيعات</h2><div class="scroll"><table style="min-width:760px"><thead><tr><th>التاريخ</th><th>المنتج</th><th>العميل</th><th>الكمية</th><th>المبلغ</th><th>التسليم</th><th>الدفع</th><th>الوصف</th><th></th></tr></thead><tbody>' +
     (list.length ? newest(list).map(function (x) { return '<tr>' + dateCell(x.date) + '<td style="font-weight:500">' + esc(x.item) + '</td><td>' + esc(x.client) + '</td><td style="font-family:Poppins">' + esc(x.qty) + '</td><td style="font-family:Poppins;font-weight:500">' + money(x.amount) + '</td><td>' + (x.delivered === 'لسا' ? '<span class="chip c-late">لسا</span><div><button class="btn2" style="min-height:32px" data-act="delivered" data-id="' + esc(x.id) + '">تسلّم ✓</button></div>' : '<span class="chip c-done">تسلّم</span>') + '</td><td><span class="chip ' + (x.paid === 'آجل' ? 'c-late' : 'c-done') + '">' + esc(x.paid) + '</span><div class="lbl">' + esc(dueText(x) || x.method) + '</div>' + (x.paid === 'آجل' ? '<button class="btn2" style="min-height:32px" data-act="paid" data-id="' + esc(x.id) + '">انقبض ✓</button>' : '') + '</td><td class="muted">' + esc(x.desc) + (x.notes ? '<div class="lbl">' + esc(x.notes) + '</div>' : '') + '</td>' + delBtn('delsale', x.id) + '</tr>'; }).join('') : '<tr><td colspan="9" class="muted">لسا ما في مبيعات مسجّلة.</td></tr>') +
     '</tbody></table></div></section>' +
@@ -645,7 +646,28 @@ function months() {
   if (keys.length < 2) return '';
   return '<div class="card" style="padding:16px 20px"><h3>شهر بشهر</h3><div class="scroll"><table><thead><tr><th>الشهر</th><th>المبيعات</th><th>المشتريات</th><th>الأرباح (بدون الناقص)</th></tr></thead><tbody>' + keys.map(function (k) { var r = function (n) { return Math.round(n * 100) / 100; }; return '<tr><td>' + MONTHS[Number(k.slice(5)) - 1] + ' ' + k.slice(0, 4) + '</td><td>' + money(r(m[k].s)) + '</td><td>' + money(r(m[k].b)) + '</td><td style="font-weight:500">' + signed(r(m[k].s - m[k].b)) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
 }
-function delBtn(act, id) { return '<td><button class="btn2 danger" style="min-height:32px;padding:0 10px" data-act="' + act + '" data-id="' + esc(id) + '" aria-label="حذف">حذف</button></td>'; }
+function delBtn(act, id) { return '<td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn2" style="min-height:32px;padding:0 10px" data-act="rowedit" data-v="' + (act === 'delexp' ? 'exp' : 'sale') + '" data-id="' + esc(id) + '">تعديل</button><button class="btn2 danger" style="min-height:32px;padding:0 10px" data-act="' + act + '" data-id="' + esc(id) + '" aria-label="حذف">حذف</button></div></td>'; }
+// كرت تعديل سطر مشتريات أو مبيعة
+function rowEditCard(kind) {
+  var R = S.rowEdit; if (!R || R.k !== kind) return '';
+  var x = (kind === 'exp' ? S.data.expenses : S.data.sales || []).filter(function (o) { return String(o.id) === String(R.id); })[0];
+  if (!x) return '';
+  function inp(name, label, val, type, w, extra) { return '<label class="f" style="flex:1 1 ' + (w || 130) + 'px"><span class="lbl">' + label + '</span><input class="fld" name="' + name + '" type="' + (type || 'text') + '"' + (type === 'number' ? ' min="0" step="any"' : '') + ' value="' + esc(val) + '" ' + (extra || '') + '></label>'; }
+  function sel(name, label, list, val, none) { if (val && list.indexOf(val) < 0) list = list.concat(val); return '<label class="f" style="flex:1 1 130px"><span class="lbl">' + label + '</span><select class="fld" name="' + name + '">' + (none ? '<option value="">' + none + '</option>' : '') + opts(list, val) + '</select></label>'; }
+  function d10(v) { return v ? String(v).slice(0, 10) : ''; }
+  var names = (S.data.items || []).map(function (i) { return i.name; }), h;
+  if (kind === 'exp') h = sel('item', 'الصنف', names, x.item, 'بدون صنف') +
+    inp('supplier', 'المورد', x.supplier, 'text', 150, 'list="esups"') + '<datalist id="esups">' + S.data.suppliers.filter(function (s) { return s.status === BUY_FROM; }).map(function (s) { return '<option>' + esc(s.name) + '</option>'; }).join('') + '</datalist>' +
+    inp('qty', 'العدد', x.qty, 'number', 90) + inp('price', 'سعر الوحدة', x.price, 'number', 100) + inp('amount', 'المجموع (ر.ق)', x.amount, 'number', 110, 'required') +
+    sel('cat', 'البند', CATS.concat(['مواصلات']), x.cat) + inp('date', 'التاريخ', d10(x.date), 'date', 140, 'required') + sel('paidBy', 'مين دفع', S.data.people, x.paidBy) + inp('desc', 'الوصف', x.desc, 'text', 240);
+  else h = inp('item', 'المنتج', x.item, 'text', 140, 'required') + inp('client', 'العميل', x.client, 'text', 140) +
+    inp('qty', 'الكمية', x.qty, 'number', 90) + inp('price', 'سعر الوحدة', Number(x.qty) ? Math.round(x.amount / x.qty * 100) / 100 : '', 'number', 100) + inp('amount', 'المجموع (ر.ق)', x.amount, 'number', 110, 'required') +
+    inp('date', 'التاريخ', d10(x.date), 'date', 140) + sel('paid', 'مدفوع / آجل', ['مدفوع', 'آجل'], x.paid) + inp('method', 'طريقة الدفع', x.method, 'text', 150) +
+    sel('stock', 'من أي صنف بالستوك', stockRows().map(function (r) { return r.name; }), x.stock, 'مش من الستوك') + sel('delivered', 'التسليم', ['تسلّم', 'لسا'], x.delivered || 'تسلّم') + inp('deliveredAt', 'تاريخ التسليم', d10(x.deliveredAt), 'date', 140) +
+    inp('desc', 'الوصف', x.desc, 'text', 220) + inp('notes', 'ملاحظات', x.notes, 'text', 220);
+  return '<form data-form="rowedit" data-id="' + esc(x.id) + '" class="card row" style="border-color:#F2662B;padding:14px 16px;align-items:flex-end;gap:10px"><h3 style="flex:1 0 100%">تعديل: ' + esc(x.item || x.desc) + '</h3>' + h +
+    '<button class="btn" type="submit">حفظ</button><button class="btn2" type="button" style="min-height:44px" data-act="rowedit">إلغاء</button></form>';
+}
 
 function expensesTab() {
   var s = S.data.settings, pct = s.budget ? Math.round(100 * s.spent / s.budget) : 0, list = S.data.expenses, t = totals();
@@ -658,6 +680,7 @@ function expensesTab() {
     '<label class="f" style="flex:1 1 140px"><span class="lbl">التاريخ</span><input class="fld" name="date" type="date" value="' + today() + '"></label>' +
     '<label class="f" style="flex:1 1 110px"><span class="lbl">مين دفع</span><select class="fld" name="paidBy">' + opts(S.data.people, S.me) + '</select></label>' +
     '<button class="btn" type="submit">+ سجّل</button></form></details>' +
+    rowEditCard('exp') +
     '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">كل المشتريات والمصاريف</h2><div class="scroll"><table style="min-width:600px"><thead><tr><th>التاريخ</th><th>الصنف</th><th>المورد</th><th>العدد</th><th>السعر</th><th>المجموع</th><th>مين دفع</th><th></th></tr></thead><tbody>' +
     (list.length ? newest(list).map(function (x) { return '<tr>' + dateCell(x.date) + '<td><span style="font-weight:500">' + esc(x.item || x.desc) + '</span> <span class="chip c-owner">' + esc(x.cat) + '</span>' + (x.item && x.desc ? '<div class="lbl">' + esc(x.desc) + '</div>' : '') + '</td><td>' + esc(x.supplier || '—') + '</td><td style="font-family:Poppins">' + esc(x.qty || '—') + '</td><td style="font-family:Poppins">' + (x.price ? money(x.price) : '—') + '</td><td style="font-family:Poppins;font-weight:500">' + money(x.amount) + '</td><td class="lbl">' + esc(x.paidBy) + '</td>' + delBtn('delexp', x.id) + '</tr>'; }).join('') : '<tr><td colspan="8" class="muted">لسا ما في مشتريات مسجّلة.</td></tr>') +
     '</tbody></table></div></section>' +
@@ -682,7 +705,8 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b) return;
   var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
   if (a === 'me') { S.me = v; try { localStorage.setItem('hb_me', v); } catch (x) {} render(); }
-  else if (a === 'tab') { S.tab = v; S.dirty = false; S.itemEdit = null; render(); }
+  else if (a === 'tab') { S.tab = v; S.dirty = false; S.itemEdit = null; S.rowEdit = null; render(); }
+  else if (a === 'rowedit') { S.rowEdit = id ? { k: v, id: id } : null; S.dirty = false; render(); var rf = document.querySelector('form[data-form=rowedit]'); if (rf) rf.scrollIntoView({ block: 'center' }); }
   else if (a === 'addprice') { S.dirty = true; b.closest('form').querySelector('[data-prices]').insertAdjacentHTML('beforeend', priceRow({ kind: 'شراء', label: '', price: '' })); }
   else if (a === 'delprice') { S.dirty = true; b.closest('[data-prow]').remove(); }
   else if (a === 'setprice') { var pf = b.closest('form').querySelector('[name=price]'); pf.value = v; pf.dispatchEvent(new Event('input', { bubbles: true })); }
@@ -729,7 +753,7 @@ document.addEventListener('input', function (e) {
     if (itemBy(nm)) f.querySelector('[name=stock]').value = nm;
   }
   if (k === 'sale' && (n === 'item' || n === 'stock')) f.querySelector('[data-chips]').innerHTML = priceChips(f.querySelector('[name=stock]').value, 'بيع');
-  if (k === 'sale' && (n === 'qty' || n === 'price') && Number(el.qty.value) && Number(el.price.value)) el.amount.value = Math.round(el.qty.value * el.price.value * 100) / 100;
+  if ((k === 'sale' || k === 'rowedit') && (n === 'qty' || n === 'price') && Number(el.qty.value) && Number(el.price.value)) el.amount.value = Math.round(el.qty.value * el.price.value * 100) / 100;
 });
 
 document.addEventListener('submit', function (e) {
@@ -747,6 +771,7 @@ document.addEventListener('submit', function (e) {
     S.lastBuy = { supplier: v.supplier, date: v.date, paidBy: v.paidBy };
     call('addPurchase', [v, S.me], 'انضافت المشتريات');
   }
+  else if (k === 'rowedit') { var kind = S.rowEdit.k; S.rowEdit = null; call(kind === 'exp' ? 'saveExpense' : 'saveSale', [id, v, S.me], 'انحفظ التعديل'); }
   else if (k === 'item') { call('addItem', [v, S.me], 'انضاف الصنف'); }
   else if (k === 'itemedit') { if (!v.name) { toast('اكتب اسم الصنف'); return; } v.prices = Array.prototype.map.call(f.querySelectorAll('[data-prow]'), function (r) { return { kind: r.querySelector('[data-pk]').value, label: r.querySelector('[data-pl]').value.trim(), price: r.querySelector('[data-pp]').value }; }); S.itemEdit = null; call('saveItem', [id, v, S.me], 'انحفظ التعديل'); }
   else if (k === 'count') { call('setStock', [id, v.count, S.me], 'انحفظ الجرد'); }
@@ -784,7 +809,7 @@ function checkVersion() {
 
 load();
 setInterval(function () {
-  if (CUR || S.dirty || S.itemEdit) return;
+  if (CUR || S.dirty || S.itemEdit || S.rowEdit) return;
   var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.value;
   if (!document.hidden && !S.editing && !S.conv && !S.deciding && !typing) { load(); checkVersion(); }
 }, 60000);
