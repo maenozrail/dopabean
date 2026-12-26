@@ -58,7 +58,7 @@ label.f{display:flex;flex-direction:column;gap:3px}
 .grow{flex:2 1 200px;min-width:0}
 .list>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #EFE2C8;font-size:14px}
 .mcard{font:inherit;color:inherit;text-align:start;padding:16px 20px;display:flex;flex-direction:column;gap:4px}.mcard small{font-size:14px;font-family:'Readex Pro',sans-serif}
-.owed{background:#4F5B30;border-color:#4F5B30}.owed .lbl,.owed .muted{color:#F3E7D3}.owed .num{color:#fff}
+.owed{background:#4F5B30;border-color:#4F5B30}.owed.red{background:#A3242A;border-color:#A3242A}.owed .lbl,.owed .muted{color:#F8EFE2}.owed .num{color:#fff}
 button.mcard{cursor:pointer}button.mcard:hover{border-color:#4F5B30}
 .split{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .split>section{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -509,7 +509,7 @@ function summary() {
 function account(t) {
   var by = {}; S.data.expenses.forEach(function (x) { var p = x.paidBy || 'غير محدد'; by[p] = (by[p] || 0) + (Number(x.amount) || 0); });
   var ppl = Object.keys(by), one = ppl.length === 1, owed = -t.cash;
-  return '<div class="card mcard owed"><span class="lbl">' + (owed > 0 ? 'الشركة مديونة ' + (one ? 'لـ' + esc(ppl[0]) : 'إلنا') : 'زيادة بحساب الشركة') + '</span><span class="num" style="font-size:32px">' + money(Math.abs(owed)) + ' <small>ر.ق</small></span><span class="muted">' +
+  return '<div class="card mcard owed' + (owed > 0 ? ' red' : '') + '"><span class="lbl">' + (owed > 0 ? 'الشركة مديونة ' + (one ? 'لـ' + esc(ppl[0]) : 'إلنا') : 'زيادة بحساب الشركة') + '</span><span class="num" style="font-size:32px">' + money(Math.abs(owed)) + ' <small>ر.ق</small></span><span class="muted">' +
     (one ? 'دفع ' + esc(ppl[0]) + ' من جيبه ' + money(t.buy) : 'مدفوع: ' + ppl.map(function (p) { return esc(p) + ' ' + money(Math.round(by[p] * 100) / 100); }).join(' · ')) + '<br>ناقص المقبوض من الزباين ' + money(t.got) + '</span></div>';
 }
 
