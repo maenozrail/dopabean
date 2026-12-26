@@ -158,10 +158,19 @@ function toast(t) { var el = document.getElementById('toast'); el.textContent = 
 
 /* ---------- الاتصال بالشيت ---------- */
 var API_URL = 'https://script.google.com/macros/s/AKfycbymLSKo7vLpc9ISFLjg7dHBVDNkWwyzy5wXv6OoQENrjRTkx4_SCnInA5TFUpeNppCLLQ/exec';
+// الباسورد بينحفظ على الجهاز بعد ما يشتغل
+var PASS = ''; try { PASS = localStorage.getItem('hb_pass') || ''; } catch (e) {}
+function askPass(msg) {
+  S.data = null; S.locked = true;
+  document.getElementById('me').innerHTML = ''; document.getElementById('tabs').innerHTML = ''; document.getElementById('sync').textContent = 'مقفول';
+  document.getElementById('app').innerHTML = '<form data-form="unlock" class="card row" style="padding:20px;align-items:flex-end;gap:12px;max-width:460px;margin:24px auto;width:100%"><h2 style="flex:1 0 100%">الباسورد</h2>' +
+    '<label class="f" style="flex:1 1 200px"><span class="lbl">' + esc(msg) + '</span><input class="fld" name="pass" type="password" autocomplete="current-password" autocapitalize="off" dir="ltr" required></label><button class="btn" type="submit">دخول</button></form>';
+  document.querySelector('[name=pass]').focus();
+}
 function api(fn, args, ok, fail) {
-  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args || [] }) })
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pass: PASS, fn: fn, args: args || [] }) })
     .then(function (r) { return r.json(); })
-    .then(function (res) { if (res && res.ok) ok(res.data); else fail(new Error(res && res.error || 'رد غير متوقع')); })
+    .then(function (res) { if (res && res.ok) ok(res.data); else if (res && /^PASS: /.test(res.error)) askPass(res.error.slice(6)); else fail(new Error(res && res.error || 'رد غير متوقع')); })
     .catch(function (e) { fail(new Error('ما في اتصال: ' + (e && e.message || e))); });
 }
 function call(fn, args, msg) {
@@ -170,7 +179,7 @@ function call(fn, args, msg) {
     function (e) { document.getElementById('sync').textContent = 'صار خطأ بالحفظ'; toast('ما انحفظ: ' + (e && e.message || e)); load(); });
 }
 function load() {
-  api('getData', [], function (d) { S.data = d; document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); render(); },
+  api('getData', [], function (d) { S.locked = false; try { localStorage.setItem('hb_pass', PASS); } catch (x) {} S.data = d; document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); render(); },
     function (e) {
       if (S.data) { document.getElementById('sync').textContent = 'ما قدرنا نحدّث'; return; }
       document.getElementById('app').innerHTML = '<div class="card" style="padding:16px">ما قدرنا نقرأ الشيت: ' + esc(e && e.message || e) + '</div>'; });
@@ -773,6 +782,7 @@ document.addEventListener('submit', function (e) {
   var k = f.getAttribute('data-form'), id = f.getAttribute('data-id');
   var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.value.trim(); });
   S.dirty = false;
+  if (k === 'unlock') { PASS = v.pass; document.getElementById('sync').textContent = 'بيحمّل…'; load(); return; }
   if (k === 'buy') {
     if (v.item === NEW) v.item = v.itemNew;
     if (v.supplier === NEW) v.supplier = v.supplierNew;
@@ -820,7 +830,7 @@ function checkVersion() {
 
 load();
 setInterval(function () {
-  if (CUR || S.dirty || S.itemEdit || S.rowEdit) return;
+  if (S.locked || CUR || S.dirty || S.itemEdit || S.rowEdit) return;
   var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.value;
   if (!document.hidden && !S.editing && !S.conv && !S.deciding && !typing) { load(); checkVersion(); }
 }, 60000);
