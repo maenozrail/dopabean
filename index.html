@@ -138,7 +138,7 @@ var STAT = ['لازم نعملها', 'شغالين عليها', 'خلصت'];
 var STAT_CLS = { 'لازم نعملها': 'c-todo', 'شغالين عليها': 'c-doing', 'خلصت': 'c-done' };
 var DOT = { 'لازم نعملها': '#F6B73C', 'شغالين عليها': '#F2662B', 'خلصت': '#8FA05A' };
 var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-var TABS = [['overview','الرئيسية'],['sales','المبيعات'],['expenses','المشتريات'],['tasks','المهام'],['decisions','سجل القرارات'],['suppliers','الموردين والأسعار']];
+var TABS = [['overview','الرئيسية'],['sales','المبيعات'],['expenses','المشتريات'],['items','الأصناف'],['suppliers','الموردين'],['tasks','المهام'],['decisions','سجل القرارات']];
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -305,6 +305,7 @@ function render() {
   if (S.tab === 'overview') html += overview(all);
   if (S.tab === 'tasks') html += tasksTab(all);
   if (S.tab === 'decisions') html += decisionsTab();
+  if (S.tab === 'items') html += itemsTab();
   if (S.tab === 'suppliers') html += suppliersTab();
   if (S.tab === 'sales') html += salesTab();
   if (S.tab === 'expenses') html += expensesTab();
@@ -444,9 +445,41 @@ function decisionsTab() {
 }
 
 function suppliersTab() {
-  return '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">الموردين والأسعار</h2><div class="scroll"><table style="min-width:720px"><thead><tr><th>المورد</th><th>المنتج</th><th>السعر</th><th>أقل كمية</th><th>الحالة</th><th>ملاحظات</th><th>آخر تعديل</th></tr></thead><tbody>' +
-    S.data.suppliers.map(function (s) { return '<tr><td style="font-weight:500">' + esc(s.name) + '</td><td>' + esc(s.item) + '</td><td>' + esc(s.price || '—') + '</td><td>' + esc(s.moq || '—') + '</td><td><span class="chip c-owner">' + esc(s.status) + '</span></td><td class="muted">' + esc(s.notes) + '</td><td class="lbl">' + esc(ago(s.edited)) + ' · ' + esc(s.editor) + '</td></tr>'; }).join('') +
-    '</tbody></table></div><div class="muted" style="margin-top:10px">لتعديل الموردين والأسعار: من الشيت مباشرة، تبويب «الموردين والأسعار».</div></section>';
+  var spent = {};
+  S.data.expenses.forEach(function (x) { if (x.supplier) spent[x.supplier] = (spent[x.supplier] || 0) + (Number(x.amount) || 0); });
+  var list = S.data.suppliers.slice().sort(function (a, b) { return (spent[b.name] || 0) - (spent[a.name] || 0); });
+  return '<form data-form="sup" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
+    '<label class="f" style="flex:1 1 180px"><span class="lbl">مورد جديد</span><input class="fld" name="name" placeholder="مثلاً: كارفور" required></label>' +
+    '<label class="f" style="flex:1 1 180px"><span class="lbl">شو منشتري منه</span><input class="fld" name="item"></label>' +
+    '<label class="f" style="flex:2 1 200px"><span class="lbl">ملاحظات</span><input class="fld" name="notes"></label>' +
+    '<button class="btn" type="submit">+ أضف مورد</button></form>' +
+    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">الموردين والأسعار</h2><div class="scroll"><table style="min-width:760px"><thead><tr><th>المورد</th><th>المنتج</th><th>اشترينا منه</th><th>السعر</th><th>أقل كمية</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody>' +
+    list.map(function (s) { return '<tr><td style="font-weight:500">' + esc(s.name) + '</td><td>' + esc(s.item) + '</td><td style="font-family:Poppins;font-weight:500">' + (spent[s.name] ? money(Math.round(spent[s.name] * 100) / 100) : '—') + '</td><td>' + esc(s.price || '—') + '</td><td>' + esc(s.moq || '—') + '</td><td><span class="chip ' + (s.status === BUY_FROM ? 'c-done' : 'c-owner') + '">' + esc(s.status) + '</span></td><td class="muted">' + esc(s.notes) + '</td></tr>'; }).join('') +
+    '</tbody></table></div></section>';
+}
+
+/* ---------- الأصناف ---------- */
+var BUY_FROM = 'منشتري منه', NEW = '__new__';
+var CATS = ['مشتريات', 'تغليف', 'عينات'];
+function itemBy(name) { return (S.data.items || []).filter(function (i) { return i.name === name; })[0]; }
+// آخر سعر اندفع للصنف: من نفس المورد إذا في، وإلا السعر المسجّل
+function lastPrice(item, supplier) {
+  var m = newest(S.data.expenses).filter(function (x) { return x.item === item && x.supplier === supplier && Number(x.price); })[0];
+  var i = itemBy(item);
+  return m ? m.price : (i && i.price) || '';
+}
+function itemsTab() {
+  var list = S.data.items || [];
+  return '<form data-form="item" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
+    '<label class="f" style="flex:2 1 220px"><span class="lbl">صنف جديد</span><input class="fld" name="name" placeholder="مثلاً: حليب أبو كوس 1 كغ" required></label>' +
+    '<label class="f" style="flex:1 1 130px"><span class="lbl">البند</span><select class="fld" name="cat">' + opts(CATS, CATS[0]) + '</select></label>' +
+    '<label class="f" style="flex:1 1 130px"><span class="lbl">سعر الشراء (ر.ق)</span><input class="fld" name="price" type="number" min="0" step="any"></label>' +
+    '<button class="btn" type="submit">+ أضف صنف</button></form>' +
+    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">الأصناف</h2><div class="scroll"><table style="min-width:680px"><thead><tr><th>الصنف</th><th>البند</th><th>السعر المسجّل</th><th>العدد اللي اشتريناه</th><th>متوسط السعر</th><th>المجموع</th></tr></thead><tbody>' +
+    (list.length ? list.map(function (i) {
+      var b = S.data.expenses.filter(function (x) { return x.item === i.name; }), q = b.reduce(function (n, x) { return n + (Number(x.qty) || 0); }, 0), a = sum(b);
+      return '<tr><td style="font-weight:500">' + esc(i.name) + '</td><td><span class="chip c-owner">' + esc(i.cat) + '</span></td><td><form data-form="price" data-id="' + esc(i.id) + '" class="row" style="gap:6px;flex-wrap:nowrap"><input class="fld" name="price" aria-label="سعر ' + esc(i.name) + '" type="number" min="0" step="any" value="' + esc(i.price) + '" style="width:100px;min-height:38px" required><button class="btn2" type="submit">حفظ</button></form></td><td style="font-family:Poppins">' + money(q) + '</td><td style="font-family:Poppins">' + (q ? money(Math.round(a / q * 100) / 100) : '—') + '</td><td style="font-family:Poppins;font-weight:500">' + money(a) + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="muted">لسا ما في أصناف.</td></tr>') + '</tbody></table></div></section>';
 }
 
 /* ---------- المبيعات والمشتريات والأرباح ---------- */
@@ -467,7 +500,7 @@ function summary() {
     moneyCard('مجموع المبيعات', t.sales, 'مقبوض ' + money(t.got) + ' · آجل ' + money(t.due), '#4F5B30', 'sales') +
     moneyCard('مجموع المشتريات والمصاريف', t.buy, 'بضاعة ' + money(t.goods) + ' · مصاريف تانية ' + money(t.other), '#B4430F', 'expenses') +
     moneyCard(t.profit < 0 ? 'الخسارة' : 'الأرباح', t.profit, 'المبيعات ناقص المشتريات والمصاريف' + (t.due ? '<br>من المقبوض بس (بدون الآجل): ' + signed(t.cash) : ''), t.profit < 0 ? '#8E1F22' : '#4F5B30', '') +
-    '</div></section>';
+    '</div><div class="row"><button class="btn" data-act="tab" data-v="expenses">+ أضف مشتريات</button><button class="btn2" style="min-height:44px" data-act="tab" data-v="sales">+ أضف مبيعة</button></div>' + months() + '</section>';
 }
 function bars(list, key) {
   var m = {};
@@ -485,36 +518,66 @@ function salesTab() {
   var list = S.data.sales || [], t = totals();
   return '<div class="grid g3">' + moneyCard('مجموع المبيعات', t.sales, list.length + ' عملية بيع', '#4F5B30') + moneyCard('مقبوض', t.got, 'وصل فعلياً', '#4F5B30') + moneyCard('آجل', t.due, 'لسا ما انقبض', '#B4430F') + '</div>' +
     '<form data-form="sale" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
-    '<label class="f" style="flex:1 1 150px"><span class="lbl">المنتج</span><input class="fld" name="item" list="items" placeholder="مثلاً: حليب" required><datalist id="items">' + uniq(list, 'item') + '</datalist></label>' +
+    '<label class="f" style="flex:1 1 150px"><span class="lbl">المنتج</span><input class="fld" name="item" list="items" placeholder="مثلاً: حليب" required><datalist id="items">' + uniq(list.concat((S.data.items || []).map(function (i) { return { item: i.name }; })), 'item') + '</datalist></label>' +
     '<label class="f" style="flex:1 1 150px"><span class="lbl">العميل</span><input class="fld" name="client" list="clients"><datalist id="clients">' + uniq(list, 'client') + '</datalist></label>' +
     '<label class="f" style="flex:1 1 90px"><span class="lbl">الكمية</span><input class="fld" name="qty" type="number" min="0" step="any"></label>' +
-    '<label class="f" style="flex:1 1 130px"><span class="lbl">المبلغ الكامل (ر.ق)</span><input class="fld" name="amount" type="number" min="0" step="any" required></label>' +
+    '<label class="f" style="flex:1 1 100px"><span class="lbl">سعر الوحدة</span><input class="fld" name="price" type="number" min="0" step="any"></label>' +
+    '<label class="f" style="flex:1 1 130px"><span class="lbl">المجموع (ر.ق)</span><input class="fld" name="amount" type="number" min="0" step="any" required></label>' +
     '<label class="f" style="flex:1 1 140px"><span class="lbl">التاريخ</span><input class="fld" name="date" type="date" value="' + today() + '"></label>' +
     '<label class="f" style="flex:1 1 110px"><span class="lbl">مدفوع / آجل</span><select class="fld" name="paid">' + opts(['مدفوع', 'آجل'], 'مدفوع') + '</select></label>' +
     '<label class="f" style="flex:1 1 150px"><span class="lbl">طريقة الدفع</span><input class="fld" name="method" list="methods"><datalist id="methods"><option>كاش</option><option>فورا (تحويل بنكي)</option></datalist></label>' +
     '<label class="f" style="flex:2 1 200px"><span class="lbl">الوصف</span><input class="fld" name="desc"></label>' +
     '<button class="btn" type="submit">+ سجّل مبيعة</button></form>' +
-    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">كل المبيعات</h2><div class="scroll"><table style="min-width:760px"><thead><tr><th>التاريخ</th><th>المنتج</th><th>العميل</th><th>الكمية</th><th>المبلغ</th><th>الدفع</th><th>الوصف</th></tr></thead><tbody>' +
-    (list.length ? newest(list).map(function (x) { return '<tr>' + dateCell(x.date) + '<td style="font-weight:500">' + esc(x.item) + '</td><td>' + esc(x.client) + '</td><td style="font-family:Poppins">' + esc(x.qty) + '</td><td style="font-family:Poppins;font-weight:500">' + money(x.amount) + '</td><td><span class="chip ' + (x.paid === 'آجل' ? 'c-late' : 'c-done') + '">' + esc(x.paid) + '</span><div class="lbl">' + esc(x.method) + '</div></td><td class="muted">' + esc(x.desc) + (x.notes ? '<div class="lbl">' + esc(x.notes) + '</div>' : '') + '</td></tr>'; }).join('') : '<tr><td colspan="7" class="muted">لسا ما في مبيعات مسجّلة.</td></tr>') +
+    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">كل المبيعات</h2><div class="scroll"><table style="min-width:760px"><thead><tr><th>التاريخ</th><th>المنتج</th><th>العميل</th><th>الكمية</th><th>المبلغ</th><th>الدفع</th><th>الوصف</th><th></th></tr></thead><tbody>' +
+    (list.length ? newest(list).map(function (x) { return '<tr>' + dateCell(x.date) + '<td style="font-weight:500">' + esc(x.item) + '</td><td>' + esc(x.client) + '</td><td style="font-family:Poppins">' + esc(x.qty) + '</td><td style="font-family:Poppins;font-weight:500">' + money(x.amount) + '</td><td><span class="chip ' + (x.paid === 'آجل' ? 'c-late' : 'c-done') + '">' + esc(x.paid) + '</span><div class="lbl">' + esc(x.method) + '</div>' + (x.paid === 'آجل' ? '<button class="btn2" style="min-height:32px" data-act="paid" data-id="' + esc(x.id) + '">انقبض ✓</button>' : '') + '</td><td class="muted">' + esc(x.desc) + (x.notes ? '<div class="lbl">' + esc(x.notes) + '</div>' : '') + '</td>' + delBtn('delsale', x.id) + '</tr>'; }).join('') : '<tr><td colspan="8" class="muted">لسا ما في مبيعات مسجّلة.</td></tr>') +
     '</tbody></table></div></section>' +
     '<div class="grid g3">' + barCard('حسب المنتج', list, 'item') + barCard('حسب العميل', list, 'client') + '</div>';
 }
 function uniq(list, key) { var seen = {}; return list.map(function (x) { return x[key]; }).filter(function (v) { if (!v || seen[v]) return false; seen[v] = 1; return true; }).map(function (v) { return '<option>' + esc(v) + '</option>'; }).join(''); }
 
+function buyForm() {
+  var L = S.lastBuy || {}, sups = S.data.suppliers.filter(function (x) { return x.status === BUY_FROM; }).map(function (x) { return x.name; });
+  function pick(name, label, list, sel, add) {
+    return '<label class="f" style="flex:2 1 190px"><span class="lbl">' + label + '</span><select class="fld" name="' + name + '" data-buy="' + name + '"' + (name === 'item' ? ' required' : '') + '><option value="">اختار…</option>' + opts(list, sel) + '<option value="' + NEW + '">+ ' + add + '</option></select>' +
+      '<input class="fld" name="' + name + 'New" placeholder="اكتب اسم ' + add + '" aria-label="' + add + '" style="display:none"></label>';
+  }
+  return '<form data-form="buy" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px"><h3 style="flex:1 0 100%">أضف مشتريات</h3>' +
+    pick('item', 'الصنف', (S.data.items || []).map(function (x) { return x.name; }), '', 'صنف جديد') +
+    pick('supplier', 'المورد', sups, L.supplier, 'مورد جديد') +
+    '<label class="f" style="flex:1 1 90px"><span class="lbl">العدد</span><input class="fld" name="qty" type="number" min="0" step="any" required></label>' +
+    '<label class="f" style="flex:1 1 100px"><span class="lbl">سعر الوحدة</span><input class="fld" name="price" type="number" min="0" step="any" required></label>' +
+    '<div class="f" style="flex:1 1 120px"><span class="lbl">المجموع (ر.ق)</span><output data-total class="num" style="display:block;font-size:24px;min-height:44px">0</output></div>' +
+    '<label class="f" style="flex:1 1 110px"><span class="lbl">البند</span><select class="fld" name="cat">' + opts(CATS, CATS[0]) + '</select></label>' +
+    '<label class="f" style="flex:1 1 140px"><span class="lbl">التاريخ</span><input class="fld" name="date" type="date" value="' + (L.date || today()) + '"></label>' +
+    '<label class="f" style="flex:1 1 110px"><span class="lbl">مين دفع</span><select class="fld" name="paidBy">' + opts(S.data.people, L.paidBy || S.me) + '</select></label>' +
+    '<label class="f" style="flex:2 1 160px"><span class="lbl">ملاحظة (اختياري)</span><input class="fld" name="desc"></label>' +
+    '<button class="btn" type="submit">+ أضف</button></form>';
+}
+function months() {
+  var m = {};
+  function add(list, k) { list.forEach(function (x) { if (!x.date) return; var d = String(x.date).slice(0, 7); m[d] = m[d] || { s: 0, b: 0 }; m[d][k] += Number(x.amount) || 0; }); }
+  add(S.data.sales || [], 's'); add(S.data.expenses, 'b');
+  var keys = Object.keys(m).sort().reverse();
+  if (keys.length < 2) return '';
+  return '<div class="card" style="padding:16px 20px"><h3>شهر بشهر</h3><div class="scroll"><table><thead><tr><th>الشهر</th><th>المبيعات</th><th>المشتريات</th><th>الأرباح</th></tr></thead><tbody>' + keys.map(function (k) { var r = function (n) { return Math.round(n * 100) / 100; }; return '<tr><td>' + MONTHS[Number(k.slice(5)) - 1] + ' ' + k.slice(0, 4) + '</td><td>' + money(r(m[k].s)) + '</td><td>' + money(r(m[k].b)) + '</td><td style="font-weight:500">' + signed(r(m[k].s - m[k].b)) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+}
+function delBtn(act, id) { return '<td><button class="btn2 danger" style="min-height:32px;padding:0 10px" data-act="' + act + '" data-id="' + esc(id) + '" aria-label="حذف">حذف</button></td>'; }
+
 function expensesTab() {
   var s = S.data.settings, pct = s.budget ? Math.round(100 * s.spent / s.budget) : 0, list = S.data.expenses, t = totals();
   return '<div class="grid g3">' + moneyCard('مجموع المشتريات والمصاريف', t.buy, list.length + ' عملية', '#B4430F') + moneyCard('مشتريات البضاعة', t.goods, 'بند «مشتريات»', '#4F5B30') + moneyCard('مصاريف تانية', t.other, 'تغليف، مواصلات، عينات وغيرها', '#4F5B30') + '</div>' +
-    '<form data-form="exp" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
-    '<label class="f" style="flex:1 1 150px"><span class="lbl">البند</span><input class="fld" name="cat" list="cats" placeholder="مثلاً: مشتريات" required><datalist id="cats"><option>مشتريات</option><option>تغليف</option><option>مواصلات</option><option>عينات</option><option>تأسيس وسجل</option><option>طلبية الصين</option><option>الموقع والدومين</option><option>هوية وتصميم</option><option>تسويق</option><option>شحن وتخليص</option></datalist></label>' +
+    buyForm() +
+    '<details class="card" style="padding:12px 16px"><summary style="cursor:pointer;color:#4F5B30;font-weight:500">+ مصروف تاني بدون صنف (مواصلات، تأسيس، تسويق…)</summary><form data-form="exp" class="row" style="padding-top:12px;align-items:flex-end;gap:10px">' +
+    '<label class="f" style="flex:1 1 150px"><span class="lbl">البند</span><input class="fld" name="cat" list="cats" placeholder="مثلاً: مواصلات" required><datalist id="cats"><option>مواصلات</option><option>تغليف</option><option>عينات</option><option>تأسيس وسجل</option><option>طلبية الصين</option><option>الموقع والدومين</option><option>هوية وتصميم</option><option>تسويق</option><option>شحن وتخليص</option></datalist></label>' +
     '<label class="f" style="flex:2 1 200px"><span class="lbl">الوصف</span><input class="fld" name="desc"></label>' +
     '<label class="f" style="flex:1 1 120px"><span class="lbl">المبلغ (ر.ق)</span><input class="fld" name="amount" type="number" min="0" step="any" required></label>' +
     '<label class="f" style="flex:1 1 140px"><span class="lbl">التاريخ</span><input class="fld" name="date" type="date" value="' + today() + '"></label>' +
     '<label class="f" style="flex:1 1 110px"><span class="lbl">مين دفع</span><select class="fld" name="paidBy">' + opts(S.data.people, S.me) + '</select></label>' +
-    '<button class="btn" type="submit">+ سجّل</button></form>' +
-    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">كل المشتريات والمصاريف</h2><div class="scroll"><table style="min-width:600px"><thead><tr><th>التاريخ</th><th>البند</th><th>الوصف</th><th>المبلغ</th><th>مين دفع</th></tr></thead><tbody>' +
-    (list.length ? newest(list).map(function (x) { return '<tr>' + dateCell(x.date) + '<td><span class="chip c-owner">' + esc(x.cat) + '</span></td><td>' + esc(x.desc) + '</td><td style="font-family:Poppins;font-weight:500">' + money(x.amount) + '</td><td class="lbl">' + esc(x.paidBy) + '</td></tr>'; }).join('') : '<tr><td colspan="5" class="muted">لسا ما في مشتريات مسجّلة.</td></tr>') +
+    '<button class="btn" type="submit">+ سجّل</button></form></details>' +
+    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">كل المشتريات والمصاريف</h2><div class="scroll"><table style="min-width:600px"><thead><tr><th>التاريخ</th><th>الصنف</th><th>المورد</th><th>العدد</th><th>السعر</th><th>المجموع</th><th>مين دفع</th><th></th></tr></thead><tbody>' +
+    (list.length ? newest(list).map(function (x) { return '<tr>' + dateCell(x.date) + '<td><span style="font-weight:500">' + esc(x.item || x.desc) + '</span> <span class="chip c-owner">' + esc(x.cat) + '</span>' + (x.item && x.desc ? '<div class="lbl">' + esc(x.desc) + '</div>' : '') + '</td><td>' + esc(x.supplier || '—') + '</td><td style="font-family:Poppins">' + esc(x.qty || '—') + '</td><td style="font-family:Poppins">' + (x.price ? money(x.price) : '—') + '</td><td style="font-family:Poppins;font-weight:500">' + money(x.amount) + '</td><td class="lbl">' + esc(x.paidBy) + '</td>' + delBtn('delexp', x.id) + '</tr>'; }).join('') : '<tr><td colspan="8" class="muted">لسا ما في مشتريات مسجّلة.</td></tr>') +
     '</tbody></table></div></section>' +
-    '<div class="grid g3">' + barCard('حسب البند', list, 'cat') +
+    '<div class="grid g3">' + barCard('حسب المورد', list.filter(function (x) { return x.supplier; }), 'supplier') + barCard('حسب الصنف', list.filter(function (x) { return x.item; }), 'item') + barCard('حسب البند', list, 'cat') +
     '<div class="card" style="padding:16px 20px;display:flex;flex-direction:column;gap:10px"><h3>ميزانية الدفعة ' + s.batch + '</h3><div class="row between" style="font-size:14px"><span>المصروف منها</span><span style="font-family:Poppins">' + money(s.spent) + ' / ' + money(s.budget) + ' ر.ق</span></div><div class="bar" style="height:14px"><div style="width:' + Math.min(pct, 100) + '%"></div></div><div class="muted">باقي ' + money(s.budget - s.spent) + ' ر.ق</div></div></div>';
 }
 
@@ -535,7 +598,10 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b) return;
   var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
   if (a === 'me') { S.me = v; try { localStorage.setItem('hb_me', v); } catch (x) {} render(); }
-  else if (a === 'tab') { S.tab = v; render(); }
+  else if (a === 'tab') { S.tab = v; S.dirty = false; render(); }
+  else if (a === 'paid') { if (confirm('المبلغ انقبض كامل؟')) call('markPaid', [id, S.me], 'صار مقبوض'); }
+  else if (a === 'delexp') { if (confirm('تحذف هالسطر من المشتريات؟')) call('deleteExpense', [id, S.me], 'انحذف'); }
+  else if (a === 'delsale') { if (confirm('تحذف هالمبيعة؟')) call('deleteSale', [id, S.me], 'انحذفت'); }
   else if (a === 'phase') { S.phase = v; render(); }
   else if (a === 'who') { S.who = v; render(); }
   else if (a === 'conv') { S.conv = id || null; render(); }
@@ -553,12 +619,43 @@ document.addEventListener('click', function (e) {
   else if (a === 'pri') { var t2 = task(id); var nx = { 'عالية': 'متوسطة', 'متوسطة': 'منخفضة', 'منخفضة': 'عالية' }[t2.pri] || 'عالية'; t2.pri = nx; render(); call('saveTask', [id, { pri: nx }, S.me]); }
 });
 
+document.addEventListener('input', function (e) {
+  var f = e.target.form; if (!f) return;
+  S.dirty = true;
+  var k = f.getAttribute('data-form'), el = f.elements, n = e.target.name;
+  if (k === 'buy') {
+    if (n === 'item' || n === 'supplier') {
+      var isNew = e.target.value === NEW, inp = el[n + 'New'];
+      inp.style.display = isNew ? '' : 'none'; inp.required = isNew; if (isNew) inp.focus(); else inp.value = '';
+      var it = itemBy(f.querySelector('[name=item]').value);
+      if (n === 'item' && it && CATS.indexOf(it.cat) >= 0) el.cat.value = it.cat;
+      if (it) el.price.value = lastPrice(it.name, el.supplier.value);
+      else if (n === 'item') el.price.value = '';
+    }
+    f.querySelector('[data-total]').textContent = money(Math.round((Number(el.qty.value) || 0) * (Number(el.price.value) || 0) * 100) / 100);
+  }
+  if (k === 'sale' && (n === 'qty' || n === 'price') && Number(el.qty.value) && Number(el.price.value)) el.amount.value = Math.round(el.qty.value * el.price.value * 100) / 100;
+});
+
 document.addEventListener('submit', function (e) {
   var f = e.target.closest('form[data-form]'); if (!f) return;
   e.preventDefault();
   var k = f.getAttribute('data-form'), id = f.getAttribute('data-id');
   var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.value.trim(); });
-  if (k === 'decide') { S.deciding = null; call('decide', [id, v.answer, S.me], 'انحفظ القرار'); }
+  S.dirty = false;
+  if (k === 'buy') {
+    if (v.item === NEW) v.item = v.itemNew;
+    if (v.supplier === NEW) v.supplier = v.supplierNew;
+    delete v.itemNew; delete v.supplierNew;
+    if (!v.item) { toast('اكتب اسم الصنف'); return; }
+    if (!(Number(v.qty) > 0 && Number(v.price) > 0)) { toast('العدد والسعر لازم يكونوا أكبر من صفر'); return; }
+    S.lastBuy = { supplier: v.supplier, date: v.date, paidBy: v.paidBy };
+    call('addPurchase', [v, S.me], 'انضافت المشتريات');
+  }
+  else if (k === 'item') { call('addItem', [v, S.me], 'انضاف الصنف'); }
+  else if (k === 'price') { call('saveItemPrice', [id, v.price, S.me], 'انحفظ السعر'); }
+  else if (k === 'sup') { call('addSupplier', [v, S.me], 'انضاف المورد'); }
+  else if (k === 'decide') { S.deciding = null; call('decide', [id, v.answer, S.me], 'انحفظ القرار'); }
   else if (k === 'idea') { if (v.text) call('addIdea', [v.text, S.me], 'انضافت الفكرة'); }
   else if (k === 'conv') { S.conv = null; call('ideaToTask', [id, v, S.me], 'صارت مهمة'); }
   else if (k === 'task') { if (v.title) { v.phase = S.phase; call('addTask', [v, S.me], 'انضافت المهمة'); } }
@@ -575,13 +672,13 @@ document.addEventListener('submit', function (e) {
     S.editing = null; S.delAsk = null; call('saveTask', [id, v, S.me], 'انحفظ التعديل');
   }
   else if (k === 'sub') { if (v.text) { var ls2 = parseSubs(task(id).subs); ls2.push({ text: v.text, done: false }); saveSubs(id, ls2); } }
-  else if (k === 'sale') { if (v.item) call('addSale', [v, S.me], 'انسجّلت المبيعة'); }
+  else if (k === 'sale') { if (v.item) { if (!v.desc && v.qty && v.price) v.desc = v.qty + ' × ' + v.price; } if (v.item) call('addSale', [v, S.me], 'انسجّلت المبيعة'); }
   else if (k === 'exp') { call('addExpense', [v, S.me], 'انسجّل المصروف'); }
 });
 
 load();
 setInterval(function () {
-  if (CUR) return;
+  if (CUR || S.dirty) return;
   var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.value;
   if (!document.hidden && !S.editing && !S.conv && !S.deciding && !typing) load();
 }, 60000);
