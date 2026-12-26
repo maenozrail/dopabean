@@ -470,16 +470,16 @@ function lastPrice(item, supplier) {
 }
 function itemsTab() {
   var list = S.data.items || [];
-  return '<form data-form="item" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
+  return stockCard() + '<form data-form="item" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
     '<label class="f" style="flex:2 1 220px"><span class="lbl">صنف جديد</span><input class="fld" name="name" placeholder="مثلاً: حليب أبو كوس 1 كغ" required></label>' +
     '<label class="f" style="flex:1 1 130px"><span class="lbl">البند</span><select class="fld" name="cat">' + opts(CATS, CATS[0]) + '</select></label>' +
     '<label class="f" style="flex:1 1 130px"><span class="lbl">سعر الشراء (ر.ق)</span><input class="fld" name="price" type="number" min="0" step="any"></label>' +
     '<button class="btn" type="submit">+ أضف صنف</button></form>' +
-    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">الأصناف</h2><div class="scroll"><table style="min-width:680px"><thead><tr><th>الصنف</th><th>البند</th><th>السعر المسجّل</th><th>العدد اللي اشتريناه</th><th>متوسط السعر</th><th>المجموع</th></tr></thead><tbody>' +
+    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">الأصناف</h2><div class="scroll"><table style="min-width:860px"><thead><tr><th>الصنف</th><th>البند</th><th>السعر المسجّل</th><th>العدد اللي اشتريناه</th><th>متوسط السعر</th><th>المجموع</th><th>جرد: الموجود فعلياً</th></tr></thead><tbody>' +
     (list.length ? list.map(function (i) {
       var b = S.data.expenses.filter(function (x) { return x.item === i.name; }), q = b.reduce(function (n, x) { return n + (Number(x.qty) || 0); }, 0), a = sum(b);
-      return '<tr><td style="font-weight:500">' + esc(i.name) + '</td><td><span class="chip c-owner">' + esc(i.cat) + '</span></td><td><form data-form="price" data-id="' + esc(i.id) + '" class="row" style="gap:6px;flex-wrap:nowrap"><input class="fld" name="price" aria-label="سعر ' + esc(i.name) + '" type="number" min="0" step="any" value="' + esc(i.price) + '" style="width:100px;min-height:38px" required><button class="btn2" type="submit">حفظ</button></form></td><td style="font-family:Poppins">' + money(q) + '</td><td style="font-family:Poppins">' + (q ? money(Math.round(a / q * 100) / 100) : '—') + '</td><td style="font-family:Poppins;font-weight:500">' + money(a) + '</td></tr>';
-    }).join('') : '<tr><td colspan="6" class="muted">لسا ما في أصناف.</td></tr>') + '</tbody></table></div></section>';
+      return '<tr><td style="font-weight:500">' + esc(i.name) + '</td><td><span class="chip c-owner">' + esc(i.cat) + '</span></td><td><form data-form="price" data-id="' + esc(i.id) + '" class="row" style="gap:6px;flex-wrap:nowrap"><input class="fld" name="price" aria-label="سعر ' + esc(i.name) + '" type="number" min="0" step="any" value="' + esc(i.price) + '" style="width:100px;min-height:38px" required><button class="btn2" type="submit">حفظ</button></form></td><td style="font-family:Poppins">' + money(q) + '</td><td style="font-family:Poppins">' + (q ? money(Math.round(a / q * 100) / 100) : '—') + '</td><td style="font-family:Poppins;font-weight:500">' + money(a) + '</td><td>' + (i.cat === 'مشتريات' ? '<form data-form="count" data-id="' + esc(i.id) + '" class="row" style="gap:6px;flex-wrap:nowrap"><input class="fld" name="count" aria-label="الموجود فعلياً من ' + esc(i.name) + '" type="number" min="0" step="any" style="width:90px;min-height:38px" required><button class="btn2" type="submit">حفظ</button></form>' : '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="7" class="muted">لسا ما في أصناف.</td></tr>') + '</tbody></table></div></section>';
 }
 
 /* ---------- المبيعات والمشتريات والأرباح ---------- */
@@ -487,7 +487,9 @@ function sum(list) { return Math.round(list.reduce(function (n, x) { return n + 
 function totals() {
   var sales = S.data.sales || [], exp = S.data.expenses || [];
   var t = { sales: sum(sales), due: sum(sales.filter(function (x) { return x.paid === 'آجل'; })), buy: sum(exp), goods: sum(exp.filter(function (x) { return x.cat === 'مشتريات'; })) };
-  t.got = t.sales - t.due; t.other = t.buy - t.goods; t.profit = t.sales - t.buy; t.cash = t.got - t.buy;
+  var r2 = function (n) { return Math.round(n * 100) / 100; };
+  t.got = r2(t.sales - t.due); t.other = r2(t.buy - t.goods); t.profit = r2(t.sales - t.buy); t.cash = r2(t.got - t.buy);
+  t.toBuy = r2(stockRows().reduce(function (n, x) { return n + x.need * (Number(x.price) || 0); }, 0));
   return t;
 }
 function signed(n) { return '<span dir="ltr">' + (n < 0 ? '−' : '') + money(Math.abs(n)) + '</span>'; }
@@ -499,9 +501,50 @@ function summary() {
   return '<section style="display:flex;flex-direction:column;gap:12px"><h1 style="color:#4F5B30">المبيعات والمشتريات والأرباح</h1><div class="grid g3">' +
     moneyCard('مجموع المبيعات', t.sales, 'مقبوض ' + money(t.got) + ' · آجل ' + money(t.due), '#4F5B30', 'sales') +
     moneyCard('مجموع المشتريات والمصاريف', t.buy, 'بضاعة ' + money(t.goods) + ' · مصاريف تانية ' + money(t.other), '#B4430F', 'expenses') +
-    moneyCard(t.profit < 0 ? 'الخسارة' : 'الأرباح', t.profit, 'المبيعات ناقص المشتريات والمصاريف' + (t.due ? '<br>من المقبوض بس (بدون الآجل): ' + signed(t.cash) : ''), t.profit < 0 ? '#8E1F22' : '#4F5B30', '') +
-    '</div><div class="row"><button class="btn" data-act="tab" data-v="expenses">+ أضف مشتريات</button><button class="btn2" style="min-height:44px" data-act="tab" data-v="sales">+ أضف مبيعة</button></div>' + months() + '</section>';
+    moneyCard(t.profit < 0 ? 'الخسارة' : 'الأرباح', t.profit, 'المبيعات ناقص المشتريات والمصاريف' + (t.toBuy ? '<br>بعد ما نشتري الناقص (~' + money(t.toBuy) + '): تقريباً ' + signed(Math.round(t.profit - t.toBuy)) : ''), t.profit < 0 ? '#8E1F22' : '#4F5B30', '') +
+    '</div>' + account(t) + stockCard() + '<div class="row"><button class="btn" data-act="tab" data-v="expenses">+ أضف مشتريات</button><button class="btn2" style="min-height:44px" data-act="tab" data-v="sales">+ أضف مبيعة</button></div>' + months() + '</section>';
 }
+// حساب اللي بيدفع من جيبه مع الشركة: المقبوض من الزباين بيغطي اللي اندفع، والباقي دين على الشركة
+function account(t) {
+  var by = {}; S.data.expenses.forEach(function (x) { var p = x.paidBy || 'غير محدد'; by[p] = (by[p] || 0) + (Number(x.amount) || 0); });
+  var ppl = Object.keys(by), one = ppl.length === 1;
+  return '<h2 style="margin-top:10px">حساب الشركة' + (one ? ' مع ' + esc(ppl[0]) : '') + '</h2><div class="grid g3">' +
+    moneyCard('مدفوع من ' + (one ? 'جيب ' + esc(ppl[0]) : 'جيوبنا'), t.buy, one ? 'كل المشتريات والمصاريف' : ppl.map(function (p) { return esc(p) + ' ' + money(Math.round(by[p] * 100) / 100); }).join(' · '), '#B4430F', 'expenses') +
+    moneyCard('مقبوض من الزباين', t.got, 'لسا بدنا نقبض ' + money(t.due) + ' (آجل)', '#4F5B30', 'sales') +
+    moneyCard(t.cash < 0 ? 'ناقص: الشركة مديونة' + (one ? ' لـ' + esc(ppl[0]) : '') : 'زيادة بحساب الشركة', t.cash, 'المقبوض ناقص المدفوع' + (t.due ? '<br>لما ينقبض الآجل: ' + signed(t.profit) : ''), t.cash < 0 ? '#8E1F22' : '#4F5B30', '') + '</div>';
+}
+
+/* ---------- الستوك ---------- */
+// نفس حساب setStock بالـ backend
+function stockRows() {
+  var r2 = function (n) { return Math.round(n * 100) / 100; };
+  return (S.data.items || []).filter(function (i) { return i.cat === 'مشتريات'; }).map(function (i) {
+    var o = { id: i.id, name: i.name, price: i.price, bought: 0, sold: 0, given: 0, adj: Number(i.adj) || 0 };
+    S.data.expenses.forEach(function (x) { if (x.item === i.name && x.cat !== 'عينات') o.bought += Number(x.qty) || 0; });
+    (S.data.sales || []).forEach(function (x) { if (x.stock !== i.name) return; var q = Number(x.qty) || 0; o.sold += q; if (x.delivered !== 'لسا') o.given += q; });
+    o.wait = r2(o.sold - o.given); o.have = r2(o.bought - o.given + o.adj); o.need = Math.max(0, r2(o.wait - o.have)); o.free = Math.max(0, r2(o.have - o.wait));
+    return o;
+  });
+}
+function stockCard() {
+  var rows = stockRows(), n = function (v, c) { return '<td style="font-family:Poppins;' + (c || '') + '">' + money(v) + '</td>'; };
+  if (!rows.length) return '';
+  var need = rows.filter(function (r) { return r.need > 0; });
+  return '<h2 style="margin-top:10px">الستوك</h2>' +
+    need.map(function (r) { return '<div class="card" style="padding:12px 18px;border-color:#F2662B;background:#FDEBDD"><b style="font-weight:500">لازم نشتري ' + money(r.need) + ' ' + esc(r.name) + '</b><div class="muted">باقي نسلّم ' + money(r.wait) + ' وموجود ' + money(r.have) + (Number(r.price) ? ' · التكلفة تقريباً ' + money(Math.round(r.need * r.price)) + ' ر.ق' : '') + '</div></div>'; }).join('') +
+    '<div class="card" style="padding:12px 20px"><div class="scroll"><table style="min-width:640px"><thead><tr><th>الصنف</th><th>انشرى</th><th>انباع</th><th>تسلّم</th><th>باقي نسلّمه</th><th>موجود هلأ</th><th>لازم نشتري</th></tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr><td style="font-weight:500">' + esc(r.name) + (r.adj ? '<div class="lbl">تعديل جرد ' + signed(r.adj) + '</div>' : '') + '</td>' + n(r.bought) + n(r.sold) + n(r.given) + n(r.wait) + n(r.have, 'font-weight:500;color:' + (r.have < 0 ? '#8E1F22' : '#4F5B30')) + n(r.need, r.need ? 'font-weight:500;color:#B4430F' : '') + '</tr>'; }).join('') +
+    '</tbody></table></div></div>';
+}
+function dueText(x) {
+  if (x.paid !== 'آجل') return '';
+  var m = String(x.method + ' ' + x.notes).match(/(\d+)\s*يوم/);
+  if (!m) return '';
+  if (x.delivered === 'لسا' || !x.deliveredAt) return 'بعد ' + m[1] + ' يوم من التسليم';
+  var p = String(x.deliveredAt).slice(0, 10).split('-'), d = new Date(Date.UTC(+p[0], p[1] - 1, +p[2] + Number(m[1]))).toISOString().slice(0, 10), left = days(today(), d);
+  return 'بيستحق ' + fmtDate(d) + (left < 0 ? ' · متأخر ' + (-left) + ' يوم' : ' · باقي ' + left + ' يوم');
+}
+
 function bars(list, key) {
   var m = {};
   list.forEach(function (x) { var k = x[key] || 'غير محدد'; m[k] = (m[k] || 0) + (Number(x.amount) || 0); });
@@ -525,11 +568,13 @@ function salesTab() {
     '<label class="f" style="flex:1 1 130px"><span class="lbl">المجموع (ر.ق)</span><input class="fld" name="amount" type="number" min="0" step="any" required></label>' +
     '<label class="f" style="flex:1 1 140px"><span class="lbl">التاريخ</span><input class="fld" name="date" type="date" value="' + today() + '"></label>' +
     '<label class="f" style="flex:1 1 110px"><span class="lbl">مدفوع / آجل</span><select class="fld" name="paid">' + opts(['مدفوع', 'آجل'], 'مدفوع') + '</select></label>' +
+    '<label class="f" style="flex:1 1 160px"><span class="lbl">من أي صنف بالستوك</span><select class="fld" name="stock"><option value="">مش من الستوك</option>' + opts(stockRows().map(function (r) { return r.name; }), '') + '</select></label>' +
+    '<label class="f" style="flex:1 1 110px"><span class="lbl">التسليم</span><select class="fld" name="delivered">' + opts(['تسلّم', 'لسا'], 'تسلّم') + '</select></label>' +
     '<label class="f" style="flex:1 1 150px"><span class="lbl">طريقة الدفع</span><input class="fld" name="method" list="methods"><datalist id="methods"><option>كاش</option><option>فورا (تحويل بنكي)</option></datalist></label>' +
     '<label class="f" style="flex:2 1 200px"><span class="lbl">الوصف</span><input class="fld" name="desc"></label>' +
     '<button class="btn" type="submit">+ سجّل مبيعة</button></form>' +
-    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">كل المبيعات</h2><div class="scroll"><table style="min-width:760px"><thead><tr><th>التاريخ</th><th>المنتج</th><th>العميل</th><th>الكمية</th><th>المبلغ</th><th>الدفع</th><th>الوصف</th><th></th></tr></thead><tbody>' +
-    (list.length ? newest(list).map(function (x) { return '<tr>' + dateCell(x.date) + '<td style="font-weight:500">' + esc(x.item) + '</td><td>' + esc(x.client) + '</td><td style="font-family:Poppins">' + esc(x.qty) + '</td><td style="font-family:Poppins;font-weight:500">' + money(x.amount) + '</td><td><span class="chip ' + (x.paid === 'آجل' ? 'c-late' : 'c-done') + '">' + esc(x.paid) + '</span><div class="lbl">' + esc(x.method) + '</div>' + (x.paid === 'آجل' ? '<button class="btn2" style="min-height:32px" data-act="paid" data-id="' + esc(x.id) + '">انقبض ✓</button>' : '') + '</td><td class="muted">' + esc(x.desc) + (x.notes ? '<div class="lbl">' + esc(x.notes) + '</div>' : '') + '</td>' + delBtn('delsale', x.id) + '</tr>'; }).join('') : '<tr><td colspan="8" class="muted">لسا ما في مبيعات مسجّلة.</td></tr>') +
+    '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">كل المبيعات</h2><div class="scroll"><table style="min-width:760px"><thead><tr><th>التاريخ</th><th>المنتج</th><th>العميل</th><th>الكمية</th><th>المبلغ</th><th>التسليم</th><th>الدفع</th><th>الوصف</th><th></th></tr></thead><tbody>' +
+    (list.length ? newest(list).map(function (x) { return '<tr>' + dateCell(x.date) + '<td style="font-weight:500">' + esc(x.item) + '</td><td>' + esc(x.client) + '</td><td style="font-family:Poppins">' + esc(x.qty) + '</td><td style="font-family:Poppins;font-weight:500">' + money(x.amount) + '</td><td>' + (x.delivered === 'لسا' ? '<span class="chip c-late">لسا</span><div><button class="btn2" style="min-height:32px" data-act="delivered" data-id="' + esc(x.id) + '">تسلّم ✓</button></div>' : '<span class="chip c-done">تسلّم</span>') + '</td><td><span class="chip ' + (x.paid === 'آجل' ? 'c-late' : 'c-done') + '">' + esc(x.paid) + '</span><div class="lbl">' + esc(dueText(x) || x.method) + '</div>' + (x.paid === 'آجل' ? '<button class="btn2" style="min-height:32px" data-act="paid" data-id="' + esc(x.id) + '">انقبض ✓</button>' : '') + '</td><td class="muted">' + esc(x.desc) + (x.notes ? '<div class="lbl">' + esc(x.notes) + '</div>' : '') + '</td>' + delBtn('delsale', x.id) + '</tr>'; }).join('') : '<tr><td colspan="9" class="muted">لسا ما في مبيعات مسجّلة.</td></tr>') +
     '</tbody></table></div></section>' +
     '<div class="grid g3">' + barCard('حسب المنتج', list, 'item') + barCard('حسب العميل', list, 'client') + '</div>';
 }
@@ -599,6 +644,7 @@ document.addEventListener('click', function (e) {
   var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
   if (a === 'me') { S.me = v; try { localStorage.setItem('hb_me', v); } catch (x) {} render(); }
   else if (a === 'tab') { S.tab = v; S.dirty = false; render(); }
+  else if (a === 'delivered') { if (confirm('الطلبية تسلّمت كاملة اليوم؟')) call('markDelivered', [id, S.me], 'صارت مسلّمة'); }
   else if (a === 'paid') { if (confirm('المبلغ انقبض كامل؟')) call('markPaid', [id, S.me], 'صار مقبوض'); }
   else if (a === 'delexp') { if (confirm('تحذف هالسطر من المشتريات؟')) call('deleteExpense', [id, S.me], 'انحذف'); }
   else if (a === 'delsale') { if (confirm('تحذف هالمبيعة؟')) call('deleteSale', [id, S.me], 'انحذفت'); }
@@ -634,6 +680,10 @@ document.addEventListener('input', function (e) {
     }
     f.querySelector('[data-total]').textContent = money(Math.round((Number(el.qty.value) || 0) * (Number(el.price.value) || 0) * 100) / 100);
   }
+  if (k === 'sale' && n === 'item') {
+    var prev = newest(S.data.sales || []).filter(function (x) { return x.item === e.target.value.trim() && x.stock; })[0], nm = prev ? prev.stock : e.target.value.trim();
+    if (itemBy(nm)) f.querySelector('[name=stock]').value = nm;
+  }
   if (k === 'sale' && (n === 'qty' || n === 'price') && Number(el.qty.value) && Number(el.price.value)) el.amount.value = Math.round(el.qty.value * el.price.value * 100) / 100;
 });
 
@@ -654,6 +704,7 @@ document.addEventListener('submit', function (e) {
   }
   else if (k === 'item') { call('addItem', [v, S.me], 'انضاف الصنف'); }
   else if (k === 'price') { call('saveItemPrice', [id, v.price, S.me], 'انحفظ السعر'); }
+  else if (k === 'count') { call('setStock', [id, v.count, S.me], 'انحفظ الجرد'); }
   else if (k === 'sup') { call('addSupplier', [v, S.me], 'انضاف المورد'); }
   else if (k === 'decide') { S.deciding = null; call('decide', [id, v.answer, S.me], 'انحفظ القرار'); }
   else if (k === 'idea') { if (v.text) call('addIdea', [v.text, S.me], 'انضافت الفكرة'); }
