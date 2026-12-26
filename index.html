@@ -58,6 +58,8 @@ label.f{display:flex;flex-direction:column;gap:3px}
 .grow{flex:2 1 200px;min-width:0}
 .list>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #EFE2C8;font-size:14px}
 .mcard{font:inherit;color:inherit;text-align:start;padding:16px 20px;display:flex;flex-direction:column;gap:4px}.mcard small{font-size:14px;font-family:'Readex Pro',sans-serif}
+.s-have{background:#DDE8C0;color:#3B4722;text-align:center}.s-need{background:#FFD9C2;color:#9A3208;text-align:center}th.s-have,th.s-need{font-weight:600;white-space:nowrap}td.s-have,td.s-need{font-family:Poppins;font-weight:600;font-size:20px;min-width:84px}td.zero{opacity:.55}.stock{min-width:640px}
+@media(max-width:600px){.stock{min-width:560px;table-layout:fixed}.stock th:first-child{width:118px}.stock .s-have,.stock .s-need{width:86px;min-width:0;padding-left:4px;padding-right:4px}}
 .owed{background:#4F5B30;border-color:#4F5B30}.owed.red{background:#A3242A;border-color:#A3242A}.owed .lbl,.owed .muted{color:#F8EFE2}.owed .num{color:#fff}
 button.mcard{cursor:pointer}button.mcard:hover{border-color:#4F5B30}
 .split{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
@@ -563,13 +565,14 @@ function stockRows() {
   });
 }
 function stockCard() {
-  var rows = stockRows(), n = function (v, c) { return '<td style="font-family:Poppins;' + (c || '') + '">' + money(v) + '</td>'; };
+  var rows = stockRows(), n = function (v) { return '<td style="font-family:Poppins">' + money(v) + '</td>'; },
+    big = function (v, c) { return '<td class="' + c + (v ? '' : ' zero') + '">' + signed(v) + '</td>'; };
   if (!rows.length) return '';
   var need = rows.filter(function (r) { return r.need > 0; });
   return '<h2 style="margin-top:10px">الستوك</h2>' +
     need.map(function (r) { return '<div class="card" style="padding:12px 18px;border-color:#F2662B;background:#FDEBDD"><b style="font-weight:500">لازم نشتري ' + money(r.need) + ' ' + esc(r.name) + '</b><div class="muted">باقي نسلّم ' + money(r.wait) + ' وموجود ' + money(r.have) + (Number(r.price) ? ' · التكلفة تقريباً ' + money(Math.round(r.need * r.price)) + ' ر.ق' : '') + '</div></div>'; }).join('') +
-    '<div class="card" style="padding:12px 20px"><div class="scroll"><table style="min-width:640px"><thead><tr><th>الصنف</th><th>انشرى</th><th>انباع</th><th>تسلّم</th><th>باقي نسلّمه</th><th>موجود هلأ</th><th>لازم نشتري</th></tr></thead><tbody>' +
-    rows.map(function (r) { return '<tr><td style="font-weight:500">' + esc(r.name) + (r.adj ? '<div class="lbl">تعديل جرد ' + signed(r.adj) + '</div>' : '') + '</td>' + n(r.bought) + n(r.sold) + n(r.given) + n(r.wait) + n(r.have, 'font-weight:500;color:' + (r.have < 0 ? '#8E1F22' : '#4F5B30')) + n(r.need, r.need ? 'font-weight:500;color:#B4430F' : '') + '</tr>'; }).join('') +
+    '<div class="card" style="padding:12px 20px"><div class="scroll"><table class="stock"><thead><tr><th>الصنف</th><th class="s-have">موجود هلأ</th><th class="s-need">لازم نشتري</th><th>انشرى</th><th>انباع</th><th>تسلّم</th><th>باقي نسلّمه</th></tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr><td style="font-weight:500">' + esc(r.name) + (r.adj ? '<div class="lbl">تعديل جرد ' + signed(r.adj) + '</div>' : '') + '</td>' + big(r.have, 's-have') + big(r.need, 's-need') + n(r.bought) + n(r.sold) + n(r.given) + n(r.wait) + '</tr>'; }).join('') +
     '</tbody></table></div></div>';
 }
 function dueText(x) {
