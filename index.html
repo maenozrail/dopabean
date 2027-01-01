@@ -513,6 +513,114 @@ main [role=group] .pill{min-width:44px;padding:0 var(--s2)}}
 .voidbox form{display:grid;gap:14px}.voidbox h2,.voidbox p{margin:0}.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
 .docno bdi{white-space:nowrap}.item .sub{display:block}
 
+/* sourcing screens. Logical properties only, so RTL and LTR both work. */
+.src{--hit:44px;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.src .btn2,.src .tbtn,.src .pill,.src .btn{min-height:44px}
+.src button:focus-visible,.src summary:focus-visible,.src select:focus-visible,.src input:focus-visible,.src textarea:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.src h4{margin:0;font-size:var(--t2);font-weight:600;color:var(--muted)}
+.src p{margin:0}
+.src small{font-weight:400;color:var(--muted);font-size:.8em}
+.src .stat .num{overflow-wrap:anywhere}
+.src-group{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.src-grid{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));align-items:start;min-width:0}
+.src-grid>*{min-width:0}
+.src-grid>.src-wide{grid-column:1/-1}
+.src-card{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);min-width:0;overflow-wrap:anywhere}
+.src-card.mine{border-inline-start:4px solid var(--accent)}
+.src-card.editing{border-color:var(--brand);border-width:2px}
+@media(max-width:600px){.src-card{padding:var(--s3)}}
+.src-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--s2)}
+.src-title{min-width:0;flex:1 1 180px}
+.src-title h3{line-height:1.6}
+.src-meta{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:14px}
+.src-meta .lbl{color:var(--muted)}
+.src-status{max-width:280px}
+.src-sec{display:flex;flex-direction:column;gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s3);min-width:0}
+.src .items>.item{align-items:flex-start}
+.src .item>.txt{flex:1 1 220px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;overflow-wrap:anywhere}
+.src .item>.txt>div{max-width:100%}
+.src .item>.txt>.src-line-h{align-self:stretch}
+.src .item>form{flex:1 1 100%}
+.src-line-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3)}
+.src-acts{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.src-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2)}
+.src-go{cursor:pointer;font-family:inherit}
+.src .src-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.src .src-primary:hover{background:var(--accent-hover);color:var(--on-accent)}
+.src .btn{white-space:normal}
+.src-bad{color:var(--bad);font-weight:500}
+.src-warn{display:block;color:var(--warn-ink);background:var(--warn-soft);border-radius:var(--r1);padding:var(--s2) var(--s3);margin-top:var(--s1)}
+.src-note:empty{display:none}
+.src-arrow{color:var(--muted);padding-inline:2px}
+.src-msg{background:var(--soft);border-radius:var(--r2);padding:var(--s2) var(--s3);margin-inline-end:var(--s5)}
+.src-msg.mine{background:var(--brand-soft);margin-inline:var(--s5) 0}
+.src-msg .lbl{color:var(--muted)}
+.src-msg .notes{background:none;padding:0;font-size:14px}
+/* what people typed takes its own direction, so English keeps its punctuation inside an Arabic page */
+.src .notes{unicode-bidi:plaintext}
+.src-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;min-height:44px;padding:var(--s2) 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:600;text-align:start;overflow-wrap:anywhere}
+.src-row:first-child{border-top:0}
+.src-row:hover{background:var(--soft)}
+.src-quote.chosen{background:var(--ok-soft);border-radius:var(--r2);padding-inline:var(--s2)}
+.src-move.wait{background:var(--warn-soft);border-radius:var(--r2);padding-inline:var(--s2);margin-block:var(--s1)}
+.src-move.wait .chip{background:var(--card)}
+.src-filters{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:flex-end;justify-content:space-between}
+.src-filters .f{flex:0 1 240px}
+.src-box{border:1px solid var(--line);border-radius:var(--r3);padding:var(--s3);margin:0;min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+.src-box>legend{font-size:var(--t2);font-weight:600;padding-inline:var(--s1)}
+.src-share{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.5fr) auto;gap:var(--s2);align-items:end}
+@media(max-width:600px){.src-share{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.src .form>*{min-width:0}
+.src .form label.f .fld{width:100%;min-width:0}
+.src .form>.end .btn{min-width:160px}
+.src .sdel{margin-inline-start:auto}
+.src-sub{border:1px solid var(--line-strong);border-radius:var(--r3);padding:var(--s3)}
+.src-check{display:flex;align-items:center;gap:var(--s2);min-height:44px;cursor:pointer}
+.src-check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--brand)}
+.src-routes{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.src-route{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:0;min-height:44px;max-width:100%;padding:var(--s2) var(--s3);border:1px solid var(--line-strong);border-radius:var(--r2);background:var(--card);color:var(--ink);font:inherit;font-size:var(--t2);cursor:pointer;overflow-wrap:anywhere}
+.src-route small{font-size:var(--t1)}
+.src-route:hover{background:var(--soft)}
+.src-route.on{background:var(--brand-soft);border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.src-total{background:var(--soft);border-radius:var(--r2);padding:var(--s3)}
+.src-totals{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--t2);color:var(--muted)}
+.src-totals b{color:var(--ink);font-weight:600}
+.src-grand{font-size:var(--t4);margin-top:var(--s1)}
+.src-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:var(--s2)}
+.src-stat{display:flex;flex-direction:column;min-width:0}
+.src-stat .lbl{color:var(--muted)}
+.src-stat b{font-size:var(--t4);font-weight:600;overflow-wrap:anywhere}
+.src-stat.bad b{color:var(--bad)}
+.src .bar>div{background:var(--ok)}
+.src .fold>summary{max-width:100%}
+.src .fold.src-mini>summary{font-size:var(--t2);font-weight:500}
+.src .fold.src-mini>.body{border:0;padding:0;background:none;box-shadow:none;display:flex;flex-direction:column;gap:var(--s2)}
+.src .fold.src-plain>.body{border:0;padding:0;background:none;box-shadow:none}
+@media(max-width:600px){.src .fold>.body{padding:var(--s3)}.src .fold.src-mini>.body,.src .fold.src-plain>.body{padding:0}}
+.src .mcard,.src button.stat{font:inherit;color:inherit}
+
+/* English (LTR). Everything here is under [dir=ltr]; Arabic is untouched */
+[dir=ltr] body{font-family:'Poppins','Readex Pro',sans-serif}
+[dir=ltr] .mcard small,[dir=ltr] .stat .num small,[dir=ltr] .rt.stk td.s-have::before,[dir=ltr] .rt.stk td.s-need::before{font-family:'Poppins','Readex Pro',sans-serif}
+/* phone tables print the column name from data-l; the English one sits beside it in data-l-en */
+@media(max-width:600px){[dir=ltr] .rt td[data-l-en]:not([data-l=""])::before{content:attr(data-l-en)}}
+[dir=ltr] th,[dir=ltr] th.s-have,[dir=ltr] th.s-need,[dir=ltr] td.s-have,[dir=ltr] td.s-need{text-align:left}
+[dir=ltr] .rt td.s-have,[dir=ltr] .rt td.s-need{text-align:start}
+[dir=ltr] .rt.stk td.s-have,[dir=ltr] .rt.stk td.s-need{text-align:center}
+/* "go" chevron points forward */
+[dir=ltr] .sh-need>.sh-ic:last-child{transform:scaleX(-1)}
+[dir=ltr] .sh-drop{left:auto;right:6px}
+[dir=ltr] .sh-tile:not(.wide) .sh-open{padding-left:16px;padding-right:48px}
+/* longer English words: let them wrap instead of pushing the page wide */
+[dir=ltr] .sh-item.sh-b>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:1000px){
+  [dir=ltr] body,[dir=ltr] body.sh-bare{padding-right:0;padding-left:var(--sh-side)}
+  [dir=ltr] body.sh-out{padding-left:0}
+  [dir=ltr] .sh-side{left:0;right:auto;border-left:0;border-right:1px solid var(--line)}
+  [dir=ltr] .sh-list .sh-item.on::before{right:auto;left:0;border-radius:0 3px 3px 0}
+  [dir=ltr] .sh-sheet{inset:72px auto auto calc(var(--sh-side) - 8px)}
+}
+
 </style>
 </head>
 <body>
@@ -573,10 +681,14 @@ var API_URL = 'https://dopabean.fast-boards-qa.workers.dev/', TRIAL = false;
 // بينحفظ على الجهاز رمز دخول، مش كلمة السر
 var TOK_AT = 'hb_login', TOK = ''; try { TOK = localStorage.getItem(TOK_AT) || ''; } catch (e) {}
 function setTok(t) { TOK = t || ''; try { if (t) localStorage.setItem(TOK_AT, t); else localStorage.removeItem(TOK_AT); } catch (e) {} }
+var HUBS = { companies: 1, people: 1, makePass: 1, dropPass: 1, setAccess: 1, setOn: 1, addCompany: 1, saveCompany: 1, dropCompany: 1, login: 1, setup: 1, accept: 1, info: 1, inviteInfo: 1, forgot: 1, recover: 1, recovery: 1, password: 1, logout: 1 };
 // آخر نسخة من البيانات بتنحفظ على الجهاز، فالصفحة بتفتح فوراً وبتتحدّث بالخلفية
-var STORE = TRIAL ? 'hb_try' : 'hb_db4', SEQ = 0, READS = { getData: 1, getFileData: 1, info: 1, inviteInfo: 1, team: 1, companies: 1 };
+// الشركة المفتوحة هلأ. فاضي = أول شركة على السيرفر. كل شركة إلها نسختها المحفوظة لحالها
+var CO = ''; try { CO = localStorage.getItem('hb_co') || ''; } catch (e) {}
+function coStore(c) { return (TRIAL ? 'hb_try' : 'hb_db4') + (c ? '_' + c : ''); }
+var STORE = coStore(CO), SEQ = 0, READS = { getData: 1, getFileData: 1, info: 1, inviteInfo: 1, team: 1, companies: 1 };
 function saveCache(d) { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
-function dropCache() { try { localStorage.removeItem(STORE); } catch (e) {} }
+function dropCache() { try { Object.keys(localStorage).forEach(function (k) { if (k === STORE || k.indexOf(coStore('')) === 0) localStorage.removeItem(k); }); } catch (e) {} }
 function showCache() {
   var d = null; try { d = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
   if (!d || !d.now || !d.me || !TOK) return;
@@ -599,7 +711,7 @@ function askPass(msg) {
   dropCache(); S.stale = false; S.waiting = null; closeViewer(); S.data = null; S.cos = null; S.team = null; S.link = null; S.noacc = false; S.locked = true;
   document.getElementById('me').innerHTML = ''; document.getElementById('tabs').innerHTML = ''; document.getElementById('sync').textContent = '';
   var inv = invite();
-  if (inv) { api('inviteInfo', [inv], function (i) { S.inv = i; loginCard('accept', i.reset ? 'اختار كلمة سر جديدة' : 'أهلاً ' + i.name + '، اعمل حسابك على ' + i.company); }, function (e) { history.replaceState(null, '', location.pathname); loginCard('login', e.message); }); return; }
+  if (inv) { api('inviteInfo', [inv], function (i) { S.inv = i; setLang(i.lang || 'ar'); loginCard('accept', i.reset ? 'اختار كلمة سر جديدة' : 'أهلاً ' + i.name + '، اعمل حسابك على ' + i.company); }, function (e) { history.replaceState(null, '', location.pathname); loginCard('login', e.message); }); return; }
   api('info', [], function (i) { S.inv = i; if (i.setup) loginCard('setup', 'هاد أول حساب، وبيصير صاحب النظام: بيشوف كل الداشبوردات وبيضيف الباقي.'); else loginCard('login', msg); }, function (e) { loginCard('login', e.message); });
 }
 function invite() { var m = location.hash.match(/^#invite=([\w-]{20,})$/); return m ? m[1] : ''; }
@@ -610,28 +722,47 @@ function doLogin(mode, v, f) {
   api(a[0], a[1], function (r) { setTok(r.token); if (invite()) history.replaceState(null, '', location.pathname); S.inv = null; S.land = true; document.getElementById('sync').textContent = 'بيحمّل…'; document.getElementById('app').innerHTML = '<div class="muted">بيحمّل البيانات…</div>'; load(); },
     function (e) { btn.disabled = false; err.textContent = e.message; });
 }
-function logout() { try { localStorage.removeItem('hb_home'); localStorage.removeItem('hb_cos'); } catch (e) {} api('logout', [], function () {}, function () {}); setTok(''); askPass('طلعت من حسابك'); }
+function logout() { setCo(''); try { localStorage.removeItem('hb_home'); localStorage.removeItem('hb_cos'); } catch (e) {} api('logout', [], function () {}, function () {}); setTok(''); askPass('طلعت من حسابك'); }
 // كل الداشبوردات اللي إلك دخول عليها
-function getCos() { api('companies', [], function (r) { S.cos = r; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (e) {} var many = r.list.length > 1; try { localStorage.setItem('hb_home', many ? '1' : ''); } catch (e) {} if (S.land && many) S.tab = 'hub'; else if (!many && !r.owner && S.tab === 'hub') S.tab = 'overview'; S.land = false; if (!busy()) render(); else S.pending = true; }, function () { S.land = false; }); }
+function getCos() { api('companies', [], function (r) { S.cos = r; if (S.noacc && coNext(r)) return; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (e) {} var many = r.list.length > 1; try { localStorage.setItem('hb_home', many ? '1' : ''); } catch (e) {} if (S.land && many) S.tab = 'hub'; else if (!many && !r.owner && S.tab === 'hub') S.tab = 'overview'; S.land = false; if (!busy()) render(); else S.pending = true; }, function () { S.land = false; }); }
+// فتح شركة ثانية بنفس الصفحة
+function setCo(c) { CO = c || ''; STORE = coStore(CO); try { if (CO) localStorage.setItem('hb_co', CO); else localStorage.removeItem('hb_co'); } catch (e) {} }
+function openCo(c, tab) {
+  if (S.data && c === shHere()) { S.tab = tab || 'overview'; render(); return; }
+  if (S.dirty && !confirm('في إشي كتبته وما انحفظ. تفتح شركة ثانية وتتركه؟')) return;
+  if (document.activeElement) document.activeElement.blur(); closeViewer(); setCo(c); SEQ++;
+  ['data', 'team', 'link', 'waiting', 'itemEdit', 'rowEdit', 'payFor', 'cEdit', 'editing', 'conv', 'deciding', 'delAsk'].forEach(function (k) { S[k] = null; });
+  S.dirty = false; S.noacc = false; S.pending = false; S.stale = false; S.phase = ''; S.land = false; S.tab = tab || 'overview'; if (typeof srcReset === 'function') srcReset(); if (typeof SET !== 'undefined') { SET.shares = 0; SET.edit = ''; }
+  showCache(); if (!S.data) { shFrame(); document.getElementById('app').innerHTML = '<div class="muted">بيحمّل البيانات…</div>'; document.getElementById('sync').textContent = 'بيحمّل…'; } load();
+}
+// ما إله دخول على الشركة اللي انفتحت: منفتحله أول وحدة إله، وكل وحدة منجرّبها مرة
+function coNext(r) {
+  S.tried = S.tried || {}; S.tried[S.lost] = 1;
+  var n = r.list.filter(function (x) { return x.kind === 'board' && !S.tried[x.id]; })[0]; if (!n) return false;
+  S.land = false; var many = r.list.length > 1; try { localStorage.setItem('hb_cos', JSON.stringify(r)); localStorage.setItem('hb_home', many ? '1' : ''); } catch (e) {}
+  openCo(n.id, many ? 'hub' : 'overview'); return true;
+}
 function can(area, edit) { var c = S.data && S.data.me && S.data.me.can[area]; return !!(c && c[edit ? 1 : 0]); }
 
 // الملف بيروح لجوجل درايف، والباقي لقاعدة البيانات
 function send(fn, args) {
-  if (fn !== 'uploadFile') return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t: TOK, fn: fn, args: args || [] }) });
-  return fetch(API_URL.replace(/\/$/, '') + '/file', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Meta': encodeURIComponent(JSON.stringify({ type: args[0], id: args[1], t: TOK })) }, body: JSON.stringify({ fn: 'putFile', args: [args[2], args[3], args[4]] }) });
+  if (fn !== 'uploadFile') return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t: TOK, c: CO || undefined, fn: fn, args: args || [] }) });
+  return fetch(API_URL.replace(/\/$/, '') + '/file', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Meta': encodeURIComponent(JSON.stringify({ type: args[0], id: args[1], t: TOK, c: CO || undefined })) }, body: JSON.stringify({ fn: 'putFile', args: [args[2], args[3], args[4]] }) });
 }
 function api(fn, args, ok, fail) {
   if (!READS[fn]) SEQ++;
-  var seq = SEQ;
+  var seq = SEQ, co = CO;
   send(fn, args)
     .then(function (r) { return r.json(); })
-    .then(function (res) { if (res && res.ok) {
+    .then(function (res) {
+      if (co !== CO && !HUBS[fn]) { if (!READS[fn]) toast(res && res.ok ? 'انحفظ' : 'ما انحفظ: ' + (res && res.error || '')); return; } // فتح شركة ثانية قبل ما يوصل الرد
+      if (res && res.ok) {
       if (fn === 'getData' && seq !== SEQ) return; // انحفظ إشي بهالوقت، فهالنسخة صارت قديمة
       if (!READS[fn]) SEQ++;
       if (res.data && res.data.now && res.data.people) { S.stale = false; saveCache(res.data); }
       ok(res.data);
-    } else if (res && res.error === 'AUTH') { if (!TOK && S.locked) return; setTok(''); askPass('سجّل دخولك من جديد'); } else if (res && res.error === 'NOACCESS') { dropCache(); S.data = null; S.noacc = true; S.tab = 'hub'; getCos(); } else fail(new Error(res && res.error || 'رد غير متوقع')); })
-    .catch(function (e) { fail(new Error('ما في اتصال: ' + (e && e.message || e))); });
+    } else if (res && res.error === 'AUTH') { if (!TOK && S.locked) return; setTok(''); askPass('سجّل دخولك من جديد'); } else if (res && res.error === 'NOACCESS') { dropCache(); S.data = null; S.noacc = true; S.tab = 'hub'; S.lost = CO || '-'; getCos(); } else fail(new Error(res && res.error || 'رد غير متوقع')); })
+    .catch(function (e) { if (co !== CO && !HUBS[fn]) { if (!READS[fn]) toast('ما انحفظ، ما في اتصال'); return; } fail(new Error('ما في اتصال: ' + (e && e.message || e))); });
 }
 function call(fn, args, msg) {
   document.getElementById('sync').textContent = 'بيحفظ…';
@@ -764,14 +895,15 @@ var NEEDF = { sale: 'sales', buy: 'purchases', exp: 'purchases', item: 'stock', 
 function strip(root) {
   function no(n) { return n && !n.split(' ').some(function (a) { return can(a, 1); }); }
   Array.prototype.forEach.call(root.querySelectorAll('[data-form]'), function (f) { var n = NEEDF[f.getAttribute('data-form')]; if (n === 'row') n = S.tab === 'expenses' ? 'purchases' : 'sales'; if (no(n)) { var d = f.closest('details'); if (d && f.getAttribute('data-form') === 'exp') d.remove(); else f.remove(); } });
-  Array.prototype.forEach.call(root.querySelectorAll('[data-act]'), function (b) { var a = b.getAttribute('data-act'), n = NEED[a]; if (n === 'row') n = S.tab === 'expenses' ? 'purchases' : 'sales';
+  Array.prototype.forEach.call(root.querySelectorAll('[data-act]'), function (b) { var a = b.getAttribute('data-act'), n = NEED[a]; if (a === 'upload' && /^(طلب|صفقة)$/.test(b.getAttribute('data-type'))) n = 'sourcing'; if (n === 'row') n = S.tab === 'expenses' ? 'purchases' : 'sales';
     if (a === 'tab' && b.className.indexOf('btn') === 0 && !can({ expenses: 'purchases', items: 'stock', suppliers: 'contacts', decisions: 'tasks' }[b.getAttribute('data-v')] || b.getAttribute('data-v'), 1)) b.remove(); else if (no(n)) { if (/^(pri|status|sub)$/.test(a)) b.disabled = true; else b.remove(); } });
   if (!S.data.me.cost) Array.prototype.forEach.call(root.querySelectorAll('[data-form=item] [name=price],[data-form=itemedit] [name=price],[data-prices],[data-act=addprice]'), function (x) { (x.closest('label') || x).remove(); });
 }
-function tabOk(t) { return { sales: can('sales'), expenses: can('purchases'), items: can('stock'), suppliers: can('contacts'), tasks: can('tasks'), decisions: can('tasks'), team: can('admin'), settings: can('admin') }[t] !== false; }
+function tabOk(t) { return { sales: can('sales'), expenses: can('purchases'), items: can('stock'), suppliers: can('contacts'), tasks: can('tasks'), decisions: can('tasks'), team: can('admin'), settings: can('admin'), src_requests: can('sourcing'), src_deals: can('sourcing'), src_money: can('sourcing') && can('money'), src_contacts: can('sourcing') }[t] !== false && !(t === 'suppliers' && !modOn('sales') && !modOn('purchases')); }
+function modOn(n) { var m = ((S.data && S.data.cfg && S.data.cfg.modules) || []).filter(function (x) { return x.name === n; })[0]; return !m || !!m.on; }
 
 /* ---------- الداشبوردات، حسابي، المستخدمين ---------- */
-var AREA = [['sales', 'المبيعات'], ['purchases', 'المشتريات والموردين'], ['stock', 'الأصناف والستوك'], ['contacts', 'بيانات الزباين والموردين'], ['money', 'الأرباح وحساب الشركاء'], ['tasks', 'المهام والقرارات والملفات']];
+var AREA = [['sales', 'المبيعات'], ['purchases', 'المشتريات والموردين'], ['stock', 'الأصناف والستوك'], ['contacts', 'بيانات الزباين والموردين'], ['money', 'الأرباح وحساب الشركاء'], ['tasks', 'المهام والقرارات والملفات'], ['sourcing', 'طلبات الزباين والعروض والصفقات']];
 function roleOpts(sel) { return S.team.roles.map(function (r) { return '<option value="' + r.id + '"' + (r.id === sel ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join(''); }
 function teamCall(fn, args, msg) { api(fn, args, function (r) { S.team = r; if (r.link) { S.link = { name: args[0].person || args[0].name, reset: (r.users.filter(function (u) { return u.name === (args[0].person || args[0].name); })[0] || {}).username ? 1 : 0, url: location.origin + location.pathname + '#invite=' + r.link }; } if (document.activeElement) document.activeElement.blur(); S.dirty = false; render(); if (r.link) document.querySelector('[data-linkcard]').scrollIntoView({ block: 'center' }); if (msg) toast(msg); }, function (e) { toast(e.message); if (S.data) render(); }); }
 document.addEventListener('change', function (e) {
@@ -1037,6 +1169,375 @@ function checkVersion() {
 }
 
 function refresh() { if (!S.locked && !document.hidden && !busy()) { load(); checkVersion(); } }
+/* ---------- اللغة: الواجهة مكتوبة بالعربي، وبالإنجليزي منترجمها بعد الرسم ----------
+   Join this file BEFORE the other parts. It changes only what is shown: never typed values,
+   option values or data-* attributes (data-l-en is added next to data-l). */
+var LANG = 'ar';
+function L(ar, en) { return LANG === 'en' ? en : ar; }
+var setLang;
+(function () {
+  var AR = /[\u0621-\u064A\u066E-\u06D3]/;
+
+  /* ----- dictionary: one "Arabic|English" per line ----- */
+  var D = Object.create(null);
+  ('شركاتي|My companies\nالنظام|System\n' +
+  /* sections and frame */
+  'الرئيسية|Home\nالمبيعات|Sales\nالمشتريات|Purchases\nالأصناف|Items\nالموردين والزباين|Suppliers and customers\nالمهام|Tasks\nسجل القرارات|Decision log\nالإعدادات|Settings\nالمستخدمين|Users\n' +
+  'الرئيسية العامة|All companies home\nحسابي|My account\nالحسابات والصلاحيات|Accounts and permissions\nالصلاحيات|Access\nالموردين|Suppliers\nالقرارات|Decisions\nالمزيد|More\nالمشاريع|Projects\nكل المشاريع|All projects\nالأقسام|Sections\nخروج|Log out\nإغلاق|Close\nالصفحة القديمة|Old page\n' +
+  'بيفتح الصفحة القديمة|Opens the old page\nعلى النظام الجديد|On the new system\nشيله من القائمة|Remove from the list\nالنظام القديم|Old system\n' +
+  /* loading and saving */
+  'بيحمّل…|Loading…\nبيحمّل البيانات…|Loading data…\nبيحفظ…|Saving…\nمحفوظ ✓|Saved ✓\nصار خطأ بالحفظ|Could not save\nمحدّث|Up to date\nتحميل|Download\nإغلاق ✕|Close ✕\nانتسخ|Copied\nاضغط مطوّل وانسخه|Long-press to copy it\nثواني، عم نجيب آخر نسخة…|One moment, fetching the latest version…\nرد غير متوقع|Unexpected reply\nما في اتصال، جرّب كمان شوي|No connection, try again shortly\nسجّل دخولك من جديد|Log in again\nطلعت من حسابك|You have logged out\n' +
+  /* dates */
+  'اليوم|Today\nأمس|Yesterday\nقبل يومين|2 days ago\nقبل أسبوع|A week ago\nبدون موعد|No date\nبدون تاريخ|No date\nانطلب اليوم|Asked today\nغير معروف|Unknown\nغير محدد|Not specified\n' +
+  /* fixed states */
+  'عالية|High\nمتوسطة|Medium\nمنخفضة|Low\nلازم نعملها|To do\nشغالين عليها|In progress\nخلصت|Done\nمدفوع|Paid\nآجل|On credit\nمدفوع / آجل|Paid / on credit\nتسلّم|Delivered\nلسا|Not yet\nنعم|Yes\nلا|No\nمنشتري منه|We buy from them\nمحتمل|Potential\nبانتظار العروض|Waiting for offers\nعرض مبدئي|Initial offer\nللنقاش|For discussion\nشراء|Buy\nبيع|Sell\nحساب الشركة|Company account\n' +
+  'رأس مال|Capital\nسلفة للشركة|Loan to the company\nالشركة بترجّعله|Company repays them\nنقل مصاري|Money transfer\nتحذف|Delete\n' +
+  'شريك|Partner\nمبيعات|Sales\nمخزن|Warehouse\nمشاهدة فقط|View only\nصاحب النظام|System owner\n' +
+  'المشتريات والموردين|Purchases and suppliers\nالأصناف والستوك|Items and stock\nبيانات الزباين والموردين|Customer and supplier details\nالأرباح وحساب الشركاء|Profit and partner accounts\nالمهام والقرارات والملفات|Tasks, decisions and files\n' +
+  'بضاعة للبيع|Goods for sale\nمستلزمات (بتدخل الستوك)|Supplies (counted in stock)\nعينات|Samples\nمصروف|Expense\n' +
+  /* tasks */
+  'تم القرار|Decided\nشو قرّرت؟ (اختياري)|What did you decide? (optional)\nمثلاً: موافق، أو جوي|For example: approved, or by air\nحفظ القرار|Save decision\nإلغاء|Cancel\nالمرحلة:|Phase:\nالمرحلة|Phase\nالأولوية|Priority\nالكل|All\nحسب الشخص|By person\n' +
+  'ما في مهام ولا قرارات مفتوحة|No open tasks or decisions\nافتح المهام|Open tasks\nما في قرارات مطلوبة منك هلأ.|No decisions waiting for you right now.\nأهم مهمة إلك هلأ:|Your top task right now:\nمهام مفتوحة|Open tasks\nأولوية عالية|High priority\nبحاجة قرار|Needs a decision\nمتأخرة|Overdue\nالقرارات المعلّقة، عند مين|Pending decisions, by person\nالمهام حسب الأولوية|Tasks by priority\nالخطوة الحالية|Current step\nالخطوة الجاية|Next step\nما في مهام مفتوحة هون.|No open tasks here.\n' +
+  'الأرقام|Numbers\nللإطلاق|To launch\nالمصاريف حسب البند|Expenses by category\nشو الجديد|Latest activity\nأفكار للنقاش|Ideas to discuss\nفكرة جديدة|New idea\nعندك فكرة؟ اكتبها هون…|Have an idea? Write it here…\nأضف|Add\n+ أضف|+ Add\nحوّلها لمهمة|Turn into a task\nاستبعدها|Dismiss\nمين يمسكها|Who takes it\nتأكيد|Confirm\n' +
+  'مهمة جديدة|New task\nشو لازم ينعمل؟|What needs doing?\nمين ماسكها|Assigned to\nالموعد|Due date\nفاضي|Empty\nالحالية:|Current:\nالجاية:|Next:\nالقرار:|Decision:\nملاحظات:|Notes:\n+ خطوة فرعية|+ Subtask\nأضف خطوة فرعية|Add a subtask\nغيّر الحالة|Change status\nتعديل|Edit\nاسم المهمة|Task name\nبحاجة قرار؟|Needs a decision?\nالقرار عند|Decision by\nشو القرار المطلوب|What needs deciding\nملاحظات|Notes\nخطوات فرعية (كل سطر خطوة)|Subtasks (one per line)\nحفظ|Save\nمتأكد؟ ما بترجع|Sure? This cannot be undone\nاحذف نهائياً|Delete permanently\nحذف المهمة|Delete task\nلسا ما في قرارات مسجّلة.|No decisions recorded yet.\nإرفاق ملف|Attach file\nملف|File\n' +
+  'لسا ما بلّشت|Not started yet\nتحديد أول خطوة|Define the first step\n' +
+  /* files */
+  'ما قدرنا نقرأ الملف|Could not read the file\nانرفع الملف|File uploaded\nبيفتح الملف…|Opening the file…\nبيجهّز الصفحات…|Preparing pages…\nإذا ما بانت المعاينة، اضغط «تحميل» فوق.|If the preview does not show, press “Download” above.\nما قدرنا نعرض الـ PDF هون. اضغط «تحميل».|The PDF cannot be shown here. Press “Download”.\nاستنى لحتى يفتح الملف|Wait for the file to open\n' +
+  /* prices and money */
+  'الأسعار:|Prices:\nنوع السعر|Price type\nوصف السعر|Price description\nلمين؟ مورد، زبون، جملة…|For whom? Supplier, customer, wholesale…\nالسعر|Price\nشيل السعر|Remove price\nالعملة|Currency\nسعر الصرف|Exchange rate\nبتساوي|Equals\nموعده اليوم|Due today\nمواعيد الدفع|Payment dates\nافتحها|Open\nالسبب|Reason\nألغيها|Void it\nرجوع|Back\nانحذفت قبل ما يصير في أسباب|Deleted before reasons were recorded\n' +
+  'بتطلع من كل الحسابات، وبتضل مكتوبة بـ«الملغي» مع السبب.|It leaves every total and stays listed under “Voided” with the reason.\nالملغي|Voided\n' +
+  /* home */
+  'مجموع المبيعات|Total sales\nمجموع المشتريات والمصاريف|Total purchases and expenses\nالخسارة|Loss\nالأرباح|Profit\nالمبيعات والمشتريات والأرباح|Sales, purchases and profit\n+ أضف مشتريات|+ Add purchase\n+ أضف مبيعة|+ Add sale\nلازم يتسلّم|To be delivered\nتسلّم ✓|Mark delivered ✓\nاللي دفعه من جيبه ناقص اللي قبضه|Paid out of pocket minus received\n' +
+  'الستوك|Stock\nانتبه: الناقص والأرباح مش كاملين|Note: shortages and profit are incomplete\nالصنف|Item\nموجود هلأ|In stock\nلازم نشتري|To buy\nانشرى|Bought\nانباع|Sold\nباقي نسلّمه|Still to deliver\nشهر بشهر|Month by month\nالشهر|Month\nالمبيعات ناقص المشتريات|Sales minus purchases\n' +
+  'من|From\nلـ|To\nالمبلغ|Amount\nالتاريخ|Date\nالنوع|Type\nملاحظة|Note\n+ سجّل|+ Record\nلسا ما في شي مسجّل.|Nothing recorded yet.\n' +
+  /* sales and purchases */
+  '+ دفعة|+ Payment\nالدفعات|Payments\nالمجموع|Total\nمدفوع|Paid\nباقي|Left\nبعملة الفاتورة: المجموع|In the bill currency: total\nسعر الصرف يوم الدفع|Exchange rate on payment day\nمين دفع|Who paid\nوصلت لمين|Received by\nطريقة الدفع|Payment method\nسجّل الدفعة|Record payment\n' +
+  'المنتج|Product\nالعميل|Customer\nالكمية|Quantity\nسعر الوحدة|Unit price\nالمقبوض وصل لمين|Who received the money\nبدفع بعد كم يوم من التسليم|Pays how many days after delivery\nأو بتاريخ محدد|Or on a set date\nمن أي صنف بالستوك|From which stock item\nمش من الستوك|Not from stock\nالتسليم|Delivery\nالوصف|Description\n+ سجّل مبيعة|+ Record sale\nسجّل مبيعة|Record a sale\nلسا ما في مبيعات مسجّلة.|No sales recorded yet.\nمقبوض|Received\nوصل فعلياً|Actually received\nلسا ما انقبض|Not received yet\nالدفع|Payment\nكل المبيعات|All sales\nحسب المنتج|By product\nحسب العميل|By customer\n' +
+  'اختار…|Choose…\n+ صنف جديد|+ New item\n+ مورد جديد|+ New supplier\nصنف جديد|New item\nمورد جديد|New supplier\nاكتب اسم صنف جديد|Type the new item name\nاكتب اسم مورد جديد|Type the new supplier name\nالمورد|Supplier\nالعدد|Quantity\nالبند|Category\nالمدفوع هلأ (فاضي = كله)|Paid now (empty = all)\nموعد دفع الباقي|Date to pay the rest\nملاحظة (اختياري)|Note (optional)\nأضف مشتريات|Add purchase\nمصروف تاني بدون صنف|Other expense without an item\nلسا ما في مشتريات مسجّلة.|No purchases recorded yet.\nمشتريات البضاعة|Goods purchases\nمصاريف تانية|Other expenses\nتغليف، مواصلات، عينات وغيرها|Packaging, transport, samples and more\nكل المشتريات والمصاريف|All purchases and expenses\nحسب المورد|By supplier\nحسب الصنف|By item\nحسب البند|By category\nبدون صنف|No item\nتاريخ التسليم|Delivery date\n' +
+  /* items and contacts */
+  'اسم الصنف|Item name\nأسعار تانية لنفس الصنف|Other prices for this item\n+ سعر تاني|+ Another price\nجرد: الموجود فعلياً|Count: actually in stock\nلسا ما في أصناف.|No items yet.\n+ أضف صنف|+ Add item\nأضف صنف|Add an item\nالسعر المسجّل|Listed price\nالعدد اللي اشتريناه|Quantity bought\nمتوسط السعر|Average price\nحذف|Delete\n' +
+  'الاسم|Name\nالتلفون|Phone\nمهلة الدفع المعتادة (يوم)|Usual payment terms (days)\nأقل كمية|Minimum quantity\nالحالة|Status\nاشترى|Bought\nباقي عليه|Owes\nالزبون|Customer\nالزباين|Customers\nالزبون بينضاف لحاله مع أول مبيعة.|A customer is added automatically with the first sale.\nشو منشتري منه|What we buy from them\n+ أضف مورد|+ Add supplier\nأضف مورد|Add a supplier\nاشترينا منه|Bought from them\nلسا ما في موردين.|No suppliers yet.\nالموردين والأسعار|Suppliers and prices\n' +
+  /* team and accounts */
+  'ابعته إله لحاله. بيشتغل مرة وحدة، ولمدة 7 أيام.|Send it to them privately. It works once, for 7 days.\nالرابط|Link\nانسخ|Copy\nخلص|Done\nشغّال|Active\nموقوف|Stopped\nبانتظار يعمل حسابه|Waiting for them to set up\nما عنده دخول|No login\nكلمة سر جديدة|New password\nرابط جديد|New link\nرابط دخول|Login link\nوقف|Stop\nشغّل|Start\nإنت|You\nآخر دخول|Last login\nشخص جديد|New person\nالدور|Role\n+ اعمله رابط دخول|+ Create login link\nمين بيشوف شو|Who sees what\nالشريك بيشوف وبيعدّل كل إشي. اللي بيشوف المبيعات والمشتريات مع بعض بيقدر يحسب الربح.|A partner sees and edits everything. Anyone who sees both sales and purchases can work out the profit.\nالقسم|Section\nما بيشوف|No access\nبيشوف|Can view\nبيعدّل|Can edit\n' +
+  'ما بيشوفه|No access\nبيشوفه|Can view\nما بيشوف أي مشروع|No access to any project\nإنت بتشوف كل المشاريع. كل شخص ثاني بيشوف بس اللي بتختاره إله.|You see every project. Everyone else sees only what you choose for them.\nانسخ الرابط|Copy link\nنسي كلمة السر وطلب رابط جديد.|forgot their password and asked for a new link.\nاعمله رابط|Make them a link\nالأشخاص|People\nالحساب موقوف|Account stopped\nعدّل|Edit\nرابط كلمة سر جديدة|New password link\nوقف الحساب كله|Stop the whole account\nشغّل الحساب|Start the account\nلسا ما فتح الرابط|Link not opened yet\nألغِ الدعوة|Cancel invite\nاعمله حساب|Make them an account\nشو بيشوف؟|What can they see?\nاعمل رابط الدخول|Create login link\nمشاريع «النظام القديم» بتبين عنده بالقائمة بس. لتفتح معه لازم تبعتله رابطها القديم مرة وحدة، لحد ما ننقلها.|“Old system” projects only appear in their list. To open one they need its old link from you once, until we move it.\n' +
+  /* hub and account */
+  'أصناف لازم تنشرى|Items to buy\nأصناف بالستوك|Items in stock\nآجل لسا ما انقبض|Credit not received yet\nباقي علينا للموردين|We still owe suppliers\nمبيعات آجلة لسا ما انقبضت|Credit sales not received yet\nطلبيات بانتظار التسليم|Orders waiting for delivery\nقرارات بتستناك|Decisions waiting for you\nمهام متأخرة عليك|Your overdue tasks\nبدها انتباه|Needs attention\nما في إشي مستعجل هلأ.|Nothing urgent right now.\n' +
+  'حسابك مش مربوط بأي داشبورد هلأ. اطلب من شريك يضيفك.|Your account is not linked to any dashboard yet. Ask a partner to add you.\n+ أضف داشبورد برابط|+ Add a dashboard by link\nهالقائمة الكاملة بتبين إلك بس. كل شخص ثاني بيشوف المشاريع اللي هو مشارك فيها.|Only you see this full list. Everyone else sees the projects they take part in.\n' +
+  'تغيير كلمة السر|Change password\nكلمة السر الحالية|Current password\nكلمة السر الجديدة (8 أحرف أو أكثر)|New password (8 characters or more)\nالجديدة مرة ثانية|New password again\nغيّر كلمة السر|Change password\nبعد التغيير، أي جهاز ثاني فاتح حسابك بيطلع منه.|After the change, any other device signed in to your account is logged out.\nخروج من هالجهاز|Log out of this device\n' +
+  /* login */
+  'تسجيل الدخول|Log in\nأول حساب|First account\nحساب جديد|New account\nادخل بحسابك|Log in with your account\nمين إنت|Who are you\nاسم المستخدم|Username\nاسم المستخدم (بالإنجليزي، بدون فراغات)|Username (Latin letters, no spaces)\nكلمة السر|Password\nكلمة السر (8 أحرف أو أكثر)|Password (8 characters or more)\nكلمة السر مرة ثانية|Password again\nحفظ ودخول|Save and log in\nدخول|Log in\nعندي حساب من داشبورد ثانية|I have an account from another dashboard\nما عندي حساب|I do not have an account\nنسيت كلمة السر؟ اطلب من شريك رابط جديد.|Forgot your password? Ask a partner for a new link.\nنسيت كلمة السر؟|Forgot password?\nاختار كلمة سر جديدة|Choose a new password\nهاد أول حساب، وبيصير صاحب النظام: بيشوف كل الداشبوردات وبيضيف الباقي.|This is the first account. It becomes the system owner: it sees every dashboard and adds everyone else.\n' +
+  'وصل الطلب|Request received\nإذا الاسم صحيح، صاحب النظام رح يشوف طلبك ويبعتلك رابط كلمة سر جديدة.|If the name is right, the system owner will see your request and send you a new password link.\nرجوع للدخول|Back to log in\nنسيت كلمة السر|Forgot password\nاكتب اسم المستخدم، وصاحب النظام بيبعتلك رابط جديد.|Type your username and the system owner will send you a new link.\nاطلب رابط جديد|Request a new link\nعندي رمز استعادة|I have a recovery code\nادخل برمز الاستعادة|Log in with a recovery code\nرمز الاستعادة|Recovery code\nاحفظه بمكان آمن، مثل مدير كلمات السر. ما رح يبين مرة ثانية.|Keep it somewhere safe, such as a password manager. It will not be shown again.\nانسخه|Copy it\nحفظته|I saved it\nعندك رمز محفوظ. إذا عملت واحد جديد، القديم ما بيشتغل.|You already have a code. If you make a new one, the old one stops working.\nإذا نسيت كلمة السر، هالرمز بيدخّلك لحالك بدون ما تستنى حدا.|If you forget your password, this code lets you in without waiting for anyone.\nاعمل رمز جديد|Make a new code\nاعمل رمز استعادة|Make a recovery code\n' +
+  /* settings */
+  'لسا مش محدد|Not decided yet\nاسم الشريك|Partner name\nالنسبة بالمية|Share in percent\nشيل الشريك|Remove partner\nشيل|Remove\n+ شريك|+ Partner\nالنسب بتبلّش من تاريخ|Shares start on\nالنسب القديمة بتضل محفوظة لتواريخها. إذا لسا ما اتفقتوا على الباقي، خليه ناقص.|Old shares stay saved for their dates. If the rest is not agreed yet, leave it short.\nاحفظ النسب|Save shares\nاحذفها|Delete\nعدّل النسب|Edit shares\nحدّد النسب|Set shares\nلسا ما انكتبت النسب.|No shares entered yet.\nاحفظ|Save\nاحذف|Delete\nضيف|Add\n+ فرع|+ Branch\n+ عملة|+ Currency\n+ بند|+ Category\n+ طريقة دفع|+ Payment method\n+ مرحلة|+ Phase\nالدولة|Country\nالفرع شغّال|Branch is active\nالرمز، مثل USD|Code, such as USD\nخانات بعد الفاصلة|Decimal places\n' +
+  'اللون|Colour\nلون الأزرار|Button colour\nغيّر اللوجو|Change logo\nوصف قصير|Short description\nالأسماء واللوجوهات والألوان|Names, logos and colours\nالشركاء والنسب|Partners and shares\nكل فرع إله شركاؤه ونسبه. إنت بس بتقدر تغيّرها.|Each branch has its own partners and shares. Only you can change them.\nكل فرع إله شركاؤه ونسبه. صاحب النظام بس بيغيّرها.|Each branch has its own partners and shares. Only the system owner changes them.\nالفروع|Branches\nمسكّر|Closed\nأساسيات|Basics\nعملة الشركة|Company currency\nالحساب اللي بيطلع أول|Default account\nولا واحد|None\nموعد الإطلاق|Launch date\nحرف أرقام المبيعات|Sales number prefix\nحرف أرقام المشتريات|Purchase number prefix\nتغيير اسم العملة ما بيحوّل الأرقام القديمة. والحرف الجديد للفواتير الجاية بس.|Renaming the currency does not convert old amounts. A new prefix applies to future bills only.\nعملات ثانية|Other currencies\nللفواتير اللي مش بعملة الشركة. السعر بيتحدّث لحاله من آخر فاتورة أو دفعة.|For bills not in the company currency. The rate updates itself from the latest bill or payment.\nبدون سعر|No rate\nبنود المشتريات والمصاريف|Purchase and expense categories\nطرق الدفع|Payment methods\nمراحل المهام|Task phases\nالأقسام الشغّالة|Active sections\nالقسم المسكّر بيختفي عند الكل، وبياناته بتضل محفوظة.|A closed section is hidden from everyone; its data is kept.\nشكل الشركة|Company look\n' +
+  /* notes */
+  'نسخة تجربة.|Trial copy.\nجرّب براحتك: اللي بتغيّره هون ما بيأثر على الداشبورد الأصلية.|Try freely: what you change here does not affect the real dashboard.\nكل إشي محفوظ، بس النسخة الاحتياطية بجوجل شيت متأخرة. عم نجرّب لحالنا.|Everything is saved, but the Google Sheet backup is behind. We are retrying automatically.\n' +
+  /* toasts */
+  'انحفظ|Saved\nانحفظ الدور|Role saved\nانحفظت الصلاحيات|Permissions saved\nانوقف|Stopped\nرجع شغّال|Active again\nانلغت|Cancelled\nانلغى|Voided\nانلغت الدفعة|Payment voided\nصارت مسلّمة|Marked as delivered\nصار مقبوض|Marked as received\nانحذف|Deleted\nانحذفت|Deleted\nانحذف الصنف|Item deleted\nانحذفت المهمة|Task deleted\nانستبعدت الفكرة|Idea dismissed\nانضافت|Added\nتغيّرت كلمة السر|Password changed\nتغيّرت كلمة السر. اعمل رمز استعادة جديد من «حسابي»|Password changed. Make a new recovery code under “My account”\nكلمتين السر مش نفس الإشي|The two passwords do not match\nاكتب اسم الصنف|Type the item name\nالعدد والسعر لازم يكونوا أكبر من صفر|Quantity and price must be above zero\nانضافت المشتريات|Purchase added\nانحفظ التعديل|Changes saved\nانضاف الصنف|Item added\nانحفظ الجرد|Count saved\nانسجّلت الدفعة|Payment recorded\nاختار حسابين مختلفين|Choose two different accounts\nانسجّل التحويل|Transfer recorded\nانضاف المورد|Supplier added\nانحفظ القرار|Decision saved\nانضافت الفكرة|Idea added\nصارت مهمة|Turned into a task\nانضافت المهمة|Task added\nاختار مين عنده القرار|Choose who decides\nانسجّلت المبيعة|Sale recorded\nانسجّل المصروف|Expense recorded\nاختار مشروع واحد على الأقل|Choose at least one project\nانشالت|Removed\nانشال|Removed\nالقسم اشتغل|Section turned on\nالقسم تسكّر|Section turned off\nما قدرنا نفتح الصورة|Could not open the image\nمجموع النسب أكثر من 100%|Shares add up to more than 100%\nكل شريك بده اسم ونسبة. شيل السطر الفاضي|Each partner needs a name and a share. Remove the empty line\nانحفظت النسب|Shares saved\nانحفظ الفرع|Branch saved\nانحفظ البند|Category saved\nانحفظت العملة|Currency saved\nانحفظ الشكل|Look saved\n' +
+  /* confirms */
+  'الطلبية تسلّمت كاملة اليوم؟|Was the whole order delivered today?\nالمبلغ انقبض كامل؟|Was the full amount received?\nتحذف هالصنف؟|Delete this item?\nتحذف هالاسم؟|Delete this name?\nتلغي هالمشتريات؟|Void this purchase?\nتلغي هالمبيعة؟|Void this sale?\nتلغي هالدفعة؟|Void this payment?\nتلغي هالتحويل؟|Void this transfer?\nتلغي الدعوة؟ الرابط ما رح يشتغل.|Cancel the invite? The link will stop working.\nتحذف هالبند؟|Delete this category?\nتشيل هالعملة من القائمة؟ الفواتير القديمة بتضل مثل ما هي.|Remove this currency from the list? Old bills stay as they are.\nتشيله من القائمة؟ القديم بيضل مكتوب مثل ما هو.|Remove it from the list? Old records stay as written.\nتسكّر هالقسم عند الكل؟ البيانات بتضل محفوظة.|Turn this section off for everyone? The data is kept.\n' +
+  /* newer screens */
+  'طلبات الزباين والعروض والصفقات|Client requests, offers and deals\nطلبات الدور فيها عليك|Requests waiting on you\nفي إشي كتبته وما انحفظ. تفتح شركة ثانية وتتركه؟|Something you typed is not saved. Open another company and drop it?\nما انحفظ، ما في اتصال|Not saved, no connection\nكيف بينكتب السعر|How the rate is written\nلغة الشاشة|Screen language\nحرف أرقام الطلبات|Request number prefix\nحرف أرقام الصفقات|Deal number prefix\nلغة مش معروفة|Unknown language\nاكتب اسم الشخص|Type the person’s name\nخالص|paid in full\n' +
+  /* server */
+  'اختار البند|Choose the category\nاختار الصنف|Choose the item\nاكتب البند|Enter the category\nاختار التاريخ|Choose the date\nاكتب المنتج|Enter the product\nاختار من مين|Choose who it is from\nاختار لمين|Choose who it is to\nاكتب اسم المورد|Type the supplier name\nاكتب اسم المهمة|Type the task name\nاكتب الفكرة|Write the idea\nاكتب اسم العملة|Type the currency name\nاكتب اسم البند|Type the category name\nاكتب اسم الفرع|Type the branch name\nفرع|Branch\nعملة|Currency\nبند|Category\nطريقة دفع|Payment method\nمرحلة|Phase\nالفرع|Branch\nتحويلات الشركاء والشركة|Partner and company transfers\nكل التواريخ|All dates\n' +
+  'ما عندك صلاحية لهالإشي|You do not have permission for this\nالرابط خلصت مدته أو انستعمل. اطلب رابط جديد|This link has expired or was already used. Ask for a new one\nاسم المستخدم أو كلمة السر غلط|Wrong username or password\nالتاريخ مش صحيح|The date is not valid\nمهلة الدفع لازم تكون عدد أيام|Payment terms must be a number of days\nاختار الحساب|Choose the account\nحدّث الصفحة وجرّب كمان مرة|Refresh the page and try again\nاكتب سبب الإلغاء|Write the reason for voiding\nالمدفوع لازم يكون بين صفر والمجموع|Paid must be between zero and the total\nهاي فاتورة فيها أكثر من صنف|This bill has more than one item\nالعدد لازم يكون رقم أكبر من صفر|Quantity must be a number above zero\nالكمية لازم تكون رقم أكبر من صفر|Quantity must be a number above zero\nهاي طلبية فيها أكثر من صنف|This order has more than one item\nالمبلغ صغير كتير|The amount is too small\nسجّل دفعة واكتب سعر الصرف|Record a payment and enter the exchange rate\nالحسابين نفس الحساب|Both accounts are the same\nاكتب العدد الموجود فعلياً|Enter the quantity actually in stock\nهاي عملة الشركة الأساسية|That is the company’s main currency\nالمنازل من صفر لـ 3|Decimal places must be from 0 to 3\nالعملة موجودة|That currency already exists\nالعملة مستعملة بفواتير. بتقدر تغيّر سعرها بس|The currency is used on bills. You can only change its rate\nالبند مستعمل، تغيير نوعه بيغيّر الستوك والأرباح القديمة. اعمل بند جديد|The category is in use; changing its type would change past stock and profit. Create a new category\nالبند مستعمل، ما بينحذف|The category is in use and cannot be deleted\nقائمة مش معروفة|Unknown list\nفي مهام بهالمرحلة، انقلها أول|There are tasks in this phase; move them first\nلازم تضل مرحلة وحدة على الأقل|At least one phase must remain\nلازم يضل فرع واحد على الأقل|At least one branch must remain\nاكتب شريك واحد على الأقل|Enter at least one partner\nاكتب اسم الشريك|Type the partner name\nالنسبة لازم تكون بين 0 و 100|A share must be between 0 and 100\nفي اسم مكرر|A name is repeated\nما لقيت هالنسب|These shares were not found\nقسم مش معروف|Unknown section\n' +
+  'اسم المستخدم بالإنجليزي: 3 أحرف أو أكثر، بدون فراغات|Username: Latin letters, 3 or more, no spaces\nكلمة السر لازم تكون 8 أحرف أو أكثر|Password must be 8 characters or more\nكلمة السر طويلة كتير|Password is too long\nكلمة السر سهلة كتير، اختار غيرها|Password is too easy, choose another\nالشركة مش موجودة|The company does not exist\nمحاولات كتير غلط. جرّب بعد ربع ساعة|Too many wrong attempts. Try again in 15 minutes\nحسابك موقوف. احكي مع صاحب النظام|Your account is stopped. Talk to the system owner\nحسابك موجود أصلاً بهالداشبورد|You already have an account on this dashboard\nما في صاحب نظام لسا|There is no system owner yet\nنفس الاسم|Same name\nما لقيتها|Not found\nموجودة|Already exists\nمعرّف مش صحيح|Invalid ID\nعملية مش معروفة|Unknown operation\nالمشروع مش موجود|The project does not exist\nاكتب الاسم|Type the name\nاللون مش صحيح|The colour is not valid\nالصورة كبيرة أو نوعها مش مدعوم|The image is too large or its type is not supported\nالحساب الأول معمول من قبل|The first account already exists\nاختار اسمك|Choose your name\nاسم المستخدم أو رمز الاستعادة غلط|Wrong username or recovery code\nكلمة السر الحالية غلط|The current password is wrong\nكلمة السر غلط|Wrong password\nما لقيت الحساب|Account not found\nكلمة سرك غيّرها من «حسابي»|Change your own password under “My account”\nالحساب موقوف، شغّله أول|The account is stopped; start it first\nهاد صاحب النظام، بيشوف كل إشي|This is the system owner, who sees everything\nما بتقدر توقف حساب صاحب النظام|You cannot stop the system owner’s account\nالرابط مش صحيح|The link is not valid\nالرابط لازم يبلّش بـ https|The link must start with https\nحط الرابط بدون اللي بعد علامة #|Enter the link without the part after #\nاختار الدور|Choose the role\nما لقيت الشخص|Person not found\nهالحساب مشترك بأكثر من داشبورد، بس صاحب النظام بيغيّر كلمة سره|This account is shared by several dashboards; only the system owner changes its password\nما بتقدر تغيّر صلاحيات حسابك أو توقفه|You cannot change or stop your own account\nهاد صاحب النظام، حسابه ما بيتغيّر|This is the system owner; the account cannot be changed\nالشريك بيشوف كل إشي، ما بيتغيّر|A partner sees everything; this cannot be changed\n' +
+  'الملف أكبر من 10 ميغا|The file is larger than 10 MB\nالملف مش من مرفقات المشروع|The file is not an attachment of this project\nغير مسموح|Not allowed\nالطلب كبير كتير|The request is too large\nصيانة على النظام، جرّب بعد شوي|System maintenance, try again shortly\nالشركة لسا مش جاهزة|The company is not ready yet\nقاعدة بيانات شركة ثانية|This database belongs to another company\nالباك أب والملفات لسا مش مربوطين لهالشركة|Backup and files are not connected for this company yet\nالنقل القديم لأول شركة بس|The old migration is for the first company only\nفيها بيانات|It already has data\nأول شركة إلها نسختها|The first company has its own copy\nالعنوان لازم يكون من script.google.com|The address must be from script.google.com\nهاد شيت شركة ثانية|This sheet belongs to another company\n' +
+  /* activity log, whole lines */
+  'تعديل الإعدادات|Settings changed\nنقل البيانات من جوجل شيت|Data moved from Google Sheets\nتجهيز الشركة|Company set up\nتعبئة الإعدادات|Settings filled in\nفعّل حسابه|Activated their account')
+    .split('\n').forEach(function (l) { var i = l.indexOf('|'), k = l.slice(0, i); if (!(k in D)) D[k] = l.slice(i + 1); });
+  D['تحذف'] = 'Delete';
+
+  var MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var MEN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var CURS = { 'ر.ق': 'QAR', 'ر.س': 'SAR', 'د.أ': 'JOD', 'د.إ': 'AED', 'د.ك': 'KWD', 'ر.ع': 'OMR', 'د.ب': 'BHD', 'ج.م': 'EGP' };
+  Object.keys(CURS).forEach(function (k) { D[k] = CURS[k]; });
+  var CUR_RE = /([\d)])[ \u00a0]*(ر\.ق|ر\.س|د\.أ|د\.إ|د\.ك|ر\.ع|د\.ب|ج\.م)(?![\u0621-\u064A])/g;
+
+  function t(s) { var r = one(s); return r === null ? s : r; }
+  function iso(s) { return AR.test(s) ? '\u2068' + s + '\u2069' : s; }
+  function list(s) { return s.split('، ').map(t).join(', '); }
+  function n(x, w) { return x + ' ' + w + (String(x) === '1' ? '' : 's'); }
+
+  /* ----- patterns: [regex, english | function(match), only-inside selector] ----- */
+  var P = [];
+  function p(re, en, sel) { P.push([re, en, sel]); }
+  // dates
+  p(new RegExp('^(\\d{1,2}) (' + MON.join('|') + ')$'), function (m) { return m[1] + ' ' + MEN[MON.indexOf(m[2])].slice(0, 3); });
+  p(new RegExp('^(' + MON.join('|') + ') (\\d{4})$'), function (m) { return MEN[MON.indexOf(m[1])] + ' ' + m[2]; });
+  p(/^قبل (\d+) أيام$/, '$1 days ago');
+  p(/^بانتظار القرار من (\d+) (?:يوم|يومين|أيام)$/, function (m) { return 'Waiting for a decision for ' + n(m[1], 'day'); });
+  p(/^متأخر (\d+) يوم$/, function (m) { return n(m[1], 'day') + ' late'; });
+  p(/^باقي (\d+) يوم$/, function (m) { return n(m[1], 'day') + ' left'; });
+  p(/^بعد (\d+) يوم من التسليم$/, function (m) { return n(m[1], 'day') + ' after delivery'; });
+  p(/^موعده (.+)$/, function (m) { return 'Due ' + t(m[1]); });
+  p(/^يوم لـ (.+)$/, function (m) { return 'days to ' + t(m[1]); });
+  p(/^من (\d{4}-\d\d-\d\d)$/, 'From $1');
+  p(/^نسخة (.+?) · عم يتحدّث…$/, 'Copy from $1 · updating…');
+  p(/^ما قدرنا نحدّث · نسخة (.+)$/, 'Could not update · copy from $1');
+  // errors wrapped by the page
+  p(/^ما انحفظ: ([\s\S]*)$/, function (m) { return 'Not saved: ' + t(m[1]); });
+  p(/^ما قدرنا نقرأ البيانات: ([\s\S]*)$/, function (m) { return 'Could not read the data: ' + t(m[1]); });
+  p(/^ما قدرنا نفتح الملف: ([\s\S]*)$/, function (m) { return 'Could not open the file: ' + t(m[1]); });
+  p(/^ما في اتصال: ([\s\S]*)$/, 'No connection: $1');
+  // activity log (server)
+  function toWho(s) { return s.replace(/^(.+) لـ (.+)$/, '$1 to $2'); }
+  p(/^مشتريات: ([\d.]+) × (.+?)(?: من (.+?))? · (.+)$/, function (m) { return 'Purchase: ' + m[1] + ' × ' + iso(m[2]) + (m[3] ? ' from ' + iso(m[3]) : '') + ' · ' + t(m[4]); });
+  p(/^مصروف: (.+?) · (.+)$/, function (m) { return 'Expense: ' + m[1] + ' · ' + t(m[2]); });
+  p(/^مبيعة: (.+?) · (.+)$/, function (m) { return 'Sale: ' + toWho(m[1]) + ' · ' + t(m[2]); });
+  p(/^(تعديل|إلغاء) (مشتريات|مبيعة) ([^:]*): ([\s\S]*)$/, function (m) { var i = m[4].indexOf(' · '), head = i < 0 ? m[4] : m[4].slice(0, i), rest = i < 0 ? '' : m[4].slice(i + 3); return (m[1] === 'تعديل' ? 'Edited ' : 'Voided ') + (m[2] === 'مشتريات' ? 'purchase' : 'sale') + (m[3] ? ' ' + m[3] : '') + ': ' + (m[2] === 'مبيعة' ? toWho(head) : head) + (rest ? ' · ' + t(rest) : ''); });
+  p(/^إلغاء دفعة: ([\s\S]*)$/, function (m) { return 'Voided payment: ' + t(m[1]); });
+  p(/^إلغاء تحويل: ([\s\S]*)$/, function (m) { return 'Voided transfer: ' + t(m[1]); });
+  p(/^انلغت مع ([^:]+): ([\s\S]*)$/, 'Voided with $1: $2');
+  p(/^السبب: ([^·]*)$/, 'Reason: $1');
+  p(/^والدفعة (.+)$/, function (m) { return 'payment ' + m[1].replace('←', '→'); });
+  p(/^اللي دفع: (.+)$/, 'paid by $1');
+  p(/^دفعة$/, 'Payment');
+  p(/^دفعة لـ ([^·]+)$/, 'Payment to $1');
+  p(/^قبضنا دفعة(?: من ([^·]+))?$/, function (m) { return 'Payment received' + (m[1] ? ' from ' + m[1] : ''); });
+  p(/^فرق صرف ([\d.,]+) (علينا|إلنا)$/, function (m) { return 'exchange difference ' + m[1] + (m[2] === 'علينا' ? ' against us' : ' in our favour'); });
+  p(/^منها فرق صرف$/, 'Includes exchange difference');
+  p(/^تسلّم: (.+)$/, 'Delivered: $1');
+  p(/^تحويل من (.+?) لـ (.+?) · (.+)$/, function (m) { return 'Transfer from ' + iso(t(m[1])) + ' to ' + iso(t(m[2])) + ' · ' + t(m[3]); });
+  p(/^جرد (.+) ← (\S+)$/, 'Stock count $1 → $2');
+  p(/^تعديل جرد$/, 'Count adjustment');
+  p(/^رفع ملف «(.*)»$/, 'Uploaded file “$1”');
+  p(/^نسب الشركاء · (.+?) من (\d{4}-\d\d-\d\d): (.+)$/, function (m) { return 'Partner shares · ' + m[1] + ' from ' + m[2] + ': ' + list(m[3]); });
+  p(/^حذف نسب الشركاء · (.+) من (\d{4}-\d\d-\d\d)$/, 'Deleted partner shares · $1 from $2');
+  p(/^تعديل القوائم: ([\s\S]*)$/, function (m) { return 'Lists changed: ' + t(m[1]); });
+  p(/^تعديل صلاحيات: (.+)$/, function (m) { return 'Permissions changed: ' + t(m[1]); });
+  [['صنف جديد', 'New item'], ['تعديل صنف', 'Edited item'], ['حذف صنف', 'Deleted item'], ['مورد جديد', 'New supplier'], ['حذف مهمة', 'Deleted task'], ['مهمة جديدة', 'New task'], ['تم القرار', 'Decided'], ['فكرة جديدة', 'New idea'], ['فكرة صارت مهمة', 'Idea turned into a task'], ['استبعدنا فكرة', 'Dismissed idea'], ['عملة', 'Currency'], ['شيل عملة', 'Removed currency'], ['تعديل بند', 'Edited category'], ['بند جديد', 'New category'], ['حذف بند', 'Deleted category'], ['شيل من القوائم', 'Removed from lists'], ['تعديل فرع', 'Edited branch'], ['فرع جديد', 'New branch'], ['تشغيل قسم', 'Section turned on'], ['تسكير قسم', 'Section turned off'], ['حذف', 'Deleted'], ['تعديل', 'Edit'], ['النوع', 'Type']].forEach(function (x) {
+    p(new RegExp('^' + x[0] + ': ([\\s\\S]+)$'), function (m) {
+      if (x[0] === 'النوع') { var k = /^(.+)\. ما بيتغيّر لأنه البند مستعمل\.$/.exec(m[1]); if (k) return 'Type: ' + t(k[1]) + '. It cannot change because the category is in use.'; }
+      return x[1] + ': ' + (/ ← /.test(m[1]) ? t(m[1]) : m[1]);
+    });
+  });
+  p(/^تشغيل حساب (.+)$/, 'Started account $1');
+  p(/^وقف حساب (.+)$/, 'Stopped account $1');
+  p(/^رابط كلمة سر لـ (.+)$/, 'Password link for $1');
+  p(/^دعوة (.+)$/, 'Invited $1');
+  p(/^(.+) صار: (.+)$/, function (m) { return m[1] + ' is now: ' + t(m[2]); });
+  p(/^(.+) \(تعديل\)$/, '$1 (edited)');
+  // server errors with a name or a number inside
+  p(/^(الكمية|العدد|السعر|المبلغ|المجموع|سعر الصرف) لازم يكون رقم أكبر من صفر$/, function (m) { return t(m[1]) + ' must be a number above zero'; });
+  p(/^الباقي (.+) بس$/, 'Only $1 is left');
+  p(/^المدفوع (.+) أكثر من المجموع الجديد\. ألغي دفعة أول$/, 'Paid $1 is more than the new total. Void a payment first');
+  p(/^ما لقيت السطر رقم (\S+)\. يمكن حدا حذفه$/, 'Row $1 was not found. Someone may have deleted it');
+  p(/^حساب مش معروف: (.*)$/, 'Unknown account: $1');
+  p(/^عملة مش معروفة: (.*)$/, 'Unknown currency: $1');
+  p(/^عملية مش معروفة: (.*)$/, 'Unknown operation: $1');
+  p(/^عمود بدون اسم: (.*)$/, 'Column without a name: $1');
+  p(/^ناقص تاب (.*)$/, 'Missing tab: $1');
+  p(/^الصنف «(.*)» مش موجود بالأصناف$/, 'Item “$1” is not in the items list');
+  p(/^(الصنف|المورد|البند|الفرع) «(.*)» موجود$/, function (m) { return t(m[1]) + ' “' + m[2] + '” already exists'; });
+  p(/^«(.*)» إله مشتريات أو مبيعات، ما بينحذف$/, '“$1” has purchases or sales and cannot be deleted');
+  p(/^«(.*)» عنده حساب، عدّل مشاريعه من القائمة$/, '“$1” already has an account; change their projects from the list');
+  p(/^«(.*)» موجود، اعمله رابط من القائمة$/, '“$1” already exists; make a link from the list');
+  p(/^«(.*)» موجود$/, '“$1” already exists');
+  p(/^اسم المستخدم «(.*)» مأخوذ$/, 'The username “$1” is taken');
+  p(/^في حساب ثاني بنفس الاسم «(.*)»، اختار اسم مميز$/, 'Another account is already named “$1”; choose a different name');
+  p(/^مجموع النسب ([\d.]+%)، أكثر من 100%$/, 'Shares add up to $1, more than 100%');
+  p(/^المجموع ([\d.]+%)، أكثر من 100%$/, 'Total $1, more than 100%');
+  // stock warnings and cards
+  p(/^«(.*)» موجود بالمشتريات ومش مسجّل بالأصناف$/, '“$1” is in purchases but not in the items list');
+  p(/^«(.*)» موجود بالمبيعات ومش مسجّل بالأصناف كمشتريات$/, '“$1” is in sales but not listed as a bought item');
+  p(/^مبيعة «(.*?)»(?: لـ (.+))? لسا ما تسلّمت ومش مربوطة بصنف$/, function (m) { return 'Sale “' + m[1] + '”' + (m[2] ? ' to ' + m[2] : '') + ' is not delivered yet and not linked to an item'; });
+  p(/^«(.*)» لازم ينشرى ومش مسجّل إله سعر$/, '“$1” must be bought and has no price');
+  p(/^لازم نشتري ([\d.,]+) (.+)$/, 'Buy $1 $2');
+  p(/^لازم نشتري: (.+)$/, function (m) { return 'To buy: ' + list(m[1]); });
+  p(/^باقي نسلّم ([\d.,]+) وموجود ([\d.,\-]+)$/, '$1 still to deliver, $2 in stock');
+  p(/^التكلفة تقريباً (.+)$/, function (m) { return 'cost about ' + t(m[1]); });
+  p(/^الشركة مديونة لـ(.+)$/, 'The company owes $1');
+  p(/^(.+) معه للشركة$/, '$1 holds company money');
+  p(/^مقبوض ([\d.,]+)$/, 'Received $1');
+  p(/^آجل ([\d.,]+)$/, 'On credit $1');
+  p(/^بضاعة ([\d.,]+)$/, 'Goods $1');
+  p(/^مصاريف تانية ([\d.,]+)$/, 'Other expenses $1');
+  p(/^باقي علينا للموردين ([\d.,]+)$/, 'We still owe suppliers $1');
+  p(/^باقي علينا ([\d.,]+)$/, 'We still owe $1');
+  p(/^المبيعات ناقص تكلفة اللي بعناه وكل المصاريف(?:، بعد ما نشتري الناقص \(~([\d.,]+)\))?$/, function (m) { return 'Sales minus the cost of what we sold and all expenses' + (m[1] ? ', after buying what is short (~' + m[1] + ')' : ''); });
+  p(/^بضاعة بالمخزن لسا ما انباعت: ([\d.,]+)، مش محسوبة خسارة$/, 'Unsold goods in the warehouse: $1, not counted as a loss');
+  p(/^مش محسوب، بدون سعر: (.+)$/, function (m) { return 'Not counted, no price: ' + list(m[1]); });
+  p(/^([\d.,]+) عملية بيع$/, function (m) { return n(m[1], 'sale'); });
+  p(/^([\d.,]+) عملية$/, function (m) { return n(m[1], 'entry').replace('entrys', 'entries'); });
+  p(/^باقي ([\d.,]+)$/, '$1 left');
+  // money
+  p(/^1 منها كم (.+)$/, function (m) { return 'How many ' + t(m[1]) + ' is 1 of it'; });
+  p(/^1 (.+) كم منها$/, function (m) { return 'How many of it is 1 ' + t(m[1]); });
+  p(/^على ([\d.]+)$/, 'at $1');
+  p(/^السعر بعيد عن (سعر الفاتورة|آخر سعر) \(([\d.]+)\)، تأكد منه$/, function (m) { return 'The rate is far from the ' + (m[1] === 'سعر الفاتورة' ? 'bill rate' : 'last rate') + ' (' + m[2] + '), check it'; });
+  p(/^المبلغ \((.+)\)$/, function (m) { return 'Amount (' + t(m[1]) + ')'; });
+  p(/^المجموع \((.+)\)$/, function (m) { return 'Total (' + t(m[1]) + ')'; });
+  p(/^سعر الشراء \((.+)\)$/, function (m) { return 'Purchase price (' + t(m[1]) + ')'; });
+  p(/^ومعها بينلغى (.+) مدفوعات مسجّلة عليها\.$/, function (m) { return 'Payments of ' + t(m[1]) + ' recorded on it are voided too.'; });
+  p(/^(نقبض|ندفع) (.+)$/, function (m) { return (m[1] === 'نقبض' ? 'Collect ' : 'Pay ') + t(m[2]); }, '[data-duego], .item b');
+  p(/^من ([^·]+)$/, function (m) { return 'from ' + iso(m[1]); }, '.item .txt');
+  p(/^لـ ?([^·]+)$/, function (m) { return 'to ' + iso(m[1]); }, '.item .txt');
+  p(/^دفعات (فاتورة|مبيعة): (.*)$/, function (m) { return (m[1] === 'فاتورة' ? 'Bill payments: ' : 'Sale payments: ') + t(m[2]); });
+  p(/^دفعها ([^·]+)$/, function (m) { return 'paid by ' + t(m[1]); });
+  p(/^وصلت لـ([^·]+)$/, function (m) { return 'received by ' + t(m[1]); });
+  p(/^تعديل: (.+)$/, 'Edit: $1');
+  p(/^الفاتورة بـ (.+) على سعر ([\d.]+)\. العملة والسعر ما بيتغيّروا\. إذا غلط، ألغيها وسجّلها من جديد\.$/, function (m) { return 'The bill is in ' + t(m[1]) + ' at rate ' + m[2] + '. Currency and rate cannot change. If wrong, void it and record it again.'; });
+  p(/^السعر: 1 منها كم (.+)$/, function (m) { return 'Rate: 1 of it in ' + t(m[1]); });
+  p(/^المجموع تغيّر من ([\d.]+) لـ ([\d.]+)، وفي دفعة مسجّلة عليها\.\n\nموافق: الدفعة كمان بتتعدّل\.\nإلغاء: الدفعة بتضل مثل ما هي\.$/, 'The total changed from $1 to $2, and a payment is recorded on it.\n\nOK: the payment changes too.\nCancel: the payment stays as it is.');
+  p(/^التاريخ تغيّر، وفي دفعة مسجّلة عليها\.\n\nموافق: الدفعة كمان بتتعدّل\.\nإلغاء: الدفعة بتضل مثل ما هي\.$/, 'The date changed, and a payment is recorded on it.\n\nOK: the payment changes too.\nCancel: the payment stays as it is.');
+  // tasks
+  p(/^الأولوية (.+)، اضغط للتغيير$/, function (m) { return 'Priority ' + t(m[1]) + ', press to change'; });
+  p(/^قرار عند ([^·]+)$/, 'Decision: $1');
+  p(/^المطلوب منك يا (.+)$/, 'Waiting for you, $1');
+  p(/^(\d+) قرار$/, function (m) { return n(m[1], 'decision'); });
+  p(/^(\d+) مهمة مفتوحة$/, function (m) { return n(m[1], 'open task'); });
+  p(/^المهمة: ([^·]+)$/, 'Task: $1');
+  p(/^الخطوة الجاية: (.*)$/, function (m) { return 'next step: ' + t(m[1]); });
+  p(/^عند (.+)$/, 'With $1', '.well h3');
+  p(/^إنجاز (.+)$/, '$1 progress', '.stat .lbl');
+  p(/^مهام (.+)$/, '$1 tasks', 'h1');
+  p(/^(\d+) من (\d+) خلصت$/, '$1 of $2 done');
+  p(/^نسبة الإنجاز (\d+%)$/, 'Progress $1');
+  p(/^اقترحها ([^·]+)$/, 'Suggested by $1');
+  p(/^خطوات فرعية$/, 'Subtasks');
+  p(/^آخر تعديل: (.+)$/, function (m) { return 'Last edit: ' + t(m[1]); });
+  p(/^قرّرها: ([^·]+)$/, 'Decided by $1');
+  // files
+  p(/^الملف أكبر من (\d+) ميغا$/, 'The file is larger than $1 MB');
+  p(/^بيرفع «(.*)»…$/, 'Uploading “$1”…');
+  p(/^معاينة (.+)$/, 'Preview of $1');
+  p(/^الموجود فعلياً من (.+)$/, 'Actually in stock: $1');
+  // people
+  var ROLE_IN = /\((شريك|مبيعات|مخزن|مشاهدة فقط)\)/;
+  p(ROLE_IN, function (m) { return m.input.split('، ').map(function (x) { return x.replace(ROLE_IN, function (a, r) { return '(' + D[r] + ')'; }); }).join(', '); });
+  p(/^اسمه موجود بـ(.+)، بس ما عنده حساب$/, 'Listed in $1 but has no account');
+  p(/^(رابط كلمة سر جديدة|رابط الدخول) لـ ?(.*)$/, function (m) { return (m[1] === 'رابط الدخول' ? 'Login link for ' : 'New password link for ') + m[2]; });
+  p(/^آخر دخول (.+)$/, function (m) { return 'Last login ' + t(m[1]).toLowerCase(); });
+  p(/^دور (.+)$/, 'Role of $1');
+  p(/^(شريك|مبيعات|مخزن|مشاهدة فقط): (.+)$/, function (m) { return D[m[1]] + ': ' + t(m[2]); });
+  p(/^تعمل رابط كلمة سر جديدة لـ (.+)؟$/, 'Make a new password link for $1?');
+  p(/^توقف حساب (.+)؟ بيطلع من كل المشاريع وكل أجهزته هلأ\.$/, 'Stop $1’s account? They are logged out of all projects and devices now.');
+  p(/^توقف حساب (.+)؟ بيطلع من كل أجهزته هلأ\.$/, 'Stop $1’s account? They are logged out of all their devices now.');
+  p(/^تشيل هالمشروع من (.+)؟$/, 'Remove this project from $1?');
+  p(/^تشيل «(.*)» من القائمة؟ الداشبورد نفسها ما بتنحذف\.$/, 'Remove “$1” from the list? The dashboard itself is not deleted.');
+  p(/^تحذف النسب اللي بتبلّش من (.+)؟$/, 'Delete the shares starting $1?');
+  // frame and login
+  p(/^تبديل المشروع، الحالي: (.+)$/, function (m) { return 'Switch project, current: ' + t(m[1]); });
+  p(/^شيل (.+) من القائمة$/, 'Remove $1 from the list');
+  p(/^زباين متأخرين بالدفع: (\d+)$/, 'Customers late to pay: $1');
+  p(/^دفعات علينا فات موعدها: (\d+)$/, 'Our overdue payments: $1');
+  p(/^أهلاً (.+?)، اعمل حسابك على (.+)$/, function (m) { return 'Welcome ' + m[1] + ', create your account for ' + m[2].replace(/ و(?=\S)/g, ' and '); });
+  p(/^ادخل بحسابك الموجود، وبتنضاف عليه (.+)$/, function (m) { return 'Log in with your existing account and ' + m[1].replace(/ و(?=\S)/g, ' and ') + ' is added to it'; });
+  p(/^أهلاً (.+)$/, 'Welcome $1');
+
+  /* ----- one string: English, or null when nothing in it is ours ----- */
+  var EL = null;
+  function one(s) {
+    if (!AR.test(s)) return null;
+    // on a recorded bill or payment, إلغاء means void, not close the form
+    if (s === 'إلغاء' && EL && EL.matches('[data-act=delsale],[data-act=delexp],[data-act=delpay],[data-act=deltr]')) return 'Void';
+    if (s in D) return D[s];
+    var i, m, x;
+    for (i = 0; i < P.length; i++) {
+      x = P[i];
+      if (x[2] && !(EL && EL.closest && EL.closest(x[2]))) continue;
+      if ((m = x[0].exec(s))) return typeof x[1] === 'function' ? x[1](m) : x[1].replace(/\$(\d)/g, function (a, k) { return m[k] || ''; });
+    }
+    if (s.indexOf(' · ') > -1) {
+      var hit = false, out = s.split(' · ').map(function (part) { var r = one(part); if (r !== null) hit = true; return r === null ? iso(part) : r; });
+      return hit ? out.join(' · ') : null;
+    }
+    // punctuation, numbers and separators around a known text
+    m = /^([\s\d.,:;؛،؟!+\-−–—✓✕←→…()%~\/|·×=\u2068\u2069]*)([\s\S]*?)([\s\d.,:;؛،؟!+\-−–—✓✕←→…()%~\/|·×=\u2068\u2069]*)$/.exec(s);
+    if (m[1] || m[3]) {
+      var mark = function (v) { return v.replace(/،/g, ',').replace(/؟/g, '?').replace(/؛/g, ';').replace(/←/g, '→'); };
+      var tries = [[m[1], m[2], m[3]]];
+      // keep closing punctuation that belongs to the sentence
+      if (m[3]) { var k = /^[.:؟!…)%]+/.exec(m[3]); if (k) tries.unshift([m[1], m[2] + k[0], m[3].slice(k[0].length)]); }
+      for (i = 0; i < tries.length; i++) { if (tries[i][1] === s) continue; var r = one(tries[i][1]); if (r !== null) return mark(tries[i][0]) + r + mark(tries[i][2]); }
+    }
+    if ((m = /^([\s\S]*?\S) ← (\S[\s\S]*)$/.exec(s))) return iso(t(m[1])) + ' → ' + iso(t(m[2]));
+    return null;
+  }
+  function tr(s, el) {
+    s = String(s);
+    if (!AR.test(s)) return s;
+    var lead = /^\s*/.exec(s)[0], tail = /\s*$/.exec(s)[0], core = s.slice(lead.length, s.length - tail.length);
+    EL = el || null;
+    var r = one(core); if (r === null) r = core;
+    EL = null;
+    return lead + r.replace(CUR_RE, function (a, d, c) { return d + ' ' + CURS[c]; }) + tail;
+  }
+
+  /* ----- the page ----- */
+  var SKIP = 'script,style,textarea,datalist,[contenteditable],.att>span,.notes';
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'value', 'data-l'];
+  function doText(node) {
+    var el = node.parentNode, v = node.nodeValue;
+    if (!el || el.nodeType !== 1 || v === node.__en || !AR.test(v)) return;
+    // .notes holds a label and what the person wrote: only the label is ours
+    var skip = el.closest(SKIP); if (skip && !(skip.className === 'notes' && el !== skip)) return;
+    var en = tr(v, el); if (en === v) return;
+    if (el.tagName === 'OPTION' && !el.hasAttribute('value')) el.setAttribute('value', el.value);
+    node.__ar = v; node.__en = en; node.nodeValue = en;
+  }
+  function doAttr(el, a) {
+    if (a === 'value' && !(el.tagName === 'INPUT' && /^(button|submit|reset)$/.test(el.type))) return;
+    var v = el.getAttribute(a); if (v === null || !AR.test(v) || el.closest('script,style')) return;
+    var en = tr(v, el);
+    if (a === 'data-l') { if (en !== v && el.getAttribute('data-l-en') !== en) el.setAttribute('data-l-en', en); return; }
+    if (en === v) return;
+    el.__attr = el.__attr || {}; el.__attr[a] = [v, en]; el.setAttribute(a, en);
+  }
+  function walk(root, text, element) {
+    if (root.nodeType === 3) return text(root);
+    if (root.nodeType !== 1) return;
+    element(root);
+    for (var c = root.firstChild; c; c = c.nextSibling) walk(c, text, element);
+  }
+  function translate(root) { walk(root, doText, function (el) { for (var i = 0; i < ATTRS.length; i++) if (el.hasAttribute(ATTRS[i])) doAttr(el, ATTRS[i]); }); }
+  function restore(root) {
+    walk(root, function (n) { if (n.__en !== undefined && n.nodeValue === n.__en) n.nodeValue = n.__ar; n.__en = n.__ar = undefined; }, function (el) {
+      var a = el.__attr; if (a) { for (var k in a) if (el.getAttribute(k) === a[k][1]) el.setAttribute(k, a[k][0]); el.__attr = undefined; }
+      el.removeAttribute('data-l-en');
+    });
+  }
+  var watch = window.MutationObserver ? new MutationObserver(function (list) {
+    if (LANG !== 'en') return;
+    list.forEach(function (m) {
+      if (m.type === 'childList') Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.isConnected) translate(n); });
+      else if (m.type === 'characterData') doText(m.target);
+      else doAttr(m.target, m.attributeName);
+    });
+  }) : null;
+
+  setLang = function (l) {
+    l = l === 'en' ? 'en' : 'ar';
+    var html = document.documentElement;
+    if (l === LANG && html.lang === l) return;
+    LANG = l; html.lang = l; html.dir = l === 'en' ? 'ltr' : 'rtl';
+    try { localStorage.setItem('hb_lang', l); } catch (e) {}
+    if (watch) watch.disconnect();
+    if (l === 'en') {
+      translate(html);
+      if (watch) watch.observe(html, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    } else restore(html);
+  };
+
+  ['confirm', 'alert'].forEach(function (k) {
+    var real = window[k];
+    window[k] = function (msg) { return real.call(window, LANG === 'en' ? tr(msg) : msg); };
+  });
+  setLang.tr = tr;
+
+  // shell.js remembers which <details> were open by their title: compare the Arabic titles, not the shown ones
+  var keyOf = function (d) {
+    var s = d.querySelector('summary'), out = '';
+    if (s) walk(s, function (n) { out += n.__en !== undefined && n.nodeValue === n.__en ? n.__ar : n.nodeValue; }, function () {});
+    return out.replace(/[\d.,]+/g, '');
+  };
+  shDetailsKey = keyOf;
+
+  var saved = ''; try { saved = localStorage.getItem('hb_lang') || ''; } catch (e) {}
+  if (saved === 'en') setLang('en');
+})();
+
 // Logos. Only the mark of the system itself is here; companies bring theirs as data.
 var SYSTEM_COLOR = '#28344C';
 
@@ -1087,6 +1588,10 @@ var SH_PATH = {
   hub: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   account: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.500 18.800c1-2.400 3-3.600 5.500-3.600s4.500 1.200 5.5 3.6"/>',
   settings: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>',
+  src_requests: '<path d="M5 5h14v11H11l-4 3.500V16H5Z"/><path d="M9 9h6M9 12h4"/>',
+  src_deals: '<path d="M6 3h9l3.500 3.500V21H6Z"/><path d="m9 13.500 2.200 2.200 4-4.500"/>',
+  src_money: '<rect x="3.500" y="6" width="17" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>',
+  src_contacts: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c2 .7 3.200 2.500 3.500 5.200"/>',
   more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
   logout: '<path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/>',
   switcher: '<path d="m8 10 4-4 4 4M8 14l4 4 4-4"/>',
@@ -1100,20 +1605,23 @@ function shLetter(name, size) { return '<span class="sh-letter" style="width:' +
 function shProjectLogo(id, size, name) { return typeof projectLogo === 'function' ? projectLogo(id, size, name) : shLetter(name, size); }
 function shSystemLogo(size) { return typeof systemLogo === 'function' ? systemLogo(size) : shLetter(SYS_NAME, size); }
 function shCo(id) { return ((S.cos && S.cos.list) || []).filter(function (x) { return x.id === id; })[0]; }
-function shHere() { var b = ((S.cos && S.cos.list) || []).filter(function (x) { return x.kind === 'board'; })[0]; return (S.data && S.data.co) || (b ? b.id : ''); }
+function shHere() { if (!S.data && CO) return CO; var b = ((S.cos && S.cos.list) || []).filter(function (x) { return x.kind === 'board'; })[0]; return (S.data && S.data.co) || (b ? b.id : ''); }
 function shMainName() { var c = shCo(shHere()); return c ? c.name : ''; }
 function shMulti() { return !!(S.cos && (S.cos.list.length > 1 || S.cos.owner)); }
 function shPeople() { return !!(S.cos && S.cos.owner && typeof peopleTab === 'function'); }
+function shTabs() { return TABS.slice(0, 1).concat([['src_requests', L('الطلبات', 'Requests')], ['src_deals', L('الصفقات', 'Deals')], ['src_money', L('المصاري', 'Money')], ['src_contacts', L('الزباين والموردين', 'Clients and suppliers')]], TABS.slice(1)); }
 function shLabel(t) {
   if (t === 'hub') return 'الرئيسية العامة';
   if (t === 'account') return 'حسابي';
   if (t === 'people') return 'الحسابات والصلاحيات';
-  return (TABS.concat([['team', 'المستخدمين']]).filter(function (x) { return x[0] === t; })[0] || ['', ''])[1];
+  return (shTabs().concat([['team', 'المستخدمين']]).filter(function (x) { return x[0] === t; })[0] || ['', ''])[1];
 }
 // account يتبع المستوى العام، إلا إذا الشخص ما عنده غير مشروع واحد
 function shGeneral(tab) { return tab === 'hub' || tab === 'people' || (tab === 'account' && shMulti()); }
-function shSections() { return TABS.concat([['team', 'المستخدمين']]).map(function (t) { return t[0]; }).filter(tabOk); }
+function shSections() { return shTabs().concat([['team', 'المستخدمين']]).map(function (t) { return t[0]; }).filter(tabOk); }
 
+/* لغة الشاشة من إعدادات الشركة. الشاشات العامة لصاحب أكثر من شركة بالعربي */
+function shLang() { setLang(shGeneral(S.tab) && shMulti() ? 'ar' : S.data ? (S.data.cfg || {}).lang || 'ar' : LANG); }
 function shNavBtn(t, cls, label) {
   var on = S.tab === t;
   return '<button type="button" class="sh-item' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '" data-act="tab" data-v="' + t + '"' + (on ? ' aria-current="page"' : '') + '>' + shIcon(t) + '<span>' + esc(label || shLabel(t)) + '</span></button>';
@@ -1151,7 +1659,7 @@ function shProjectRows() {
   return h + list.map(function (x) {
     var isHere = x.id === here, old = x.kind === 'link';
     var inner = shProjectLogo(x.id, 36, x.name) + '<span class="sh-rt"><b>' + esc(x.name) + '</b><small>' + (old ? 'الصفحة القديمة' : esc(x.about || '')) + '</small></span>';
-    return isHere ? shRow(inner + (cur ? shIcon('check') : ''), 'data-act="tab" data-v="overview"', cur) : shRow(inner + shIcon('out'), 'href="' + esc(x.url || '#') + '"', false, 'a');
+    return isHere ? shRow(inner + (cur ? shIcon('check') : ''), 'data-act="tab" data-v="overview"', cur) : old ? shRow(inner + shIcon('out'), 'href="' + esc(x.url || '#') + '"', false, 'a') : shRow(inner, 'data-co="' + esc(x.id) + '"', false);
   }).join('');
 }
 function shOpenSheet(kind) {
@@ -1174,6 +1682,7 @@ document.addEventListener('click', function (e) {
   var u = e.target.closest('[data-ui]');
   if (u) { var k = u.getAttribute('data-ui'); if (k === 'shut') shShut(); else shOpenSheet(k); return; }
   if (e.target.id === 'shSheet') { shShut(); return; }
+  var oc = e.target.closest('[data-co]'); if (oc) { shShut(); SH_USER_NAV = true; openCo(oc.getAttribute('data-co')); setTimeout(function () { SH_USER_NAV = false; }, 0); return; }
   var a = e.target.closest('[data-act]');
   if (a && a.getAttribute('data-act') === 'tab') { SH_USER_NAV = true; setTimeout(function () { SH_USER_NAV = false; }, 0); if (a.getAttribute('data-v') === S.tab) window.scrollTo(0, 0); }
   if (e.target.closest('#shSheet') && e.target.closest('.sh-row')) shShut();
@@ -1182,7 +1691,9 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
 window.addEventListener('popstate', function (e) {
   var t = e.state && e.state.shTab;
   shShut(); if (CUR) closeViewer();
-  if (!t || !S.data || S.locked) return;
+  if (!t || S.locked) return;
+  if (e.state.co && e.state.co !== shHere() && !shGeneral(t)) { openCo(e.state.co, t); return; }
+  if (!S.data) return;
   S.tab = t; S.dirty = false; S.itemEdit = null; S.rowEdit = null; S.payFor = null; S.cEdit = null; if (t !== 'team') S.link = null;
   SH_LAST = t; render(); if (t === 'team') teamCall('team', []);
 });
@@ -1213,7 +1724,7 @@ function shRestore(app, k) {
 }
 
 /* ---------- العرض ---------- */
-function shBarTabs() { return ['overview', 'sales', 'expenses', 'items', 'tasks', 'suppliers', 'decisions', 'team'].filter(tabOk).slice(0, 4); }
+function shBarTabs() { return ['overview', 'src_requests', 'src_deals', 'src_money', 'sales', 'expenses', 'items', 'tasks', 'suppliers', 'decisions', 'team'].filter(tabOk).slice(0, 4); }
 function shFrame() {
   var general = shGeneral(S.tab), d = S.data, name = d ? d.me.name : (S.cos && S.cos.name) || '';
   var project = general ? SYS_NAME : shMainName();
@@ -1237,7 +1748,7 @@ function shFrame() {
     side = shNavBtn('hub', '', 'الرئيسية') + (shPeople() ? shNavBtn('people') : '') +
       '<div class="sh-group">المشاريع</div>' + ((S.cos && S.cos.list) || []).map(function (x) {
         var inner = shProjectLogo(x.id, 24, x.name) + '<span>' + esc(x.name) + '</span>';
-        return x.id === shHere() ? '<button type="button" class="sh-item sh-proj" data-act="tab" data-v="overview">' + inner + '</button>' : '<a class="sh-item sh-proj" href="' + esc(x.url || '#') + '">' + inner + shIcon('out') + '</a>';
+        return x.id === shHere() ? '<button type="button" class="sh-item sh-proj" data-act="tab" data-v="overview">' + inner + '</button>' : x.kind === 'board' ? '<button type="button" class="sh-item sh-proj" data-co="' + esc(x.id) + '">' + inner + '</button>' : '<a class="sh-item sh-proj" href="' + esc(x.url || '#') + '">' + inner + shIcon('out') + '</a>';
       }).join('');
     bar = [shNavBtn('hub', 'sh-b', 'الرئيسية')].concat(shPeople() ? [shNavBtn('people', 'sh-b', 'الصلاحيات')] : []).concat([shNavBtn('account', 'sh-b')]).concat(can_switch ? ['<button type="button" class="sh-item sh-b" data-ui="switch" aria-haspopup="dialog">' + shIcon('switcher') + '<span>المشاريع</span></button>'] : []);
   } else {
@@ -1254,16 +1765,21 @@ function shFrame() {
 function render() {
   var d = S.data, app = document.getElementById('app'); S.pending = false;
   if (!d) {
-    if (S.noacc) { S.tab = 'hub'; shFrame(); app.innerHTML = hubTab(); SH_VIEW = ''; }
+    shLang(); if (S.noacc) { S.tab = 'hub'; shFrame(); app.innerHTML = hubTab(); SH_VIEW = ''; }
     return;
   }
-  S.me = d.me.name; if (!tabOk(S.tab) || (S.tab === 'people' && S.cos && !shPeople())) S.tab = 'overview';
+  shLang(); S.me = d.me.name; if (!tabOk(S.tab) || (S.tab === 'people' && S.cos && !shPeople())) S.tab = 'overview';
   if (phases().indexOf(S.phase) < 0) S.phase = phases()[0] || '';
   var view = S.tab, keep = view === SH_VIEW ? shKeep(app) : null;
   shFrame();
   var all = prep();
   var html = noteBox();
-  if (S.tab === 'overview') html += summary();
+  if (S.tab === 'overview' && d.src) html += srcHomeTab();
+  if (S.tab === 'src_requests') html += srcRequestsTab();
+  if (S.tab === 'src_deals') html += srcDealsTab();
+  if (S.tab === 'src_money') html += srcMoneyTab();
+  if (S.tab === 'src_contacts') html += srcContactsTab();
+  if (S.tab === 'overview' && (!d.src || modOn('sales') || modOn('purchases'))) html += summary();
   if (can('tasks') && (S.tab === 'overview' || S.tab === 'tasks')) {
     html += '<div class="row sh-phases"><span class="lbl">المرحلة:</span>' + phases().map(function (p) {
       var n = all.filter(function (t) { return t.phase === p && t.open; }).length;
@@ -1286,7 +1802,7 @@ function render() {
   if (keep) shRestore(app, keep);
   else {
     // قسم جديد: من فوق، وزر الرجوع بيرجّع للي قبله
-    if (SH_LAST !== view) { try { history[SH_LAST !== null && SH_USER_NAV ? 'pushState' : 'replaceState']({ shTab: view }, ''); } catch (e) {} }
+    if (SH_LAST !== view) { try { history[SH_LAST !== null && SH_USER_NAV ? 'pushState' : 'replaceState']({ shTab: view, co: shHere() }, ''); } catch (e) {} }
     SH_LAST = view; SH_VIEW = view; window.scrollTo(0, 0);
   }
 }
@@ -1316,6 +1832,7 @@ function shAttention() {
   if (can('purchases') && t.owe > 0) add('bad', 'باقي علينا للموردين', money(t.owe) + ' ' + cur() + '', 'expenses');
   if (can('sales') && t.due > 0) add('warn', 'مبيعات آجلة لسا ما انقبضت', money(t.due) + ' ' + cur() + '', 'sales');
   var waiting = can('sales') ? (S.data.sales || []).filter(function (x) { return x.delivered === 'لسا'; }).length : (S.data.deliver || []).length;
+  if (S.data.src) { var turn = S.data.src.requests.filter(function (r) { return !r.closed && r.ball === me; }).length; if (turn) add('warn', 'طلبات الدور فيها عليك', money(turn), 'src_requests'); }
   if (waiting) add('warn', 'طلبيات بانتظار التسليم', money(waiting), can('sales') ? 'sales' : 'overview');
   if (can('stock')) { var need = stockRows().filter(function (r) { return r.need > 0; }); if (need.length) add('bad', 'لازم نشتري: ' + esc(need.map(function (r) { return r.name; }).join('، ')), money(need.length), 'overview'); }
   if (can('tasks')) {
@@ -1332,7 +1849,7 @@ function hubTab() {
     var old = x.kind === 'link', mine = x.id === here;
     var inner = shProjectLogo(x.id, 48, x.name) + '<span class="sh-rt"><b>' + esc(x.name) + '</b><small>' + esc(x.about || '') + '</small></span>';
     var state = '<span class="sh-state' + (old ? '' : ' new') + '">' + (old ? 'بيفتح الصفحة القديمة' + shIcon('out') : 'على النظام الجديد') + '</span>';
-    var open = mine ? '<button type="button" class="sh-open" data-act="tab" data-v="overview">' + inner + state + shStats() + '</button>' : '<a class="sh-open" href="' + esc(x.url || '#') + '">' + inner + state + '</a>';
+    var open = mine ? '<button type="button" class="sh-open" data-act="tab" data-v="overview">' + inner + state + shStats() + '</button>' : !old ? '<button type="button" class="sh-open" data-co="' + esc(x.id) + '">' + inner + state + '</button>' : '<a class="sh-open" href="' + esc(x.url || '#') + '">' + inner + state + '</a>';
     return '<div class="sh-tile' + (mine ? ' wide' : '') + '">' + open + (c.owner && old ? '<button type="button" class="sh-drop" data-act="dropco" data-id="' + esc(x.id) + '" data-v="' + esc(x.name) + '" aria-label="شيل ' + esc(x.name) + ' من القائمة" title="شيله من القائمة">' + shIcon('close') + '</button>' : '') + '</div>';
   }).join('');
   return '<div class="sh-hello"><div><h1>أهلاً ' + esc(name) + '</h1><div class="muted">' + fmtDate(today()) + '</div></div></div>' +
@@ -1725,7 +2242,7 @@ function teamTab() {
     }).join('') + '</section>' +
     '<form data-form="newuser" class="card form">' + fin('شخص جديد', 'name', 'placeholder="الاسم" required', 'w2') + fsel('الدور', 'role', roleOpts(t.roles[1].id)) + '<div class="end"><button class="btn" type="submit">+ اعمله رابط دخول</button></div></form>' +
     listCard('مين بيشوف شو', '<div class="muted">الشريك بيشوف وبيعدّل كل إشي. اللي بيشوف المبيعات والمشتريات مع بعض بيقدر يحسب الربح.</div>' +
-      rtable(['القسم'].concat(roles.map(function (r) { return esc(r.name); })), AREA.map(function (a) {
+      rtable(['القسم'].concat(roles.map(function (r) { return esc(r.name); })), AREA.filter(function (a) { return modOn(a[0]); }).map(function (a) {
         return '<tr>' + tc('', '<span class="strong">' + a[1] + '</span>', 'ttl') + roles.map(function (r) { var v = r.can[a[0]][0] + r.can[a[0]][1]; return tc(esc(r.name), '<select class="fld" data-rrole="' + r.id + '" data-area="' + a[0] + '" aria-label="' + esc(r.name + ': ' + a[1]) + '">' + ['ما بيشوف', 'بيشوف', 'بيعدّل'].map(function (n, i) { return '<option value="' + i + '"' + (i === v ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>'); }).join('') + '</tr>';
       }).join('')));
 }
@@ -1835,7 +2352,8 @@ function nameForm(x) { return fin('الاسم', 'name', 'required maxlength="60"
 function catForm(x) { return nameForm(x) + (x.used ? '<p class="muted">النوع: ' + KIND_NAME[x.kind] + '. ما بيتغيّر لأنه البند مستعمل.</p>' : '<label class="f w2"><span class="lbl">النوع</span><select class="fld" name="kind">' + Object.keys(KIND_NAME).map(function (k) { return '<option value="' + k + '"' + (k === x.kind ? ' selected' : '') + '>' + KIND_NAME[k] + '</option>'; }).join('') + '</select></label>'); }
 function branchForm(x) { return nameForm(x) + fin('الدولة', 'country', 'maxlength="60" value="' + esc(x.country) + '"', 'w2') + (x.id ? '<label class="scheck"><input type="checkbox" name="active" value="1"' + (x.active ? ' checked' : '') + '> الفرع شغّال</label>' : ''); }
 
-function currencyForm(x) { var d = x.decimals == null ? 2 : x.decimals; return (x.used ? '<input type="hidden" name="name" value="' + esc(x.name) + '"><input type="hidden" name="decimals" value="' + d + '">' : fin('الرمز، مثل USD', 'name', 'required maxlength="10" value="' + esc(x.name) + '"') + fsel('خانات بعد الفاصلة', 'decimals', opts(['0', '1', '2', '3'], String(d)))) + fin('السعر: 1 منها كم ' + cur(), 'rate', NUM + ' value="' + esc(x.rate || '') + '"', 'w2'); }
+function currencyForm(x) { var d = x.decimals == null ? 2 : x.decimals; return (x.used ? '<input type="hidden" name="name" value="' + esc(x.name) + '"><input type="hidden" name="decimals" value="' + d + '">' : fin('الرمز، مثل USD', 'name', 'required maxlength="10" value="' + esc(x.name) + '"') + fsel('خانات بعد الفاصلة', 'decimals', opts(['0', '1', '2', '3'], String(d)))) + fsel('كيف بينكتب السعر', 'inverse', '<option value="0">1 منها كم ' + esc(cur()) + '</option><option value="1"' + (x.inverse ? ' selected' : '') + '>1 ' + esc(cur()) + ' كم منها</option>') + fin('السعر', 'rate', NUM + ' value="' + (x.rate ? r4(x.inverse ? 1 / x.rate : x.rate) : '') + '"'); }
+function r4(n) { return Math.round(n * 1e4) / 1e4; }
 /* شكل الشركة: الاسم واللون واللوجو */
 function brandForm(c) {
   var col = function (name, label, v) { return '<label class="f"><span class="lbl">' + label + '</span><input type="color" class="fld scolor" name="' + name + '" value="' + esc(v || '#4a5260') + '"></label>'; };
@@ -1849,13 +2367,14 @@ function brandsFold() { // كل المشاريع، من الرئيسية الع�
 
 function settingsTab() {
   var c = cfg(), set = S.data.settings, co = shCo(shHere()), on = c.branches.filter(function (b) { return b.active; });
-  return pageHead('الإعدادات') +
-    (can('money') ? '<section class="card sec">' + sHead('الشركاء والنسب', 'كل فرع إله شركاؤه ونسبه. ' + (isOwner() ? 'إنت بس بتقدر تغيّرها.' : 'صاحب النظام بس بيغيّرها.')) + on.map(branchCard).join('') + '</section>' : '') +
-    '<div class="sgrid"><section class="card sec">' + sHead('الفروع') + c.branches.map(function (b) { return listRow('branch', b, [b.country !== b.name ? esc(b.country) : '', b.active ? '' : 'مسكّر'].filter(Boolean).join(' · '), branchForm); }).join('') + listAdd('branch', branchForm, 'فرع') + '</section>' +
-    '<section class="card sec">' + sHead('أساسيات') + '<form class="sform" data-sform="basic">' + fin('عملة الشركة', 'currency', 'maxlength="10" value="' + esc(c.cur) + '"') + fsel('الحساب اللي بيطلع أول', 'default_account', '<option value="">ولا واحد</option>' + opts(S.data.accounts, c.account)) + fin('موعد الإطلاق', 'launch', 'type="date" value="' + esc(String(set.launch || '').slice(0, 10)) + '"') + fin('حرف أرقام المبيعات', 'number_sale', 'maxlength="6" value="' + esc((c.numbers || {}).sale) + '"') + fin('حرف أرقام المشتريات', 'number_buy', 'maxlength="6" value="' + esc((c.numbers || {}).buy) + '"') + '<p class="muted">تغيير اسم العملة ما بيحوّل الأرقام القديمة. والحرف الجديد للفواتير الجاية بس.</p>' + '<div class="row"><button class="btn" type="submit">احفظ</button></div></form></section>' +
-    '<section class="card sec">' + sHead('عملات ثانية', 'للفواتير اللي مش بعملة الشركة. السعر بيتحدّث لحاله من آخر فاتورة أو دفعة.') + curs().map(function (x) { return listRow('currency', { id: x.id, name: x.code, decimals: x.decimals, rate: x.rate, used: x.used }, x.rate ? '1 ' + esc(x.code) + ' = ' + x.rate + ' ' + cur() : 'بدون سعر', currencyForm, 1); }).join('') + listAdd('currency', currencyForm, 'عملة') + '</section>' +
-    '<section class="card sec">' + sHead('بنود المشتريات والمصاريف') + c.cats.map(function (x) { return listRow('cat', x, KIND_NAME[x.kind], catForm, !x.used); }).join('') + listAdd('cat', catForm, 'بند') + '</section>' +
-    '<section class="card sec">' + sHead('طرق الدفع') + c.methods.map(function (x) { return listRow('method', x, '', nameForm, 1); }).join('') + listAdd('method', nameForm, 'طريقة دفع') + sHead('مراحل المهام') + c.phases.map(function (x) { return listRow('phase', x, '', nameForm, 1); }).join('') + listAdd('phase', nameForm, 'مرحلة') + '</section></div>' +
+  var trade = modOn('sales') || modOn('purchases'), src = S.data.src;
+  return pageHead('الإعدادات') + (src ? srcSettings() : '') +
+    (can('money') && trade ? '<section class="card sec">' + sHead('الشركاء والنسب', 'كل فرع إله شركاؤه ونسبه. ' + (isOwner() ? 'إنت بس بتقدر تغيّرها.' : 'صاحب النظام بس بيغيّرها.')) + on.map(branchCard).join('') + '</section>' : '') +
+    '<div class="sgrid">' + (!trade ? '' : '<section class="card sec">' + sHead('الفروع') + c.branches.map(function (b) { return listRow('branch', b, [b.country !== b.name ? esc(b.country) : '', b.active ? '' : 'مسكّر'].filter(Boolean).join(' · '), branchForm); }).join('') + listAdd('branch', branchForm, 'فرع') + '</section>') +
+    '<section class="card sec">' + sHead('أساسيات') + '<form class="sform" data-sform="basic">' + fin('عملة الشركة', 'currency', 'maxlength="10" value="' + esc(c.cur) + '"') + fsel('لغة الشاشة', 'lang', '<option value="ar"' + (c.lang !== 'en' ? ' selected' : '') + '>العربية</option><option value="en"' + (c.lang === 'en' ? ' selected' : '') + '>English</option>') + (!src ? '' : fin('حرف أرقام الطلبات', 'number_request', 'maxlength="6" value="' + esc((c.numbers || {}).request) + '"') + fin('حرف أرقام الصفقات', 'number_deal', 'maxlength="6" value="' + esc((c.numbers || {}).deal) + '"')) + (!trade ? '' : fsel('الحساب اللي بيطلع أول', 'default_account', '<option value="">ولا واحد</option>' + opts(S.data.accounts, c.account)) + fin('موعد الإطلاق', 'launch', 'type="date" value="' + esc(String(set.launch || '').slice(0, 10)) + '"') + fin('حرف أرقام المبيعات', 'number_sale', 'maxlength="6" value="' + esc((c.numbers || {}).sale) + '"') + fin('حرف أرقام المشتريات', 'number_buy', 'maxlength="6" value="' + esc((c.numbers || {}).buy) + '"')) + '<p class="muted">تغيير اسم العملة ما بيحوّل الأرقام القديمة. والحرف الجديد للفواتير الجاية بس.</p>' + '<div class="row"><button class="btn" type="submit">احفظ</button></div></form></section>' +
+    '<section class="card sec">' + sHead('عملات ثانية', 'للفواتير اللي مش بعملة الشركة. السعر بيتحدّث لحاله من آخر فاتورة أو دفعة.') + curs().map(function (x) { return listRow('currency', { id: x.id, name: x.code, decimals: x.decimals, rate: x.rate, inverse: x.inverse, used: x.used }, !x.rate ? 'بدون سعر' : x.inverse ? '1 ' + cur() + ' = ' + r4(1 / x.rate) + ' ' + esc(x.code) : '1 ' + esc(x.code) + ' = ' + r4(x.rate) + ' ' + cur(), currencyForm, 1); }).join('') + listAdd('currency', currencyForm, 'عملة') + '</section>' +
+    (!trade && !modOn('stock') ? '' : '<section class="card sec">' + sHead('بنود المشتريات والمصاريف') + c.cats.map(function (x) { return listRow('cat', x, KIND_NAME[x.kind], catForm, !x.used); }).join('') + listAdd('cat', catForm, 'بند') + '</section>') +
+    '<section class="card sec">' + sHead('طرق الدفع') + c.methods.map(function (x) { return listRow('method', x, '', nameForm, 1); }).join('') + listAdd('method', nameForm, 'طريقة دفع') + (!modOn('tasks') ? '' : sHead('مراحل المهام') + c.phases.map(function (x) { return listRow('phase', x, '', nameForm, 1); }).join('') + listAdd('phase', nameForm, 'مرحلة')) + '</section></div>' +
     (isOwner() ? '<section class="card sec">' + sHead('الأقسام الشغّالة', 'القسم المسكّر بيختفي عند الكل، وبياناته بتضل محفوظة.') + '<div class="smods">' + c.modules.map(function (m) { var a = AREA.filter(function (x) { return x[0] === m.name; })[0]; return '<label class="scheck"><input type="checkbox" data-smod="' + m.name + '"' + (m.on ? ' checked' : '') + '> ' + (a ? a[1] : m.name) + '</label>'; }).join('') + '</div></section>' +
       (co ? '<section class="card sec">' + sHead('شكل الشركة') + brandForm(co) + '</section>' : '') : '');
 }
@@ -1895,7 +2414,7 @@ document.addEventListener('submit', function (e) {
   else if (k === 'basic') sCall('saveSettings', [v, S.me], 'انحفظ');
   else if (k === 'branch') sCall('saveBranch', [Number(id), v, S.me], 'انحفظ الفرع');
   else if (k === 'cat') sCall('saveCategory', [Number(id), v, S.me], 'انحفظ البند');
-  else if (k === 'currency') sCall('saveCurrency', [Number(id), v, S.me], 'انحفظت العملة');
+  else if (k === 'currency') { var ow = curs().filter(function (x) { return x.id === Number(id); })[0]; if (ow && ow.rate && !!ow.inverse === !!Number(v.inverse) && Number(v.rate) === r4(ow.inverse ? 1 / ow.rate : ow.rate)) v.rate = ow.rate; else if (Number(v.inverse) && Number(v.rate) > 0) v.rate = 1 / Number(v.rate); sCall('saveCurrency', [Number(id), v, S.me], 'انحفظت العملة'); }
   else if (k === 'method' || k === 'phase') { v.kind = k; sCall('saveListItem', [Number(id), v, S.me], 'انحفظ'); }
   else if (k === 'brand') { if (f.sLogo) v.logo = f.sLogo; api('saveCompany', [id, v], function (r) { S.cos = r; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (x) {} sDone(); toast('انحفظ الشكل'); render(); }, function (x) { toast(x.message); }); }
 });
@@ -1977,6 +2496,725 @@ function voidedFold(kinds, key) {
   var l = (S.data.voided || []).filter(function (x) { return kinds.indexOf(x.kind) > -1; }); if (!l.length) return '';
   return fold(key, 'الملغي · ' + l.length, '<div class="items">' + l.map(function (x) { return '<div class="item"><span class="txt">' + docNo(x) + ' ' + esc(x.text) + ' · <s>' + money(x.amount) + '</s><span class="sub">' + (x.reason ? 'السبب: ' + esc(x.reason) : 'انحذفت قبل ما يصير في أسباب') + ' · ' + esc([x.by, x.at].filter(Boolean).join(' · ')) + '</span></span></div>'; }).join('') + '</div>');
 }
+
+/* ---------- sourcing: buying for clients, for a commission (contract: erp/salam-api.md) ----------
+   As the server (cloudflare/src/sourcing.js) takes them: client, supplier, type, group, status, step, ball and
+   share "person" go by name; request, deal, quote and account ('a:3') by id; money ends as 'a:id', 'c:id', 'p:id', 'n:name'.
+   forms = what was typed (survives a re-draw), fresh = untouched start values, sent = waiting for the server. */
+var SRC = { forms: {}, fresh: {}, open: {}, sent: {}, ball: '', client: '' };
+
+function srcData() {
+  var d = (S.data && S.data.src) || {}, o = { def: d.def || {} };
+  ['requests', 'deals', 'moves', 'held', 'clients', 'suppliers', 'accounts', 'people', 'types', 'statuses', 'steps', 'groups', 'voided'].forEach(function (k) { o[k] = d[k] || []; });
+  return o;
+}
+function srcFind(list, v) { if (v === '' || v == null || v === 0) return null; return list.filter(function (x) { return x.name === v; })[0] || list.filter(function (x) { return String(x.id) === String(v); })[0] || null; }
+function srcName(list, v) { var x = srcFind(list, v); return x ? x.name : v ? String(v) : ''; }
+function srcPerson(v) { return srcName(srcData().people, v); }
+function srcNoClient() { return L('الزبون مش محدد', 'Client not set'); }
+function srcClient(v) { return srcName(srcData().clients, v) || srcNoClient(); }
+function srcIsMe(v) { return !!v && srcPerson(v) === S.me; }
+function srcPeople() { return srcData().people.map(function (p) { return p.name; }); }
+function srcNum(v) { return v === '' || v == null || isNaN(Number(v)) ? '' : Number(v); }
+function srcRef(v) { return /^\d+$/.test(String(v)) ? Number(v) : v || ''; }
+function srcD10(v) { return v ? String(v).slice(0, 10) : ''; }
+function srcDate(v) { return v ? '<bdi dir="ltr">' + esc(srcD10(v)) + '</bdi>' : ''; }
+function srcM(n) { n = r2(Number(n) || 0); return '<bdi class="src-m" dir="ltr">' + (n < 0 ? '−' : '') + money(Math.abs(n)) + '</bdi> <small>' + cur() + '</small>'; }
+function srcCopy(x) { return JSON.parse(JSON.stringify(x)); }
+// السيرفر ما بيبعت الأسعار إلا لمين إله «المصاري»، فبدونها ما في تسعير
+function srcCanPrice() { return can('sourcing', 1) && can('money'); }
+/** The page calls this when another company is opened */
+function srcReset() {
+  SRC.forms = {}; SRC.fresh = {}; SRC.open = {}; SRC.sent = {}; SRC.ball = ''; SRC.client = '';
+  Object.keys((S && S.open) || {}).forEach(function (k) { if (/^(src-|more-|msgs-)/.test(k)) delete S.open[k]; });
+  S.dirty = false;
+}
+function srcArrow() { return '<span class="src-arrow" aria-hidden="true">' + L('←', '→') + '</span>'; }
+
+/* ---------- currencies: the server wants "own currency per 1 unit"; inverse ones are shown the other way round ---------- */
+function srcCurOf(code) { return curs().filter(function (c) { return c.code === code; })[0] || null; }
+function srcInv(code) { var c = srcCurOf(code); return !!(c && Number(c.inverse) === 1); }
+function srcFlip(code, n) { n = Number(n); return !n ? '' : srcInv(code) ? 1 / n : n; }
+function srcShow(code, rate) { var t = srcFlip(code, rate); return t === '' ? '' : Number(t.toPrecision(8)); }
+function srcSetRate(s, code, rate) { s.rate = srcShow(code, rate); s.rateShown = s.rate; s.rateExact = Number(rate) || ''; }
+// ما حدا لمس السعر: ينبعت مثل ما هو، بدون ما يتغيّر من القلب والتقريب
+function srcRateOut(s) { return !s.currency ? '' : String(s.rate) === String(s.rateShown) ? s.rateExact : srcFlip(s.currency, s.rate); }
+function srcRateLabel(code) { var a = srcInv(code) ? cfg().cur : code, b = srcInv(code) ? code : cfg().cur; return L('السعر: 1 ' + esc(a) + ' كم ' + esc(b), 'Rate: 1 ' + esc(a) + ' = ? ' + esc(b)); }
+function srcFxNote(s, amount) {
+  var code = s.currency, rate = Number(srcRateOut(s)), last = Number(lastRate(code));
+  if (!code || !rate) return '';
+  var off = last && Math.abs(rate / last - 1) > .02;
+  return (Number(amount) ? L('بتساوي ', 'That is ') + '<b>' + srcM(Number(amount) * rate) + '</b>' : '') +
+    (off ? '<span class="src-warn" role="alert">' + L('السعر بعيد أكتر من 2% عن آخر سعر (', 'This rate is more than 2% away from the last one (') + srcShow(code, last) + L('). تأكد منه.', '). Please check it.') + '</span>' : '');
+}
+function srcCurFields(key, s, priceHtml) {
+  if (!curs().length) return priceHtml;
+  return priceHtml + srcSel(key, 'currency', L('العملة', 'Currency'), srcOpt('', cfg().cur, s.currency) + curs().map(function (c) { return srcOpt(c.code, c.code, s.currency); }).join(''), '', 'data-redraw') +
+    (s.currency ? srcIn(key, 'rate', srcRateLabel(s.currency), s.rate, 'number', '', 'min="0" step="any" inputmode="decimal" required') : '');
+}
+
+/* ---------- form pieces ---------- */
+function srcId(key, path) { return ('srcf-' + key + '-' + path).replace(/[^\w-]/g, '-'); }
+function srcLab(label, ctl, cls) { return '<label class="f' + (cls ? ' ' + cls : '') + '"><span class="lbl">' + label + '</span>' + ctl + '</label>'; }
+function srcIn(key, path, label, val, type, cls, extra) { return srcLab(label, '<input class="fld" id="' + srcId(key, path) + '" data-f="' + path + '" type="' + (type || 'text') + '" value="' + esc(val) + '" ' + (extra || '') + '>', cls); }
+function srcNumIn(key, path, label, val, cls, extra) { return srcIn(key, path, label, val, 'number', cls, 'step="any" inputmode="decimal" ' + (extra || '')); }
+function srcSel(key, path, label, options, cls, extra) { return srcLab(label, '<select class="fld" id="' + srcId(key, path) + '" data-f="' + path + '" ' + (extra || '') + '>' + options + '</select>', cls); }
+function srcText(key, path, label, val, cls, extra) { return srcLab(label, '<textarea class="fld" id="' + srcId(key, path) + '" data-f="' + path + '" rows="2" ' + (extra || '') + '>' + esc(val) + '</textarea>', cls); }
+function srcCheck(key, path, label, val, cls) { return '<label class="src-check' + (cls ? ' ' + cls : '') + '"><input type="checkbox" id="' + srcId(key, path) + '" data-f="' + path + '"' + (Number(val) ? ' checked' : '') + '><span>' + label + '</span></label>'; }
+function srcOpt(v, text, sel) { return '<option value="' + esc(v) + '"' + (String(v) === String(sel == null ? '' : sel) ? ' selected' : '') + '>' + esc(text) + '</option>'; }
+// القيمة هي الاسم: هيك السيرفر بياخدها
+function srcOpts(list, ref, none) { return srcNameOpts(list.map(nameOf), srcName(list, ref), none); }
+// زبون أو مورد مش موجود: بينكتب اسمه من نفس القائمة، والسيرفر بيضيفه
+function srcNewOpts(list, ref, none) { return srcOpts(list, ref, none) + srcOpt('+new', L('+ اسم جديد…', '+ New name…')); }
+document.addEventListener('change', function (e) {
+  var el = e.target; if (el.tagName !== 'SELECT' || el.value !== '+new') return;
+  var n = (window.prompt(L('اكتب الاسم', 'Write the name')) || '').trim().slice(0, 80), o = Array.prototype.filter.call(el.options, function (x) { return x.value === n; })[0];
+  if (n && !o) { o = document.createElement('option'); o.value = o.textContent = n; el.insertBefore(o, el.lastChild); } el.value = n;
+}, true);
+function srcNameOpts(names, sel, none) { return (none == null ? '' : srcOpt('', none, sel)) + names.concat(sel && names.indexOf(sel) < 0 ? [sel] : []).map(function (n) { return srcOpt(n, n, sel); }).join(''); }
+function srcBtn(act, text, attrs, cls) { return '<button type="button" class="' + (cls || 'btn2') + '" data-src="' + act + '" ' + (attrs || '') + '>' + text + '</button>'; }
+function srcKeyAttr(key) { return 'data-key="' + esc(key) + '"'; }
+function srcForm(type, key, id, body, cls) { return '<form class="form src-form' + (cls ? ' ' + cls : '') + '" data-srcform="' + type + '" data-key="' + esc(key) + '" data-id="' + esc(id) + '">' + body + '</form>'; }
+function srcEnd(label, key) { return '<div class="end"><button class="btn" type="submit">' + label + '</button>' + (key ? srcBtn('close', L('إلغاء', 'Cancel'), srcKeyAttr(key), 'tbtn') : '') + '</div>'; }
+function srcState(key, init) { return SRC.forms[key] || (SRC.fresh[key] = init()); }
+// مطويّة مفتاحها بيدخل بنص العنوان (مخفي)، عشان ما تنفتح مطويّة تانية بنفس الاسم بعد إعادة الرسم
+function srcFold(key, title, body, cls) {
+  return '<details class="fold' + (cls ? ' ' + cls : '') + '" data-fold="' + esc(key) + '"' + (S.open && S.open[key] ? ' open' : '') + '><summary>' + title + '<span hidden> ' + esc(key.replace(/\d/g, function (n) { return 'abcdefghij'[n]; })) + '</span></summary><div class="card body">' + body + '</div></details>';
+}
+function srcVoided(kinds, key) {
+  var l = srcData().voided.filter(function (x) { return kinds.indexOf(x.kind) > -1; }); if (!l.length) return '';
+  return '<div>' + srcFold(key, L('الملغي', 'Voided') + ' · ' + l.length, '<div class="items">' + l.map(function (x) {
+    return '<div class="item"><span class="txt">' + docNo(x) + ' ' + esc(x.text) + (Number(x.amount) && can('money') ? ' · <s>' + srcM(x.amount) + '</s>' : '') + '<span class="sub">' + L('السبب: ', 'Reason: ') + esc(x.reason) + ' · ' + esc([x.by, x.at].filter(Boolean).join(' · ')) + '</span></span></div>';
+  }).join('') + '</div>') + '</div>';
+}
+function srcPage(title, body, extra) { return '<div class="src">' + pageHead(title, extra) + body + '</div>'; }
+function srcEmpty(text) { return '<div class="card empty">' + text + '</div>'; }
+// مش class بيبلّش بـ btn: strip() بتشيل أزرار التنقّل اللي هيك
+function srcGo(tab, text, attrs, cls) { return '<button type="button" class="' + (cls || 'src-go btn2') + '" data-act="tab" data-v="' + tab + '" ' + (attrs || '') + '>' + text + '</button>'; }
+
+/* ---------- shares editor (percentages) ---------- */
+function srcBasis(b) { return b === 'total' ? L('من المجموع', 'of the total') : L('من البضاعة', 'of the goods'); }
+function srcSharesText(list) { return (list || []).map(function (x) { return esc(srcPerson(x.person)) + ' <bdi>' + pct(Number(x.pct)) + '</bdi> ' + srcBasis(x.basis); }).join(' · '); }
+function srcSharesCopy(list) { return (list || []).map(function (x) { return { person: srcPerson(x.person), pct: x.pct, basis: x.basis || 'goods' }; }); }
+function srcSharesEd(key, list, hint) {
+  return '<fieldset class="src-box full"><legend>' + L('نسب العمولة', 'Commission percentages') + '</legend>' + (hint ? '<p class="muted">' + hint + '</p>' : '') + list.map(function (x, i) {
+    return '<div class="src-share">' + srcSel(key, 'shares.' + i + '.person', L('مين', 'Who'), srcNameOpts(srcPeople(), x.person, L('اختار…', 'Choose…'))) +
+      srcNumIn(key, 'shares.' + i + '.pct', L('النسبة %', 'Percent'), x.pct) +
+      srcSel(key, 'shares.' + i + '.basis', L('على شو', 'Based on'), srcOpt('goods', srcBasis('goods'), x.basis) + srcOpt('total', srcBasis('total'), x.basis)) +
+      srcBtn('delrow', L('شيل', 'Remove'), srcKeyAttr(key) + ' data-list="shares" data-i="' + i + '"', 'tbtn danger') + '</div>';
+  }).join('') + '<div>' + srcBtn('addshare', L('+ نسبة', '+ Percentage'), srcKeyAttr(key)) + '</div></fieldset>';
+}
+// null = في سطر ناقص
+function srcSharesOut(list) {
+  var l = (list || []).filter(function (x) { return x.person || x.pct !== ''; });
+  if (l.some(function (x) { return !x.person || !(Number(x.pct) > 0); }) || l.reduce(function (n, x) { return n + Number(x.pct); }, 0) > 100) return null;
+  return l.map(function (x) { return { person: x.person, pct: Number(x.pct), basis: x.basis || 'goods' }; });
+}
+
+/* ---------- places money goes ---------- */
+function srcPlaces(none, extra, sel) {
+  return srcOpt('', none, sel) + srcOpt(extra[0], extra[1], sel) + srcData().accounts.map(function (a) { return srcOpt('a:' + a.id, L('حسابنا: ', 'Our account: ') + a.name, sel); }).join('');
+}
+function srcPaysTo(sel) { return srcPlaces(L('لسا مش محدد', 'Not decided'), ['supplier', L('للمورد دغري', 'Straight to the supplier')], sel); }
+function srcPaidBy(sel) { return srcPlaces(L('لسا مش محدد', 'Not decided'), ['client', L('الزبون', 'The client')], sel); }
+function srcPlaceName(v) {
+  if (v === 'supplier') return L('للمورد دغري', 'straight to the supplier');
+  if (v === 'client') return L('الزبون', 'the client');
+  return String(v || '').indexOf('a:') === 0 ? srcName(srcData().accounts, v.slice(2)) : L('لسا مش محدد', 'not decided');
+}
+function srcOnTopText(v) { return Number(v) ? L('العمولة بتنزاد فوق السعر', 'Commission added on top') : L('العمولة من ضمن السعر', 'Commission inside the price'); }
+function srcOnTopOpts(sel, none) { return (none == null ? '' : srcOpt('', none, sel)) + srcOpt(1, srcOnTopText(1), sel) + srcOpt(0, srcOnTopText(0), sel); }
+
+/* ---------- sending: what was typed stays until the server says yes ---------- */
+function srcPending(key) { var e = SRC.sent[key]; return !!e && S.data === e.data && e.data.ver === e.ver; }
+function srcStale() { if (!S.stale) return false; toast(L('ثواني، عم نجيب آخر نسخة…', 'One moment, getting the latest copy…')); return true; }
+function srcCall(fn, args, msg, key) {
+  if (srcStale() || (key && srcPending(key))) return false;
+  if (key) SRC.sent[key] = { data: S.data, ver: S.data.ver };
+  call(fn, args.concat([S.me]), msg);
+  return true;
+}
+// نجح: S.data تبدّلت والقديمة ما انلمست. فشل: call بتصفّر ver القديمة
+function srcSettle() {
+  var done = false;
+  Object.keys(SRC.sent).forEach(function (k) {
+    var e = SRC.sent[k]; if (S.data === e.data) return;
+    if (e.data.ver === e.ver) { srcDrop(k); done = true; }
+    delete SRC.sent[k];
+  });
+  if (done) S.dirty = Object.keys(SRC.forms).length > 0;
+}
+function srcDrop(key) { delete SRC.forms[key]; delete SRC.fresh[key]; delete SRC.open[key]; if (S.open) delete S.open[key]; }
+
+/* ================= requests ================= */
+function srcGroups(list) { return srcData().groups.map(function (g) { return { name: g.name, list: list.filter(function (r) { return srcFind([g], r.group); }) }; }).concat([{ name: L('بدون مجموعة', 'No group'), list: list.filter(function (r) { return !srcFind(srcData().groups, r.group); }) }]).filter(function (g) { return g.list.length; }); }
+function srcReqForm(key, r) {
+  var d = srcData(), s = srcState(key, function () {
+    return r ? { client: srcName(d.clients, r.client), date: srcD10(r.date), what: r.what || '', qty: r.qty == null ? '' : r.qty, group: srcName(d.groups, r.group), status: srcName(d.statuses, r.status), ball: srcPerson(r.ball), notes: r.notes || '' }
+      : { client: '', date: today(), what: '', qty: '', group: '', status: '', ball: '', notes: '' };
+  });
+  return srcForm('request', key, r ? r.id : 0,
+    srcSel(key, 'client', L('الزبون', 'Client'), srcNewOpts(d.clients, s.client, srcNoClient()), 'w2') +
+    srcIn(key, 'date', L('التاريخ', 'Date'), s.date, 'date') +
+    srcIn(key, 'qty', L('الكمية', 'Quantity'), s.qty) +
+    srcIn(key, 'what', L('شو المطلوب', 'What is needed'), s.what, 'text', 'full', 'required') +
+    srcSel(key, 'group', L('المجموعة', 'Group'), srcOpts(d.groups, s.group, '—')) +
+    srcSel(key, 'status', L('الحالة', 'Status'), srcOpts(d.statuses, s.status, '—')) +
+    srcSel(key, 'ball', L('الدور عند', 'Whose turn'), srcNameOpts(srcPeople(), s.ball, '—'), 'w2') +
+    srcText(key, 'notes', L('ملاحظات', 'Notes'), s.notes, 'full') +
+    srcEnd(r ? L('احفظ الطلب', 'Save request') : L('+ أضف الطلب', '+ Add request'), r ? key : ''));
+}
+function srcQuoteForm(r, q) {
+  var d = srcData(), key = 'quote:' + r.id + ':' + (q ? q.id : 0), s = srcState(key, function () {
+    var s = q ? { supplier: srcName(d.suppliers, q.supplier), what: q.what || '', price: q.price, currency: q.cur || '', moq: q.moq == null ? '' : q.moq, days: q.days == null ? '' : q.days, on: srcD10(q.on), until: srcD10(q.until), notes: q.notes || '' }
+      : { supplier: '', what: '', price: '', currency: '', moq: '', days: '', on: today(), until: '', notes: '' };
+    srcSetRate(s, s.currency, q ? q.rate : ''); return s;
+  });
+  return srcForm('quote', key, q ? q.id : 0,
+    '<input type="hidden" data-f="request" value="' + esc(r.id) + '">' +
+    srcSel(key, 'supplier', L('المورد', 'Supplier'), srcNewOpts(d.suppliers, s.supplier, L('اختار…', 'Choose…')), 'w2', 'required') +
+    srcIn(key, 'what', L('شو بالضبط', 'Exactly what'), s.what, 'text', 'w2') +
+    srcCurFields(key, s, srcNumIn(key, 'price', L('سعر الوحدة', 'Unit price'), s.price, '', 'min="0" required')) +
+    '<div class="src-note full muted" data-srcfx>' + srcFxNote(s, s.price) + '</div>' +
+    srcNumIn(key, 'moq', L('أقل كمية', 'Minimum order'), s.moq, '', 'min="0"') + srcNumIn(key, 'days', L('أيام التجهيز', 'Lead time (days)'), s.days, '', 'min="0"') +
+    srcIn(key, 'on', L('تاريخ العرض', 'Quoted on'), s.on, 'date') + srcIn(key, 'until', L('صالح لحد', 'Valid until'), s.until, 'date') +
+    srcText(key, 'notes', L('ملاحظات', 'Notes'), s.notes, 'full') +
+    srcEnd(L('احفظ العرض', 'Save quote'), key), 'src-sub');
+}
+function srcQuoteRow(r, q) {
+  var d = srcData(), edit = can('sourcing', 1), key = 'quote:' + r.id + ':' + q.id, late = q.until && srcD10(q.until) < today();
+  if (edit && SRC.open[key]) return '<div class="item">' + srcQuoteForm(r, q) + '</div>';
+  var facts = [q.moq ? L('أقل كمية ', 'Min. ') + esc(q.moq) : '', q.days ? L('تجهيز ', 'Lead ') + esc(q.days) + L(' يوم', ' days') : '', q.on ? L('بتاريخ ', 'On ') + srcDate(q.on) : '', q.until ? (late ? '<span class="src-bad">' + L('خلص بتاريخ ', 'Expired ') : '<span>' + L('صالح لحد ', 'Valid until ')) + srcDate(q.until) + '</span>' : ''].filter(Boolean).join(' · ');
+  return '<div class="item src-quote' + (Number(q.chosen) ? ' chosen' : '') + '"><div class="txt"><div class="src-line-h"><b class="strong">' + esc(srcName(d.suppliers, q.supplier)) + '</b><b class="strong">' + srcM(q.base) + '</b></div>' +
+    (q.what ? '<div>' + esc(q.what) + '</div>' : '') + (q.cur ? '<div class="muted">' + fxm(q.price, q.cur) + L(' على ', ' at ') + '<bdi dir="ltr">' + srcShow(q.cur, q.rate) + '</bdi></div>' : '') +
+    (facts ? '<div class="muted">' + facts + '</div>' : '') + (q.notes ? '<div class="muted">' + esc(q.notes) + '</div>' : '') + (Number(q.chosen) ? '<span class="chip c-done">' + L('المختار', 'Chosen') + '</span>' : '') + '</div>' +
+    (edit ? '<div class="src-acts">' + srcBtn('choose', Number(q.chosen) ? L('شيل الاختيار', 'Unchoose') : L('اختاره', 'Choose'), 'data-id="' + q.id + '" data-v="' + (Number(q.chosen) ? 0 : 1) + '"') + srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key), 'tbtn') + srcBtn('voidquote', L('إلغاء العرض', 'Void'), 'data-id="' + q.id + '"', 'tbtn danger') + '</div>' : '') + '</div>';
+}
+function srcMsg(m) { return '<div class="src-msg' + (srcIsMe(m.by) ? ' mine' : '') + '"><div class="lbl">' + esc(srcPerson(m.by)) + ' · <bdi dir="ltr">' + esc(String(m.at || '').slice(0, 16).replace('T', ' ')) + '</bdi></div><div class="notes">' + esc(m.text) + '</div></div>'; }
+function srcReqCard(r) {
+  var d = srcData(), edit = can('sourcing', 1), key = 'req:' + r.id, msgs = r.msgs || [], quotes = r.quotes || [];
+  if (edit && SRC.open[key]) return '<article class="card src-card editing src-wide"><h3>' + L('تعديل الطلب ', 'Edit request ') + docNo(r) + '</h3>' + srcReqForm(key, r) + '</article>';
+  var closed = Number(r.closed), nkey = 'quote:' + r.id + ':0', rkey = 'reply:' + r.id;
+  var head = '<div class="src-head"><div class="src-title"><h3>' + esc(r.what) + '</h3>' + docNo(r, 1) + '</div>' +
+    (closed ? '<span class="chip c-owner">' + L('مسكّر', 'Closed') + '</span>' : r.ball ? '<span class="chip ' + (srcIsMe(r.ball) ? 'c-late' : 'c-doing') + '">' + L('الدور عند ', 'Turn: ') + esc(srcPerson(r.ball)) + '</span>' : '') + '</div>';
+  var meta = '<div class="src-meta"><span>' + (r.client ? '<span class="lbl">' + L('الزبون', 'Client') + '</span> ' : '') + esc(srcClient(r.client)) + '</span>' + (r.qty ? '<span><span class="lbl">' + L('الكمية', 'Qty') + '</span> ' + esc(r.qty) + '</span>' : '') + (r.date ? '<span>' + srcDate(r.date) + '</span>' : '') + '</div>';
+  var status = edit ? '<label class="f src-status"><span class="lbl">' + L('الحالة', 'Status') + '</span><select class="fld" id="src-st-' + r.id + '" data-srcset="status" data-id="' + r.id + '">' + srcOpts(d.statuses, r.status, '—') + '</select></label>' : r.status ? '<div><span class="chip c-owner">' + esc(srcName(d.statuses, r.status)) + '</span></div>' : '';
+  var links = (r.deals || []).map(function (id) { var x = srcFind(d.deals, id); return x ? srcGo('src_deals', L('الصفقة ', 'Deal ') + '<bdi dir="ltr">' + esc(x.no) + '</bdi>') : ''; }).join('');
+  var old = msgs.slice(0, -2), replying = edit && SRC.open[rkey], quoting = edit && SRC.open[nkey];
+  var thread = msgs.length ? '<div class="src-sec"><h4>' + L('المحادثة', 'Messages') + '</h4>' + (old.length ? '<div>' + srcFold('msgs-' + r.id, L('رسائل أقدم', 'Older messages') + ' · ' + old.length, old.map(srcMsg).join(''), 'src-mini') + '</div>' : '') + msgs.slice(-2).map(srcMsg).join('') + '</div>' : '';
+  if (replying) {
+    var s = srcState(rkey, function () { return { text: '', ball: '' }; });
+    thread += '<div class="src-sec">' + srcForm('reply', rkey, r.id, srcText(rkey, 'text', L('ردّك', 'Your reply'), s.text, 'full', 'required') + srcSel(rkey, 'ball', L('الدور بعدها عند', 'Next turn'), srcOpt('', L('الطرف التاني', 'The other side'), s.ball) + srcPeople().map(function (p) { return srcOpt(p, p, s.ball); }).join(''), 'full') + srcEnd(L('ابعت الرد', 'Send reply'), rkey)) + '</div>';
+  }
+  var qbox = (quotes.length ? '<div class="src-sec"><h4>' + L('عروض الموردين', 'Supplier quotes') + ' · ' + quotes.length + '</h4><div class="items">' + quotes.map(function (q) { return srcQuoteRow(r, q); }).join('') + '</div></div>' : '') + (quoting ? srcQuoteForm(r) : '');
+  var acts = !edit ? '' : (replying ? '' : srcBtn('open', L('رد', 'Reply'), srcKeyAttr(rkey))) + (quoting ? '' : srcBtn('open', L('+ عرض مورد', '+ Quote'), srcKeyAttr(nkey))) +
+    (quotes.length && srcCanPrice() ? srcGo('src_deals', L('اعمل عرض للزبون', 'Make an offer'), 'data-srcoffer="' + r.id + '"', 'src-go btn2 src-primary') : '');
+  if (acts) qbox += '<div class="src-acts">' + acts + '</div>';
+  var foot = (links ? '<div class="src-acts">' + links + '</div>' : '') + (edit ? '<div class="src-foot">' + srcBtn('open', L('عدّل الطلب', 'Edit request'), srcKeyAttr(key), 'tbtn') + srcBtn('voidreq', L('إلغاء الطلب', 'Void request'), 'data-id="' + r.id + '"', 'tbtn danger') + '</div>' : '');
+  return '<article class="card src-card' + (srcIsMe(r.ball) && !closed ? ' mine' : '') + '">' + head + meta + status + (r.notes ? '<div class="notes">' + esc(r.notes) + '</div>' : '') + attBar('طلب', r.id, edit) + thread + qbox + foot + '</article>';
+}
+function srcRequestsTab() {
+  srcSettle();
+  var d = srcData(), edit = can('sourcing', 1);
+  var balls = []; d.requests.forEach(function (r) { var p = srcPerson(r.ball); if (p && !Number(r.closed) && balls.indexOf(p) < 0) balls.push(p); });
+  if (SRC.ball && balls.indexOf(SRC.ball) < 0) balls.push(SRC.ball);
+  var filters = '<div class="src-filters"><div class="row" role="group" aria-label="' + L('عند مين الدور', 'Whose turn') + '">' + [''].concat(balls).map(function (p) {
+    return '<button type="button" class="pill' + (SRC.ball === p ? ' on' : '') + '" aria-pressed="' + (SRC.ball === p) + '" data-src="ball" data-v="' + esc(p) + '">' + (p ? esc(p) : L('الكل', 'All')) + '</button>';
+  }).join('') + '</div><label class="f"><span class="lbl">' + L('الزبون', 'Client') + '</span><select class="fld" id="src-fclient" data-srcfilter="client">' + srcOpts(d.clients, SRC.client, L('كل الزباين', 'All clients')) + '</select></label></div>';
+  var list = newest(d.requests).filter(function (r) { return (!SRC.ball || srcPerson(r.ball) === SRC.ball) && (!SRC.client || srcName(d.clients, r.client) === SRC.client); });
+  var open = list.filter(function (r) { return !Number(r.closed); }), closed = list.filter(function (r) { return Number(r.closed); });
+  return srcPage(L('الطلبات', 'Requests'),
+    (edit ? '<div>' + srcFold('src-newreq', L('طلب جديد', 'New request'), srcReqForm('req:0'), 'main') + '</div>' : '') + filters +
+    (open.length ? srcGroups(open).map(function (g) { return '<section class="src-group"><h2>' + esc(g.name) + ' <span class="chip count-chip">' + g.list.length + '</span></h2><div class="src-grid">' + g.list.map(srcReqCard).join('') + '</div></section>'; }).join('') : srcEmpty(L('ما في طلبات مفتوحة هون.', 'No open requests here.'))) +
+    (closed.length ? '<div>' + srcFold('src-closed', L('المسكّرة', 'Closed') + ' · ' + closed.length, '<div class="src-grid">' + closed.map(srcReqCard).join('') + '</div>', 'src-plain') + '</div>' : '') +
+    srcVoided(['request', 'quote'], 'src-vreq'));
+}
+
+/* ================= deals ================= */
+var SRC_KINDS = ['goods', 'shipping', 'other'];
+function srcKind(k) { return k === 'shipping' ? L('شحن', 'Shipping') : k === 'other' ? L('غيره', 'Other') : L('بضاعة', 'Goods'); }
+function srcKindOpts(sel) { return SRC_KINDS.map(function (k) { return srcOpt(k, srcKind(k), sel); }).join(''); }
+function srcDealState(x) { return { offer: L('عرض، لسا ما انبعت', 'Draft offer'), sent: L('انبعت للزبون', 'Sent to client'), approved: L('الزبون وافق', 'Approved'), done: L('خلصت', 'Done') }[x] || x; }
+var SRC_STATE_CLS = { offer: 'c-owner', sent: 'c-doing', approved: 'c-done', done: 'c-owner' };
+function srcClientShares(c) {
+  var d = srcData(); if (!c) return [];
+  if (c.shares && c.shares.length) return srcSharesCopy(c.shares);
+  var t = srcFind(d.types, c.type || d.def.type); return t ? srcSharesCopy(t.shares) : [];
+}
+function srcClientDefaults(s) {
+  var d = srcData(), c = srcFind(d.clients, s.client);
+  s.onTop = String(Number(c && c.onTop !== '' && c.onTop != null ? c.onTop : d.def.onTop) || 0);
+  s.paysTo = (c && c.paysTo) || d.def.paysTo || ''; s.paidBy = d.def.paidBy || '';
+  if (!s.sharesTouched) { s.shares = srcClientShares(c); s.keepShares = false; }
+}
+function srcLine(x) { return x ? { id: x.id, kind: x.kind || 'goods', what: x.what || '', supplier: srcName(srcData().suppliers, x.supplier), qty: x.qty == null ? '' : x.qty, price: x.price == null ? '' : x.price, amount: x.amount == null ? '' : x.amount, cost: x.cost == null ? '' : x.cost, notes: x.notes || '' } : { kind: 'goods', what: '', supplier: '', qty: '', price: '', amount: '', cost: '', notes: '' }; }
+function srcReqLines(r) {
+  var qty = srcNum(parseFloat(r.qty)), chosen = (r.quotes || []).filter(function (q) { return Number(q.chosen); });
+  if (!chosen.length) return [Object.assign(srcLine(), { what: r.what || '', qty: qty })];
+  return chosen.map(function (q) { var base = srcNum(q.base), t = qty !== '' && base !== '' ? r2(qty * base) : ''; return Object.assign(srcLine(), { what: q.what || r.what || '', supplier: srcName(srcData().suppliers, q.supplier), qty: qty, price: base, amount: t, cost: t, unitCost: base }); });
+}
+function srcNewDeal(r) {
+  var s = { request: 0, client: '', date: today(), lines: [srcLine()], shares: [], terms: '', payDays: '', dueOn: '', notes: '' };
+  if (r) { s.request = r.id; s.client = srcName(srcData().clients, r.client); s.lines = srcReqLines(r); s.fromReq = true; }
+  srcClientDefaults(s); return s;
+}
+function srcDealEdit(x) {
+  var s = { request: x.request || 0, client: srcName(srcData().clients, x.client), date: srcD10(x.date), lines: (x.lines || []).map(srcLine), shares: [], terms: x.terms || '', payDays: x.payDays == null ? '' : x.payDays, dueOn: srcD10(x.dueOn), notes: x.notes || '' };
+  srcClientDefaults(s);
+  s.onTop = String(Number(x.onTop) || 0); s.paysTo = x.paysTo || ''; s.paidBy = x.paidBy || '';
+  // النسب المثبّتة عالصفقة بتنبعت مثل ما هي، حتى لو نسب الزبون تغيّرت
+  if (x.shares) { s.shares = srcSharesCopy(x.shares); s.keepShares = true; }
+  return s;
+}
+function srcCalc(s) {
+  var t = { goods: 0, shipping: 0, other: 0 };
+  s.lines.forEach(function (l) { t[l.kind] += Number(l.amount) || 0; });
+  t.lines = t.goods + t.shipping + t.other;
+  t.commission = (s.shares || []).reduce(function (n, x) { return n + (Number(x.pct) || 0) / 100 * (x.basis === 'total' ? t.lines : t.goods); }, 0);
+  t.total = t.lines + (Number(s.onTop) ? t.commission : 0);
+  return t;
+}
+function srcTotalHtml(s) {
+  var t = srcCalc(s), m = can('money');
+  return '<div class="src-totals"><span>' + L('البضاعة', 'Goods') + ' <b>' + srcM(t.goods) + '</b></span>' + (t.shipping ? '<span>' + L('الشحن', 'Shipping') + ' <b>' + srcM(t.shipping) + '</b></span>' : '') + (t.other ? '<span>' + L('غيره', 'Other') + ' <b>' + srcM(t.other) + '</b></span>' : '') +
+    (m ? '<span>' + L('العمولة تقريباً', 'Commission, about') + ' <b>' + srcM(t.commission) + '</b></span>' : '') + '</div><div class="src-grand">' + (m || !Number(s.onTop) ? L('على الزبون', 'Client pays') : L('مجموع السطور', 'Lines total')) + ' <b>' + srcM(m ? t.total : t.lines) + '</b></div>';
+}
+function srcSupOpts(ref) { return srcNewOpts(srcData().suppliers, ref, '—'); }
+function srcDealForm(key, x) {
+  var d = srcData(), s = srcState(key, function () { return x ? srcDealEdit(x) : srcNewDeal(); }), m = can('money');
+  var lines = s.lines.map(function (l, i) {
+    var p = 'lines.' + i + '.';
+    return '<fieldset class="src-box full"><legend>' + L('سطر ', 'Line ') + (i + 1) + '</legend><div class="form">' +
+      srcIn(key, p + 'what', L('الصنف', 'Item'), l.what, 'text', 'w2') + srcSel(key, p + 'kind', L('النوع', 'Type'), srcKindOpts(l.kind)) + srcSel(key, p + 'supplier', L('المورد', 'Supplier'), srcSupOpts(l.supplier)) +
+      srcNumIn(key, p + 'qty', L('الكمية', 'Qty'), l.qty, '', 'min="0"') + srcNumIn(key, p + 'price', L('سعر الوحدة للزبون', 'Unit price to client'), l.price, '', 'min="0"') + srcNumIn(key, p + 'amount', L('المبلغ', 'Amount'), l.amount, '', 'min="0" required') +
+      (m ? srcNumIn(key, p + 'cost', L('كلفته علينا', 'Our cost'), l.cost, '', 'min="0"') : '') + srcIn(key, p + 'notes', L('ملاحظة', 'Note'), l.notes, 'text', 'full') + '</div>' +
+      (s.lines.length > 1 ? '<div class="src-foot">' + srcBtn('delrow', L('شيل السطر', 'Remove line'), srcKeyAttr(key) + ' data-list="lines" data-i="' + i + '"', 'tbtn danger') + '</div>' : '') + '</fieldset>';
+  }).join('');
+  var more = '<div class="form">' + srcSel(key, 'onTop', L('العمولة', 'Commission'), srcOnTopOpts(s.onTop), 'w2') + srcSel(key, 'paysTo', L('الزبون بيدفع لـ', 'Client pays to'), srcPaysTo(s.paysTo), 'w2') + srcSel(key, 'paidBy', L('مين بيدفع للمورد', 'Who pays the supplier'), srcPaidBy(s.paidBy), 'w2') +
+    (m ? srcSharesEd(key, s.shares, L('معبّاية من الزبون. التغيير هون لهالصفقة بس.', 'Filled in from the client. A change here is for this deal only.')) : '') + '</div>';
+  return srcForm('deal', key, x ? x.id : 0,
+    srcSel(key, 'request', L('من طلب', 'From request'), srcOpt(0, L('بدون طلب', 'No request'), s.request) + d.requests.map(function (r) { return srcOpt(r.id, (r.no ? r.no + ' · ' : '') + r.what, s.request); }).join(''), 'w2', 'data-redraw') +
+    srcSel(key, 'client', L('الزبون', 'Client'), srcNewOpts(d.clients, s.client, L('اختار…', 'Choose…')), 'w2', 'required data-redraw') +
+    srcIn(key, 'date', L('التاريخ', 'Date'), s.date, 'date') +
+    lines + '<div class="full">' + srcBtn('addline', L('+ سطر', '+ Line'), srcKeyAttr(key)) + '</div>' +
+    '<div class="full src-total" data-srctotal aria-live="polite">' + srcTotalHtml(s) + '</div>' +
+    srcIn(key, 'terms', L('شروط الدفع', 'Payment terms'), s.terms, 'text', 'w2') + srcNumIn(key, 'payDays', L('بيدفع بعد كم يوم', 'Pays after (days)'), s.payDays, '', 'min="0"') + srcIn(key, 'dueOn', L('أو بتاريخ محدد', 'Or on a date'), s.dueOn, 'date') +
+    srcText(key, 'notes', L('ملاحظات', 'Notes'), s.notes, 'full') +
+    '<div class="full">' + srcFold('more-' + key, L('خيارات أكتر', 'More options'), more, 'src-mini') + '</div>' +
+    srcEnd(x ? L('احفظ الصفقة', 'Save deal') : L('+ أضف العرض', '+ Add offer'), key));
+}
+function srcChangeForm(x) {
+  var key = 'line:' + x.id, s = srcState(key, function () { return srcLine(); }), m = can('money');
+  return srcForm('change', key, x.id,
+    srcIn(key, 'what', L('شو التعديل', 'What changes'), s.what, 'text', 'w2', 'required') + srcSel(key, 'kind', L('النوع', 'Type'), srcKindOpts(s.kind)) + srcSel(key, 'supplier', L('المورد', 'Supplier'), srcSupOpts(s.supplier)) +
+    srcNumIn(key, 'qty', L('الكمية', 'Qty'), s.qty) + srcIn(key, 'amount', L('المبلغ (سالب = تنزيل)', 'Amount (minus = price cut)'), s.amount, 'text', '', 'inputmode="text" dir="ltr" required') +
+    (m ? srcNumIn(key, 'cost', L('كلفته علينا', 'Our cost'), s.cost) : '') + srcIn(key, 'notes', L('السبب أو ملاحظة', 'Reason or note'), s.notes, 'text', 'full') + srcEnd(L('أضف التعديل', 'Add the change'), key), 'src-sub');
+}
+function srcStateForm(x) {
+  var key = 'state:' + x.id, s = srcState(key, function () { return { state: '', on: today(), note: '' }; });
+  return srcForm('state', key, x.id, '<p class="full strong">' + L('الحالة الجديدة: ', 'New state: ') + esc(srcDealState(s.state)) + '</p>' +
+    srcIn(key, 'on', L('التاريخ', 'Date'), s.on, 'date') + srcIn(key, 'note', L('ملاحظة (مين وافق، كيف…)', 'Note (who agreed, how…)'), s.note, 'text', 'w2') + srcEnd(L('أكّد', 'Confirm'), key), 'src-sub');
+}
+function srcStat(label, html, cls) { return '<div class="src-stat' + (cls ? ' ' + cls : '') + '"><span class="lbl">' + label + '</span><b>' + html + '</b></div>'; }
+function srcDue(x) { return srcD10(x.due || x.dueOn); }
+function srcOverdue(x) { return Number(x.left) > 0 && !!srcDue(x) && srcDue(x) < today() && x.state !== 'offer' && x.state !== 'sent'; }
+function srcDealMoney(x) {
+  var total = Number(x.total) || 0, paid = Number(x.paid) || 0, share = total > 0 ? Math.max(0, Math.min(100, Math.round(paid * 100 / total))) : 0, due = srcDue(x);
+  var h = '<div class="src-sec"><div class="src-stats">' + srcStat(L('المجموع', 'Total'), srcM(total)) + srcStat(L('مدفوع', 'Paid'), srcM(paid)) + srcStat(L('باقي', 'Left'), srcM(x.left), srcOverdue(x) ? 'bad' : '') + '</div>' +
+    '<div class="bar" role="img" aria-label="' + L('المدفوع ', 'Paid ') + share + '%"><div style="width:' + share + '%"></div></div>' +
+    '<div class="muted">' + [L('بضاعة ', 'Goods ') + srcM(x.goods), Number(x.shipping) ? L('شحن ', 'Shipping ') + srcM(x.shipping) : '', Number(x.other) ? L('غيره ', 'Other ') + srcM(x.other) : '', L('عمولة ', 'Commission ') + srcM(x.commission)].filter(Boolean).join(' · ') + '</div>' +
+    (x.cost != null ? '<div class="muted">' + L('كلفة البضاعة ', 'Cost ') + srcM(x.cost) + ' · ' + L('اندفع منها ', 'paid out ') + srcM(x.costPaid) + '</div>' : '') +
+    (Number(x.unconfirmed) ? '<div><span class="chip c-doing">' + L('بانتظار التأكيد ', 'Not confirmed ') + srcM(x.unconfirmed) + '</span></div>' : '') +
+    (due && Number(x.left) > 0 ? '<div class="' + (srcOverdue(x) ? 'src-bad' : 'muted') + '">' + (srcOverdue(x) ? L('متأخر عن موعده ', 'Overdue since ') : L('موعد الدفع ', 'Due ')) + srcDate(due) + '</div>' : '') + '</div>';
+  var l = x.shares || [];
+  if (l.length) h += '<div class="src-sec"><h4>' + L('العمولة', 'Commission') + '</h4><div class="items">' + l.map(function (p) {
+    var over = r2((Number(p.taken) || 0) - (Number(p.due) || 0));
+    return '<div class="item"><div class="txt"><b class="strong">' + esc(srcPerson(p.person)) + '</b> <span class="muted"><bdi>' + pct(Number(p.pct)) + '</bdi> ' + srcBasis(p.basis) + '</span><div class="src-totals"><span>' + L('المتوقعة', 'Expected') + ' <b>' + srcM(p.net) + '</b></span><span>' + L('مستحقة', 'Due') + ' <b>' + srcM(p.due) + '</b></span><span>' + L('انأخدت', 'Taken') + ' <b>' + srcM(p.taken) + '</b></span></div>' + (over > 0 ? '<span class="chip c-late">' + L('لازم يرجّع ', 'To give back ') + srcM(over) + '</span>' : '') + '</div></div>';
+  }).join('') + '</div></div>';
+  return h;
+}
+// الانتقالات اللي السيرفر بيقبلها، والدفعات بس بعد موافقة الزبون
+function srcNextActions(x) {
+  var d = srcData(), m = can('money'), edit = can('sourcing', 1), a = [];
+  var st = function (state, text, main) { return edit ? srcBtn('state', text, 'data-id="' + x.id + '" data-v="' + state + '"', main ? 'btn' : 'tbtn') : ''; };
+  var pay = function (main) { return can('money', 1) ? srcGo('src_money', L('سجّل دفعة', 'Record a payment'), 'data-srcpay="' + x.id + '"', main ? 'src-go btn2 src-primary' : 'src-go btn2') : ''; };
+  var owed = m && Number(x.left) > 0, moved = d.moves.some(function (v) { return String(v.deal) === String(x.id); }) || (x.lines || []).some(function (l) { return Number(l.late); });
+  if (x.state === 'offer') a = [st('sent', L('انبعت للزبون', 'Mark as sent'), 1), st('approved', L('الزبون وافق', 'Client approved'))];
+  else if (x.state === 'sent') a = [st('approved', L('الزبون وافق', 'Client approved'), 1), st('offer', L('رجّعها مسودة', 'Back to draft'))];
+  else if (x.state === 'approved') a = [owed ? pay(1) : st('done', L('خلّصها', 'Mark as done'), 1), owed ? st('done', L('خلّصها', 'Mark as done')) : pay(), moved ? '' : st('offer', L('رجّعها عرض', 'Back to offer'))];
+  else a = [st('approved', L('افتحها من جديد', 'Reopen')), owed ? pay() : ''];
+  return a.join('');
+}
+function srcDealCard(x) {
+  var d = srcData(), edit = can('sourcing', 1), price = srcCanPrice(), key = 'deal:' + x.id, ck = 'line:' + x.id, sk = 'state:' + x.id, open = x.state === 'offer' || x.state === 'sent', change = price && x.state === 'approved';
+  if (price && open && SRC.open[key]) return '<article class="card src-card editing src-wide"><h3>' + L('تعديل ', 'Edit ') + docNo(x) + '</h3>' + (x.state === 'sent' ? '<div class="alert">' + L('العرض انبعت للزبون. أي تغيير بيعمل نسخة جديدة، وبترجع مسودة لتنبعت من جديد.', 'This offer was already sent. A change makes a new version, back as a draft to send again.') + '</div>' : '') + srcDealForm(key, x) + '</article>';
+  var req = x.request ? srcFind(d.requests, x.request) : null, m = can('money');
+  var h = '<article class="card src-card"><div class="src-head"><div class="src-title"><h3>' + esc(srcClient(x.client)) + '</h3>' + docNo(x, 1) + '</div><div class="row"><span class="chip ' + (SRC_STATE_CLS[x.state] || 'c-owner') + '">' + esc(srcDealState(x.state)) + '</span>' + (Number(x.version) > 1 ? '<span class="chip count-chip">' + L('نسخة ', 'Version ') + esc(x.version) + '</span>' : '') + '</div></div>';
+  h += '<div class="src-meta">' + (x.date ? '<span>' + srcDate(x.date) + '</span>' : '') + (req ? '<span><span class="lbl">' + L('الطلب', 'Request') + '</span> <bdi dir="ltr">' + esc(req.no) + '</bdi></span>' : '') + (x.approvedOn ? '<span><span class="lbl">' + L('الموافقة', 'Approved') + '</span> ' + srcDate(x.approvedOn) + ' · ' + esc(x.approvedBy) + (x.approvedNote ? ' · ' + esc(x.approvedNote) : '') + '</span>' : '') + '</div>';
+  if (d.steps.length) h += edit ? '<label class="f src-status"><span class="lbl">' + L('المرحلة', 'Step') + '</span><select class="fld" id="src-step-' + x.id + '" data-srcset="step" data-id="' + x.id + '">' + srcOpts(d.steps, x.step, '—') + '</select></label>' : x.step ? '<div><span class="chip c-owner">' + esc(srcName(d.steps, x.step)) + '</span></div>' : '';
+  h += '<div class="src-sec"><div class="items">' + (x.lines || []).map(function (l) {
+    return '<div class="item"><div class="txt"><div class="src-line-h"><b class="strong">' + esc(l.what || srcKind(l.kind)) + '</b>' + (m ? '<b class="strong">' + srcM(l.amount) + '</b>' : '') + '</div><div class="muted">' + [srcKind(l.kind), esc(srcName(d.suppliers, l.supplier)), Number(l.qty) ? '<bdi dir="ltr">' + money(l.qty) + (Number(l.price) ? ' × ' + money(l.price) : '') + '</bdi>' : '', m && l.cost !== '' && l.cost != null ? L('كلفة ', 'cost ') + srcM(l.cost) : '', esc(l.notes)].filter(Boolean).join(' · ') + '</div>' + (Number(l.late) ? '<span class="chip c-doing">' + L('تعديل بعد الموافقة', 'Added after approval') + '</span>' : '') + '</div></div>';
+  }).join('') + '</div></div>';
+  if (m) h += srcDealMoney(x);
+  var facts = [m ? srcOnTopText(x.onTop) : '', m ? L('الزبون بيدفع لـ: ', 'Client pays to: ') + esc(srcPlaceName(x.paysTo)) : '', m ? L('للمورد بيدفع: ', 'Supplier paid by: ') + esc(srcPlaceName(x.paidBy)) : '', x.terms ? esc(x.terms) : '', x.payDays !== '' && x.payDays != null && Number(x.payDays) ? L('بعد ', 'After ') + esc(x.payDays) + L(' يوم', ' days') : ''].filter(Boolean).join(' · ');
+  h += '<div class="muted">' + facts + '</div>' + (x.notes ? '<div class="notes">' + esc(x.notes) + '</div>' : '');
+  if (edit && SRC.open[sk]) h += srcStateForm(x);
+  else h += '<div class="src-acts">' + srcNextActions(x) + '</div>';
+  if (change && SRC.open[ck]) h += srcChangeForm(x);
+  if (edit) h += '<div class="src-foot">' + (open && price ? srcBtn('open', L('عدّل الصفقة', 'Edit deal'), srcKeyAttr(key), 'tbtn') : change && !SRC.open[ck] ? srcBtn('open', L('+ أضف تعديل', '+ Add a change'), srcKeyAttr(ck), 'tbtn') : '<span></span>') + srcBtn('voiddeal', L('إلغاء الصفقة', 'Void deal'), 'data-id="' + x.id + '"', 'tbtn danger') + '</div>';
+  return h + '</article>';
+}
+function srcDealsTab() {
+  srcSettle();
+  var d = srcData(), list = newest(d.deals), live = list.filter(function (x) { return x.state !== 'done'; }), done = list.filter(function (x) { return x.state === 'done'; });
+  var form = !srcCanPrice() ? '' : SRC.open['deal:0'] ? '<section class="card sec editing"><h2>' + L('عرض جديد', 'New offer') + '</h2>' + srcDealForm('deal:0') + '</section>' : '<div>' + srcBtn('open', L('+ عرض جديد', '+ New offer'), srcKeyAttr('deal:0'), 'btn') + '</div>';
+  return srcPage(L('الصفقات', 'Deals'), form +
+    (live.length ? '<div class="src-grid">' + live.map(srcDealCard).join('') + '</div>' : srcEmpty(L('ما في صفقات مفتوحة.', 'No open deals.'))) +
+    (done.length ? '<div>' + srcFold('src-done', L('اللي خلصت', 'Done') + ' · ' + done.length, '<div class="src-grid">' + done.map(srcDealCard).join('') + '</div>', 'src-plain') + '</div>' : '') +
+    srcVoided(['deal'], 'src-vdeal'));
+}
+
+/* ================= money ================= */
+function srcEndName(e) { var d = srcData(); return e.k === 'a' ? srcName(d.accounts, e.name || e.id) : e.name || (e.k === 'p' ? srcPerson(e.id) : ''); }
+function srcEndOpts(sel) {
+  var d = srcData(), group = function (label, list, k) { return list.length ? '<optgroup label="' + esc(label) + '">' + list.map(function (x) { return srcOpt(k + ':' + x.id, x.name, sel); }).join('') + '</optgroup>' : ''; };
+  return srcOpt('', L('اختار…', 'Choose…'), sel) + group(L('الزباين', 'Clients'), d.clients, 'c') + group(L('الموردين', 'Suppliers'), d.suppliers, 'c') + group(L('حساباتنا', 'Our accounts'), d.accounts, 'a') + group(L('الأشخاص (عمولة)', 'People (commission)'), d.people, 'p') + srcOpt('new', L('+ جهة جديدة', '+ New contact'), sel);
+}
+function srcRefName(ref) {
+  var d = srcData(), k = ref.slice(0, 1), id = ref.slice(2), x = k === 'a' ? srcFind(d.accounts, id) : k === 'p' ? srcFind(d.people, id) : srcFind(d.clients, id) || srcFind(d.suppliers, id);
+  return x ? x.name : '';
+}
+/* الطرق الجاهزة، محسوبة من الصفقة. usual = اللي متعوّدين عليها */
+function srcRoutes(deal) {
+  var d = srcData(); if (!deal) return [];
+  var c = srcFind(d.clients, deal.client), client = c ? 'c:' + c.id : '', pays = deal.paysTo || (c && c.paysTo) || d.def.paysTo || '';
+  var acc = [deal.paidBy, pays, d.def.paidBy].filter(function (v) { return String(v || '').indexOf('a:') === 0; })[0];
+  if (!acc) { var own = d.accounts.filter(function (a) { return a.name === cfg().account; })[0] || d.accounts[0]; acc = own ? 'a:' + own.id : ''; }
+  var sups = []; (deal.lines || []).forEach(function (l) { var s = srcFind(d.suppliers, l.supplier); if (s && sups.indexOf('c:' + s.id) < 0) sups.push('c:' + s.id); });
+  var left = Math.max(0, r2(Number(deal.left) || 0)), costLeft = Math.max(0, r2((Number(deal.cost) || 0) - (Number(deal.costPaid) || 0))), one = sups.length === 1 ? costLeft : 0, out = [];
+  var add = function (from, to, amount, usual, tag) { if (!from && !to) return; if (out.some(function (r) { return r.from === from && r.to === to; })) { if (usual) out.forEach(function (r) { if (r.from === from && r.to === to) r.usual = true; }); return; } out.push({ from: from, to: to, amount: amount || '', usual: !!usual, tag: tag || '' }); };
+  if (String(pays).indexOf('a:') === 0) add(client, pays, left, 1);
+  else if (pays === 'supplier') add(client, sups[0] || '', left, 1);
+  else add(client, acc, left);
+  (sups.length ? sups : ['']).forEach(function (s) { add(client, s, left, 0, L('دغري للمورد', 'straight to supplier')); });
+  if (String(pays).indexOf('a:') !== 0 && acc) add(client, acc, left);
+  sups.forEach(function (s) { add(acc, s, one); });
+  add(acc, client, '', 0, L('إرجاع للزبون', 'refund'));
+  (deal.shares || []).forEach(function (p) {
+    var who = d.people.filter(function (x) { return x.name === srcPerson(p.person); })[0]; if (!who) return;
+    var free = r2((Number(p.due) || 0) - (Number(p.taken) || 0));
+    if (free < 0) add('p:' + who.id, acc, -free, 0, L('إرجاع عمولة', 'commission back'));
+    else add(acc, 'p:' + who.id, free, 0, L('عمولة', 'commission'));
+  });
+  return out;
+}
+function srcApplyRoute(s, r) { s.from = r.from; s.to = r.to; if (!s.amountTyped && !s.currency) s.amount = r.amount; }
+function srcNewMove(dealId) {
+  var s = { deal: dealId || 0, date: today(), from: '', to: '', fromNew: '', toNew: '', amount: '', currency: '', rate: '', method: '', notes: '', confirmed: 1 };
+  var u = srcRoutes(srcFind(srcData().deals, dealId)).filter(function (r) { return r.usual; })[0]; if (u) srcApplyRoute(s, u);
+  return s;
+}
+function srcMoveForm() {
+  var d = srcData(), key = 'move', s = srcState(key, function () { return srcNewMove(0); }), routes = srcRoutes(srcFind(d.deals, s.deal));
+  var end = function (side, label) { return srcSel(key, side, label, srcEndOpts(s[side]), 'w2', 'required data-redraw') + (s[side] === 'new' ? srcIn(key, side + 'New', L('اسم الجهة الجديدة', 'Name of the new contact'), s[side + 'New'], 'text', 'w2', 'required maxlength="80"') : ''); };
+  return srcForm('move', key, 0,
+    srcSel(key, 'deal', L('الصفقة', 'Deal'), srcOpt(0, L('بدون صفقة', 'No deal'), s.deal) + newest(d.deals).filter(function (x) { return x.state === 'approved' || x.state === 'done'; }).map(function (x) { return srcOpt(x.id, x.no + ' · ' + srcClient(x.client), s.deal); }).join(''), 'full', 'data-redraw') +
+    '<fieldset class="src-box full"><legend>' + L('من مين ← لمين', 'From whom → To whom') + '</legend>' + (routes.length ? '<div class="src-routes">' + routes.map(function (r) {
+      var on = r.from === s.from && r.to === s.to, nm = function (v) { return v ? esc(srcRefName(v)) : L('اختار', 'choose'); };
+      return '<button type="button" class="src-route' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-src="route" data-from="' + esc(r.from) + '" data-to="' + esc(r.to) + '" data-amt="' + esc(r.amount) + '"><span>' + nm(r.from) + ' ' + srcArrow() + ' ' + nm(r.to) + '</span>' + (r.tag || r.usual ? '<small>' + [r.usual ? L('المعتاد', 'usual') : '', r.tag].filter(Boolean).join(' · ') + '</small>' : '') + '</button>';
+    }).join('') + '</div>' : '<p class="muted">' + L('اختار صفقة لتطلعلك الطرق الجاهزة، أو عبّي من ولمين لحالك.', 'Pick a deal to get ready routes, or fill From and To yourself.') + '</p>') +
+    '<div class="form">' + end('from', L('من', 'From')) + end('to', L('لمين', 'To')) + '</div></fieldset>' +
+    srcCurFields(key, s, srcNumIn(key, 'amount', L('المبلغ', 'Amount'), s.amount, '', 'min="0" required')) +
+    '<div class="src-note full muted" data-srcfx aria-live="polite">' + srcFxNote(s, s.amount) + '</div>' +
+    srcIn(key, 'date', L('التاريخ', 'Date'), s.date, 'date', '', 'required') + srcSel(key, 'method', L('طريقة الدفع', 'Method'), srcNameOpts(cfg().methods.map(nameOf), s.method, '—')) + srcIn(key, 'notes', L('ملاحظة', 'Note'), s.notes, 'text', 'w2') +
+    srcCheck(key, 'confirmed', L('متأكدين إنه المبلغ وصل', 'We know the money arrived'), s.confirmed, 'full') +
+    '<div class="end"><button class="btn" type="submit">' + L('سجّل الحركة', 'Record payment') + '</button></div>');
+}
+function srcMoveRow(v) {
+  var ok = Number(v.confirmed), edit = can('money', 1);
+  return '<div class="item src-move' + (ok ? '' : ' wait') + '"><div class="txt"><div class="src-line-h"><span><b class="strong">' + esc(srcEndName(v.from)) + '</b> ' + srcArrow() + ' <span class="sr">' + L('لـ', 'to') + '</span> <b class="strong">' + esc(srcEndName(v.to)) + '</b></span><b class="strong">' + srcM(v.amount) + '</b></div>' +
+    '<div class="muted">' + [srcDate(v.date), v.dealNo ? '<bdi dir="ltr">' + esc(v.dealNo) + '</bdi>' : '', v.cur ? fxm(v.fx, v.cur) + L(' على ', ' at ') + '<bdi dir="ltr">' + srcShow(v.cur, v.rate) + '</bdi>' : '', esc(v.method), esc(v.notes), esc(v.by)].filter(Boolean).join(' · ') + '</div>' +
+    (ok ? '' : '<span class="chip c-doing">' + L('لسا مش مأكدة', 'Not confirmed') + '</span>') + '</div>' +
+    (edit ? '<div class="src-acts">' + (ok ? '' : srcBtn('confirm', L('أكّد', 'Confirm'), 'data-id="' + v.id + '"')) + srcBtn('voidmove', L('إلغاء', 'Void'), 'data-id="' + v.id + '"', 'tbtn danger') + '</div>' : '') + '</div>';
+}
+function srcHeldTotal() { return r2(srcData().held.reduce(function (n, h) { return n + (Number(h.amount) || 0); }, 0)); }
+function srcMoneyTab() {
+  srcSettle();
+  if (!can('money')) return srcPage(L('المصاري', 'Money'), srcEmpty(L('ما عندك صلاحية تشوف المصاري.', 'You do not have access to money.')));
+  var d = srcData(), list = newest(d.moves), wait = list.filter(function (v) { return !Number(v.confirmed); }), ok = list.filter(function (v) { return Number(v.confirmed); });
+  return srcPage(L('المصاري', 'Money'),
+    '<section class="src-group"><h2>' + L('شو بإيدنا بكل حساب', 'What each account holds') + '</h2><div class="alert">' + L('<b>هالمصاري مش إلنا.</b> هي أمانة للزباين لحد ما ناخد العمولة.', '<b>This money is not ours.</b> It belongs to the clients until commission is taken.') + '</div>' +
+    (d.held.length ? '<div class="stats">' + d.held.map(function (h) { return '<div class="card stat"><span class="lbl">' + esc(h.name) + '</span><span class="num' + (h.amount < 0 ? ' neg' : '') + '">' + srcM(h.amount) + '</span><span class="note">' + L('أمانة، مش إلنا', 'Held, not ours') + '</span></div>'; }).join('') + '</div>' : srcEmpty(L('ما في مصاري محجوزة.', 'Nothing is being held.'))) + '</section>' +
+    (can('money', 1) ? '<div>' + srcFold('src-move', L('سجّل دفعة', 'Record a payment'), srcMoveForm(), 'main') + '</div>' : '') +
+    (wait.length ? listCard(L('بانتظار التأكيد', 'Waiting for confirmation') + ' · ' + wait.length, '<div class="items">' + wait.map(srcMoveRow).join('') + '</div>') : '') +
+    listCard(L('الحركات', 'Movements'), ok.length ? '<div class="items">' + ok.map(srcMoveRow).join('') + '</div>' : '<div class="empty">' + L('لسا ما في حركات مأكدة.', 'No confirmed movements yet.') + '</div>') +
+    srcVoided(['move'], 'src-vmove'));
+}
+
+/* ================= home ================= */
+function srcHomeTab() {
+  srcSettle();
+  var d = srcData(), m = can('money'), mine = d.requests.filter(function (r) { return !Number(r.closed) && srcIsMe(r.ball); });
+  var wait = d.moves.filter(function (v) { return !Number(v.confirmed); }), late = d.deals.filter(srcOverdue), due = 0, taken = 0, back = 0;
+  d.deals.forEach(function (x) { (x.shares || []).forEach(function (p) { if (!srcIsMe(p.person)) return; var a = Number(p.due) || 0, b = Number(p.taken) || 0; due += a; taken += b; back += Math.max(0, b - a); }); });
+  var sum = function (l, k) { return r2(l.reduce(function (n, x) { return n + (Number(x[k]) || 0); }, 0)); };
+  var stat = function (label, value, note, tab, bad, attrs) { return '<button type="button" class="card stat" data-act="tab" data-v="' + tab + '" ' + (attrs || '') + '><span class="lbl">' + label + '</span><span class="num' + (bad ? ' neg' : '') + '">' + value + '</span><span class="note">' + note + '</span></button>'; };
+  var h = '<div class="stats">' + stat(L('بانتظارك', 'Waiting for you'), mine.length, L('طلبات الدور فيها عندك', 'requests where it is your turn'), 'src_requests', 0, 'data-srcgo="mine"') +
+    (m ? stat(L('مصاري مش مأكدة', 'Unconfirmed money'), srcM(sum(wait, 'amount')), wait.length + L(' حركة', ' movements'), 'src_money', 0) +
+      stat(L('متأخر على الزباين', 'Overdue from clients'), srcM(sum(late, 'left')), late.length + L(' صفقة', ' deals'), 'src_deals', late.length) +
+      stat(L('أمانة عنا', 'Money held'), srcM(srcHeldTotal()), L('للزباين، مش إلنا', 'belongs to clients, not ours'), 'src_money', 0) +
+      stat(L('عمولتي المستحقة', 'My commission due'), srcM(due), back > 0 ? L('لازم أرجّع ', 'to give back ') + srcM(back) : L('باقي آخد ', 'still to take ') + srcM(Math.max(0, due - taken)), 'src_deals', back > 0) +
+      stat(L('عمولتي المقبوضة', 'My commission taken'), srcM(taken), L('اللي أخدته فعلاً', 'what I actually took'), 'src_money', 0) : '') + '</div>';
+  var others = {};
+  d.requests.forEach(function (r) { var p = srcPerson(r.ball); if (p && !Number(r.closed) && !srcIsMe(r.ball)) others[p] = (others[p] || 0) + 1; });
+  var theirs = Object.keys(others).sort(function (a, b) { return others[b] - others[a]; });
+  h += '<div class="src-grid">' + listCard(L('الدور عندك', 'Your turn'), mine.length ? '<div class="items">' + newest(mine).map(function (r) {
+    return '<div class="item"><span class="txt"><b class="strong">' + esc(r.what) + '</b><span class="sub">' + esc([r.no, srcClient(r.client)].filter(Boolean).join(' · ')) + '</span></span>' + srcGo('src_requests', L('افتح', 'Open'), 'data-srcgo="mine"') + '</div>';
+  }).join('') + '</div>' : '<div class="empty">' + L('ما في إشي بيستنى ردّك.', 'Nothing is waiting for your reply.') + '</div>') +
+    listCard(L('بانتظار غيرك', 'Waiting for others'), theirs.length ? '<div class="items">' + theirs.map(function (p) {
+      return srcGo('src_requests', '<span>' + esc(p) + '</span><span class="chip count-chip">' + others[p] + '</span>', 'data-srcgo="ball" data-srcwho="' + esc(p) + '"', 'src-go src-row');
+    }).join('') + '</div>' : '<div class="empty">' + L('ما في طلبات عند حدا تاني.', 'No requests are with anyone else.') + '</div>') + '</div>';
+  if (m && wait.length) h += listCard(L('حركات لازم تتأكد', 'Payments to confirm'), '<div class="items">' + newest(wait).map(srcMoveRow).join('') + '</div>');
+  if (m && late.length) h += listCard(L('زباين متأخرين', 'Overdue clients'), '<div class="items">' + late.slice().sort(function (a, b) { return srcDue(a) < srcDue(b) ? -1 : 1; }).map(function (x) {
+    return '<div class="item"><span class="txt"><b class="strong">' + esc(srcClient(x.client)) + ' · ' + srcM(x.left) + '</b><span class="sub bad"><bdi dir="ltr">' + esc(x.no) + '</bdi> · ' + L('موعده كان ', 'was due ') + srcDate(srcDue(x)) + '</span></span>' + srcGo('src_deals', L('افتح', 'Open')) + '</div>';
+  }).join('') + '</div>');
+  return srcPage(L('الرئيسية', 'Home'), h, can('sourcing', 1) ? '<div class="row">' + srcGo('src_requests', L('+ طلب جديد', '+ New request'), 'data-srcgo="newreq"', 'src-go btn2 src-primary') + '</div>' : '');
+}
+
+/* ================= contacts ================= */
+function srcClientForm(key, c) {
+  var d = srcData(), s = srcState(key, function () {
+    return c ? { name: c.name, phone: c.phone || '', notes: c.notes || '', type: srcName(d.types, c.type), paysTo: c.paysTo || '', onTop: c.onTop === '' || c.onTop == null ? '' : String(Number(c.onTop)), shares: srcSharesCopy(c.shares) }
+      : { name: '', phone: '', notes: '', type: srcName(d.types, d.def.type), paysTo: '', onTop: '', shares: [] };
+  });
+  return srcForm('client', key, c ? c.id : 0,
+    srcIn(key, 'name', L('اسم الزبون', 'Client name'), s.name, 'text', 'w2', 'required maxlength="80"') + srcIn(key, 'phone', L('التلفون', 'Phone'), s.phone, 'tel', 'w2', 'dir="ltr"') +
+    srcSel(key, 'type', L('نوع الزبون', 'Client type'), srcOpts(d.types, s.type, '—'), 'w2') + (can('money') ? srcSel(key, 'paysTo', L('عادةً بيدفع لـ', 'Usually pays to'), srcPaysTo(s.paysTo), 'w2') +
+    srcSel(key, 'onTop', L('العمولة', 'Commission'), srcOnTopOpts(s.onTop, L('مثل الشركة', 'Company default')), 'w2') : '') + srcIn(key, 'notes', L('ملاحظات', 'Notes'), s.notes, 'text', 'w2') +
+    (can('money') ? srcSharesEd(key, s.shares, L('اتركها فاضية لتمشي نسب نوع الزبون.', 'Leave empty to use the percentages of the client type.')) : '') +
+    srcEnd(c ? L('احفظ', 'Save') : L('+ أضف زبون', '+ Add client'), c ? key : ''));
+}
+function srcSupForm(key, c) {
+  var s = srcState(key, function () { return c ? { name: c.name, phone: c.phone || '', notes: c.notes || '' } : { name: '', phone: '', notes: '' }; });
+  return srcForm('supplier', key, c ? c.id : 0, srcIn(key, 'name', L('اسم المورد', 'Supplier name'), s.name, 'text', 'w2', 'required maxlength="80"') + srcIn(key, 'phone', L('التلفون', 'Phone'), s.phone, 'tel', 'w2', 'dir="ltr"') + srcText(key, 'notes', L('ملاحظات', 'Notes'), s.notes, 'full') + srcEnd(c ? L('احفظ', 'Save') : L('+ أضف مورد', '+ Add supplier'), c ? key : ''));
+}
+function srcContactRow(prefix, c, extra, form, edit) {
+  var key = prefix + ':' + c.id;
+  if (edit && SRC.open[key]) return '<div class="item">' + form(key, c) + '</div>';
+  return '<div class="item"><div class="txt"><b class="strong">' + esc(c.name) + '</b>' + (c.phone ? ' <bdi class="muted" dir="ltr">' + esc(c.phone) + '</bdi>' : '') + extra + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>' + (edit ? srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + c.name) + '"', 'tbtn') : '') + '</div>';
+}
+function srcContactsTab() {
+  srcSettle();
+  var d = srcData(), edit = can('contacts', 1), m = can('money');
+  var clients = d.clients.map(function (c) {
+    var t = srcFind(d.types, c.type), own = c.shares && c.shares.length, shares = own ? c.shares : t ? t.shares : [];
+    return srcContactRow('client', c, '<div class="src-totals">' + (t ? '<span class="chip c-owner">' + esc(t.name) + '</span>' : '') + (c.paysTo ? '<span class="muted">' + L('بيدفع لـ: ', 'Pays to: ') + esc(srcPlaceName(c.paysTo)) + '</span>' : '') + '</div>' +
+      (m && shares && shares.length ? '<div class="muted">' + (own ? L('نسب خاصة: ', 'Own percentages: ') : L('حسب النوع: ', 'By type: ')) + srcSharesText(shares) + '</div>' : ''), srcClientForm, edit);
+  }).join('');
+  var sups = d.suppliers.map(function (c) { return srcContactRow('supplier', c, '', srcSupForm, edit); }).join('');
+  var card = function (title, addKey, addLabel, form, rows, none) { return '<section class="card sec"><div class="sechead"><h2>' + title + '</h2></div>' + (edit ? '<div>' + srcFold(addKey, addLabel, form, '') + '</div>' : '') + (rows ? '<div class="items">' + rows + '</div>' : '<div class="empty">' + none + '</div>') + '</section>'; };
+  return srcPage(L('الزباين والموردين', 'Clients and suppliers'), '<div class="src-grid">' +
+    card(L('الزباين', 'Clients'), 'src-newclient', L('زبون جديد', 'New client'), edit ? srcClientForm('client:0') : '', clients, L('لسا ما في زباين.', 'No clients yet.')) +
+    card(L('الموردين', 'Suppliers'), 'src-newsup', L('مورد جديد', 'New supplier'), edit ? srcSupForm('supplier:0') : '', sups, L('لسا ما في موردين.', 'No suppliers yet.')) + '</div>');
+}
+
+/* ================= settings ================= */
+function srcAdmin() { return !!(S.data && S.data.me && (S.data.me.owner || can('admin', 1))); }
+function srcDefForm() {
+  var d = srcData(), key = 'def', s = srcState(key, function () { return { paysTo: d.def.paysTo || '', paidBy: d.def.paidBy || '', onTop: String(Number(d.def.onTop) || 0), type: srcName(d.types, d.def.type) }; });
+  return srcForm('defaults', key, 0, (can('money') ? srcSel(key, 'paysTo', L('الزبون عادةً بيدفع لـ', 'Clients usually pay to'), srcPaysTo(s.paysTo), 'full') + srcSel(key, 'paidBy', L('المورد عادةً بيدفعله', 'The supplier is usually paid by'), srcPaidBy(s.paidBy), 'full') +
+    srcSel(key, 'onTop', L('العمولة', 'Commission'), srcOnTopOpts(s.onTop), 'full') : '') + srcSel(key, 'type', L('نوع الزبون الجديد', 'Type of a new client'), srcOpts(d.types, s.type, '—'), 'full') + srcEnd(L('احفظ', 'Save'), ''));
+}
+function srcTypeForm(key, t) {
+  var s = srcState(key, function () { return t ? { name: t.name, shares: srcSharesCopy(t.shares) } : { name: '', shares: [] }; });
+  return srcForm('type', key, t ? t.id : 0, srcIn(key, 'name', L('اسم النوع', 'Type name'), s.name, 'text', 'full', 'required maxlength="60"') + (can('money') ? srcSharesEd(key, s.shares) : '') + srcEnd(L('احفظ النوع', 'Save type'), key));
+}
+function srcItemForm(key, kind, x) {
+  var s = srcState(key, function () { return x ? { name: x.name, flag: Number(x.flag) || 0 } : { name: '', flag: 0 }; });
+  return srcForm('list', key, x ? x.id : 0, '<input type="hidden" data-f="kind" value="' + kind + '">' + srcIn(key, 'name', L('الاسم', 'Name'), s.name, 'text', 'full', 'required maxlength="60"') +
+    (kind === 'request_status' ? srcCheck(key, 'flag', L('هالحالة بتسكّر الطلب', 'This status closes the request'), s.flag, 'full') : '') +
+    '<div class="end"><button class="btn" type="submit">' + L('احفظ', 'Save') + '</button>' + srcBtn('close', L('إلغاء', 'Cancel'), srcKeyAttr(key), 'tbtn') + (x ? srcBtn('dellist', L('احذف', 'Delete'), 'data-id="' + x.id + '"', 'tbtn danger sdel') : '') + '</div>');
+}
+function srcAccountForm(key, a) {
+  var s = srcState(key, function () { return a ? { name: a.name, person: srcPerson(a.person) } : { name: '', person: '' }; });
+  return srcForm('account', key, a ? a.id : 0, srcIn(key, 'name', L('اسم الحساب', 'Account name'), s.name, 'text', 'full', 'required maxlength="60"') +
+    srcSel(key, 'person', L('حساب مين', 'Whose account'), srcNameOpts(srcPeople(), s.person, L('مش لحدا لحاله', "Nobody's own")), 'full') + srcEnd(L('احفظ الحساب', 'Save account'), key));
+}
+function srcSetRow(key, name, extra, form) {
+  if (SRC.open[key]) return '<div class="item">' + form() + '</div>';
+  return '<div class="item"><span class="txt"><b class="strong">' + esc(name) + '</b>' + (extra ? '<span class="sub">' + extra + '</span>' : '') + '</span>' + srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + name) + '"', 'tbtn') + '</div>';
+}
+function srcSetAdd(key, label, form) { return SRC.open[key] ? form() : '<div>' + srcBtn('open', label, srcKeyAttr(key)) + '</div>'; }
+function srcSettings() {
+  srcSettle();
+  if (!S.data || !S.data.src || !srcAdmin()) return '';
+  var d = srcData(), card = function (title, sub, body) { return '<section class="card sec"><div class="shead"><h2>' + title + '</h2>' + (sub ? '<p class="muted">' + sub + '</p>' : '') + '</div>' + body + '</section>'; };
+  var list = function (kind, rows, title, sub, addLabel) {
+    return card(title, sub, '<div class="items">' + rows.map(function (x) { var key = 'list:' + kind + ':' + x.id; return srcSetRow(key, x.name, kind === 'request_status' && Number(x.flag) ? L('بتسكّر الطلب', 'Closes the request') : '', function () { return srcItemForm(key, kind, x); }); }).join('') + '</div>' + srcSetAdd('list:' + kind + ':0', addLabel, function () { return srcItemForm('list:' + kind + ':0', kind); }));
+  };
+  return '<div class="src"><h2>' + L('التوريد', 'Sourcing') + '</h2><div class="src-grid">' +
+    card(L('الافتراضي', 'Defaults'), L('بيتعبّى لحاله، وبتقدر تغيّره بكل صفقة.', 'Filled in automatically; each deal can change it.'), srcDefForm()) +
+    card(L('أنواع الزباين', 'Client types'), L('كل نوع إله نسب عمولة. الصفقات القديمة ما بتتغيّر.', 'Each type has commission percentages. Old deals do not change.'), '<div class="items">' + d.types.map(function (t) { var key = 'type:' + t.id; return srcSetRow(key, t.name, srcSharesText(t.shares), function () { return srcTypeForm(key, t); }); }).join('') + '</div>' + srcSetAdd('type:0', L('+ نوع زبون', '+ Client type'), function () { return srcTypeForm('type:0'); })) +
+    card(L('الحسابات', 'Accounts'), L('وين بتنحط وبتطلع المصاري.', 'Where money is kept and paid from.'), '<div class="items">' + d.accounts.map(function (a) { var key = 'account:' + a.id; return srcSetRow(key, a.name, a.person ? esc(srcPerson(a.person)) : '', function () { return srcAccountForm(key, a); }); }).join('') + '</div>' + srcSetAdd('account:0', L('+ حساب', '+ Account'), function () { return srcAccountForm('account:0'); })) +
+    list('request_status', d.statuses, L('حالات الطلبات', 'Request statuses'), '', L('+ حالة', '+ Status')) +
+    list('step', d.steps, L('مراحل الصفقة', 'Deal steps'), '', L('+ مرحلة', '+ Step')) +
+    list('group', d.groups, L('مجموعات الطلبات', 'Request groups'), '', L('+ مجموعة', '+ Group')) + '</div></div>';
+}
+
+/* ================= events ================= */
+function srcPut(s, path, v) { var p = path.split('.'), o = s, i; for (i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = v; }
+function srcTyped(el) {
+  var f = el.closest && el.closest('form[data-srcform]'), path = el.getAttribute('data-f'); if (!f || !path || el.type === 'hidden') return null;
+  var key = f.getAttribute('data-key'), s = SRC.forms[key] || SRC.fresh[key]; if (!s) return null;
+  var v = el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.value;
+  SRC.forms[key] = s; S.dirty = true; srcPut(s, path, v);
+  return { f: f, key: key, s: s, path: path, type: f.getAttribute('data-srcform') };
+}
+document.addEventListener('input', function (e) {
+  var t = srcTyped(e.target); if (!t) return;
+  var s = t.s, m = t.path.match(/^lines\.(\d+)\.(qty|price)$/);
+  var cm = /^lines\.(\d+)\.(qty|cost)$/.exec(t.path), cl = cm && s.lines[cm[1]]; // الكلفة بتلحق الكمية لحد ما حدا يكتبها بإيده
+  if (cm && cm[2] === 'cost') cl.unitCost = ''; else if (cm && cl.unitCost && Number(cl.qty) > 0) { cl.cost = r2(cl.qty * cl.unitCost); var ci = t.f.querySelector('[data-f="lines.' + cm[1] + '.cost"]'); if (ci) ci.value = cl.cost; }
+  if (m) { var l = s.lines[m[1]]; if (l.qty !== '' && l.price !== '') { l.amount = r2(l.qty * l.price); t.f.querySelector('[data-f="lines.' + m[1] + '.amount"]').value = l.amount; } }
+  if (t.type === 'move' && t.path === 'amount') s.amountTyped = e.target.value !== '';
+  if (/^shares\./.test(t.path) && s.lines) s.sharesTouched = true;
+  var total = t.f.querySelector('[data-srctotal]'); if (total) total.innerHTML = srcTotalHtml(s);
+  var fx = t.f.querySelector('[data-srcfx]'); if (fx) fx.innerHTML = srcFxNote(s, t.type === 'quote' ? s.price : s.amount);
+});
+document.addEventListener('change', function (e) {
+  var el = e.target; if (!el.getAttribute) return;
+  var set = el.getAttribute('data-srcset');
+  if (set) {
+    var id = Number(el.getAttribute('data-id')), ok = set === 'status' ? srcCall('saveRequest', [id, { status: el.value }], L('تغيّرت الحالة', 'Status changed')) : srcCall('setDealStep', [id, el.value], L('تغيّرت المرحلة', 'Step changed'));
+    if (ok) el.blur(); else render(); return;
+  }
+  if (el.getAttribute('data-srcfilter')) { SRC.client = el.value; render(); return; }
+  var t = srcTyped(el); if (!t || !el.hasAttribute('data-redraw')) return;
+  var s = t.s;
+  if (t.path === 'currency') { srcSetRate(s, s.currency, s.currency ? lastRate(s.currency) : ''); if (t.type === 'move' && !s.amountTyped) s.amount = ''; }
+  if (t.type === 'deal' && t.path === 'client') srcClientDefaults(s);
+  if (t.type === 'deal' && t.path === 'request') {
+    var r = srcFind(srcData().requests, s.request);
+    // سطور انكتبت بالإيد ما بتنمحى
+    if (r && (s.fromReq || s.lines.every(function (l) { return !l.what && l.amount === ''; }))) { s.lines = srcReqLines(r); s.fromReq = true; s.client = srcName(srcData().clients, r.client); srcClientDefaults(s); }
+  }
+  if (t.type === 'move' && t.path === 'deal') {
+    var u = srcRoutes(srcFind(srcData().deals, s.deal)).filter(function (x) { return x.usual; })[0];
+    if (u) srcApplyRoute(s, u); else { s.from = s.to = ''; if (!s.amountTyped) s.amount = ''; }
+  }
+  render();
+});
+
+function srcStartState(id, state) { var key = 'state:' + id; SRC.open[key] = 1; SRC.forms[key] = { state: state, on: today(), note: '' }; render(); var f = document.querySelector('[data-key="' + key + '"] [data-f="on"]'); if (f) f.focus(); }
+// قبل ما ينتقل التبويب: نجهّز النموذج أو الفلتر
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-srcoffer],[data-srcpay],[data-srcgo]'); if (!b) return;
+  var id = b.getAttribute('data-srcoffer');
+  if (id && srcCanPrice()) { var s = srcNewDeal(srcFind(srcData().requests, id)); SRC.forms['deal:0'] = s; SRC.open['deal:0'] = 1; }
+  id = b.getAttribute('data-srcpay');
+  if (id) { SRC.forms.move = srcNewMove(srcFind(srcData().deals, id).id); S.open = S.open || {}; S.open['src-move'] = true; }
+  id = b.getAttribute('data-srcgo');
+  if (id === 'mine' || id === 'ball') { SRC.ball = id === 'mine' ? S.me : b.getAttribute('data-srcwho'); SRC.client = ''; }
+  if (id === 'newreq') { S.open = S.open || {}; S.open['src-newreq'] = true; }
+}, true);
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-src]'); if (!b) return;
+  var a = b.getAttribute('data-src'), key = b.getAttribute('data-key'), id = Number(b.getAttribute('data-id')), v = b.getAttribute('data-v'), s;
+  if (a === 'ball') { SRC.ball = v; render(); }
+  else if (a === 'open') {
+    SRC.open[key] = 1; render();
+    var first = Array.prototype.filter.call(document.querySelectorAll('form[data-key="' + key + '"] .fld'), function (x) { return x.offsetParent; })[0]; if (first) first.focus();
+  }
+  else if (a === 'close') { srcDrop(key); S.dirty = Object.keys(SRC.forms).length > 0; if (document.activeElement) document.activeElement.blur(); render(); }
+  else if (a === 'addline' || a === 'addshare' || a === 'delrow') {
+    s = SRC.forms[key] = SRC.forms[key] || SRC.fresh[key]; S.dirty = true;
+    if (a === 'addline') s.lines.push(srcLine());
+    else if (a === 'addshare') { s.shares.push({ person: '', pct: '', basis: 'goods' }); if (s.lines) s.sharesTouched = true; }
+    else { var list = b.getAttribute('data-list'); s[list].splice(Number(b.getAttribute('data-i')), 1); if (list === 'shares' && s.lines) s.sharesTouched = true; }
+    render();
+  }
+  else if (a === 'route') {
+    s = SRC.forms.move = SRC.forms.move || SRC.fresh.move; S.dirty = true;
+    srcApplyRoute(s, { from: b.getAttribute('data-from'), to: b.getAttribute('data-to'), amount: srcNum(b.getAttribute('data-amt')) }); render();
+  }
+  else if (a === 'choose') srcCall('chooseQuote', [id, Number(v)], L('انحفظ الاختيار', 'Choice saved'));
+  else if (a === 'state') { if (!srcStale()) srcStartState(id, v); }
+  else if (a === 'confirm') { if (!srcStale() && confirm(L('أكيد المبلغ وصل؟', 'Did the money really arrive?'))) srcCall('confirmMove', [id], L('تأكدت الحركة', 'Payment confirmed')); }
+  else if (a === 'voidreq' || a === 'voidquote' || a === 'voiddeal' || a === 'voidmove') {
+    if (srcStale()) return;
+    var k = { voidreq: ['voidRequest', L('هالطلب', 'this request')], voidquote: ['voidQuote', L('عرض المورد', 'this quote')], voiddeal: ['voidDeal', L('هالصفقة', 'this deal')], voidmove: ['voidMove', L('هالحركة', 'this payment')] }[a];
+    voidAsk(k[1], null, function (why) { srcCall(k[0], [id, why], L('انلغى', 'Voided')); });
+  }
+  else if (a === 'dellist') {
+    var f = b.closest('form');
+    if (!srcStale() && confirm(L('تشيله من القائمة؟ القديم بيضل مكتوب مثل ما هو.', 'Remove it from the list? Old records stay as they are.'))) srcCall('deleteListItem', [id], L('انشال', 'Removed'), f.getAttribute('data-key'));
+  }
+});
+
+document.addEventListener('submit', function (e) {
+  var f = e.target.closest && e.target.closest('form[data-srcform]'); if (!f) return;
+  e.preventDefault();
+  var k = f.getAttribute('data-srcform'), key = f.getAttribute('data-key'), id = srcRef(f.getAttribute('data-id')) || 0, s = SRC.forms[key] || SRC.fresh[key]; if (!s) return;
+  SRC.forms[key] = s; S.dirty = true;
+  var t = function (v) { return String(v == null ? '' : v).trim(); }, hidden = function (n) { var x = f.querySelector('input[type=hidden][data-f="' + n + '"]'); return x ? x.value : ''; };
+  var no = function (msg) { toast(msg); };
+  var badShares = function () { no(L('كل نسبة بدها اسم ورقم أكبر من صفر، والمجموع ما بيزيد عن 100%', 'Each percentage needs a name and a number above zero, up to 100% in total')); };
+  var send = function (fn, args, msg) { srcCall(fn, args, msg, key); };
+  if (k === 'request') {
+    var r = { client: s.client, date: s.date, what: t(s.what), qty: t(s.qty), group: s.group, notes: t(s.notes), ball: s.ball, status: s.status };
+    if (!r.what) return no(L('اكتب شو المطلوب', 'Write what is needed'));
+    if (id) send('saveRequest', [id, r], L('انحفظ الطلب', 'Request saved')); else send('addRequest', [r], L('انضاف الطلب', 'Request added'));
+  }
+  else if (k === 'reply') { if (!t(s.text)) return no(L('اكتب الرد', 'Write the reply')); send('replyRequest', [id, t(s.text), s.ball], L('انبعت الرد', 'Reply sent')); }
+  else if (k === 'quote') {
+    if (!(Number(s.price) > 0)) return no(L('اكتب السعر', 'Enter the price'));
+    if (s.currency && !(Number(srcRateOut(s)) > 0)) return no(L('اكتب سعر الصرف', 'Enter the exchange rate'));
+    send('saveQuote', [id, { request: srcRef(hidden('request')), supplier: s.supplier, what: t(s.what), price: Number(s.price), currency: s.currency, rate: srcRateOut(s), moq: srcNum(s.moq), days: srcNum(s.days), on: s.on, until: s.until, notes: t(s.notes) }], L('انحفظ عرض المورد', 'Quote saved'));
+  }
+  else if (k === 'deal') {
+    var old = id ? srcFind(srcData().deals, id) : null;
+    var lines = s.lines.map(function (l) {
+      var o = { kind: l.kind, what: t(l.what), supplier: l.supplier, qty: srcNum(l.qty), price: srcNum(l.price), amount: srcNum(l.amount), cost: srcNum(l.cost), notes: t(l.notes) };
+      if (l.id != null) o.id = l.id; return o;
+    });
+    if (lines.some(function (l) { return (l.kind === 'goods' && !l.what) || l.amount === '' || l.amount < 0; })) return no(L('كل سطر بده مبلغ، وسطر البضاعة بده اسم كمان', 'Each line needs an amount, and a goods line needs a name too'));
+    var deal = { request: srcRef(s.request) || 0, client: s.client, date: s.date, lines: lines, onTop: Number(s.onTop), terms: t(s.terms), payDays: srcNum(s.payDays), dueOn: s.dueOn, paysTo: s.paysTo, paidBy: s.paidBy, notes: t(s.notes) };
+    if (s.sharesTouched || (old && s.keepShares)) { var sh = srcSharesOut(s.shares); if (!sh) return badShares(); deal.shares = sh; }
+    send('saveDeal', [id, deal], L('انحفظت الصفقة', 'Deal saved'));
+  }
+  else if (k === 'change') {
+    var amt = srcNum(String(s.amount).replace('−', '-').replace(/,/g, ''));
+    if (!amt || !t(s.what)) return no(L('اكتب شو التعديل ومبلغه', 'Enter the change and its amount'));
+    send('addDealLine', [id, { kind: s.kind, what: t(s.what), supplier: s.supplier, qty: srcNum(s.qty), amount: amt, cost: srcNum(s.cost), notes: t(s.notes) }], L('انضاف التعديل', 'Change added'));
+  }
+  else if (k === 'state') send('setDealState', [id, s.state, { on: s.on, note: t(s.note) }], L('تغيّرت حالة الصفقة', 'Deal updated'));
+  else if (k === 'move') {
+    var end = function (side) { return s[side] === 'new' ? (t(s[side + 'New']) ? 'n:' + t(s[side + 'New']) : '') : s[side]; }, from = end('from'), to = end('to');
+    if (!from || !to) return no(L('اختار من مين ولمين', 'Choose from whom and to whom'));
+    if (from === to) return no(L('«من» و«لمين» نفس الجهة', 'From and To are the same'));
+    var p1 = from.indexOf('p:') === 0, p2 = to.indexOf('p:') === 0;
+    if (p1 && p2) return no(L('العمولة بتطلع من حساب أو من زبون', 'Commission comes from an account or a client'));
+    if ((p1 || p2) && !Number(s.deal)) return no(L('اختار الصفقة اللي عليها العمولة', 'Choose the deal this commission belongs to'));
+    if (!(Number(s.amount) > 0)) return no(L('اكتب المبلغ', 'Enter the amount'));
+    if (s.currency && !(Number(srcRateOut(s)) > 0)) return no(L('اكتب سعر الصرف', 'Enter the exchange rate'));
+    send('addMove', [{ deal: srcRef(s.deal) || 0, date: s.date, from: from, to: to, amount: Number(s.amount), currency: s.currency, rate: srcRateOut(s), method: s.method, notes: t(s.notes), confirmed: s.confirmed ? 1 : 0 }], L('انسجّلت الدفعة', 'Payment recorded'));
+  }
+  else if (k === 'client') {
+    if (!t(s.name)) return no(L('اكتب الاسم', 'Enter the name'));
+    var c = { name: t(s.name), phone: t(s.phone), notes: t(s.notes), type: s.type };
+    if (can('money')) { c.paysTo = s.paysTo; c.onTop = s.onTop === '' ? '' : Number(s.onTop); c.shares = srcSharesOut(s.shares); if (!c.shares) return badShares(); }
+    send('saveClient', [id, c], L('انحفظ الزبون', 'Client saved'));
+  }
+  else if (k === 'supplier') { if (!t(s.name)) return no(L('اكتب الاسم', 'Enter the name')); send('saveSupplier', [id, { name: t(s.name), phone: t(s.phone), notes: t(s.notes) }], L('انحفظ المورد', 'Supplier saved')); }
+  else if (k === 'defaults') send('saveSourcing', [can('money') ? { paysTo: s.paysTo, paidBy: s.paidBy, onTop: Number(s.onTop), type: s.type } : { type: s.type }], L('انحفظ', 'Saved'));
+  else if (k === 'type') {
+    var ty = { name: t(s.name) }; if (!ty.name) return no(L('اكتب الاسم', 'Enter the name'));
+    if (can('money')) { ty.shares = srcSharesOut(s.shares); if (!ty.shares) return badShares(); }
+    send('saveType', [id, ty], L('انحفظ النوع', 'Type saved'));
+  }
+  else if (k === 'account') { if (!t(s.name)) return no(L('اكتب الاسم', 'Enter the name')); send('saveAccount', [id, { name: t(s.name), person: s.person }], L('انحفظ الحساب', 'Account saved')); }
+  else if (k === 'list') { if (!t(s.name)) return no(L('اكتب الاسم', 'Enter the name')); send('saveListItem', [id, { kind: hidden('kind'), name: t(s.name), flag: s.flag ? 1 : 0 }], L('انحفظ', 'Saved')); }
+});
 
 if (!TOK || invite()) askPass(''); else { try { S.cos = JSON.parse(localStorage.getItem('hb_cos') || 'null'); if (localStorage.getItem('hb_home')) S.tab = 'hub'; } catch (e) {} S.land = S.tab === 'hub'; showCache(); load(); }
 window.addEventListener('hashchange', function () { if (invite()) askPass(''); });
