@@ -754,13 +754,22 @@ function toast(t) { var el = document.getElementById('toast'); el.textContent = 
 
 /* ---------- الاتصال بالشيت ---------- */
 // العنوان القديم بيحوّل على الجديد، بس إذا الجديد بيفتح من هالشبكة
-if (/\.github\.io$/.test(location.hostname)) fetch('https://katabha.com/', { method: 'HEAD', mode: 'no-cors', cache: 'no-store' }).then(function () { location.replace('https://katabha.com/' + location.hash); }).catch(function () {});
+if (/\.github\.io$/.test(location.hostname)) fetch('https://katabha.com/', { method: 'HEAD', mode: 'no-cors', cache: 'no-store' }).then(function () { location.replace('https://katabha.com/app' + location.hash); }).catch(function () {});
 // على الدومين تبعنا الصفحة والسيرفر بنفس العنوان
-var API_URL = location.hostname === 'katabha.com' ? '/' : 'https://dopabean.fast-boards-qa.workers.dev/', TRIAL = false;
+var API_URL = /\.github\.io$/.test(location.hostname) ? 'https://dopabean.fast-boards-qa.workers.dev/' : '/', TRIAL = false;
 // بينحفظ على الجهاز رمز دخول، مش كلمة السر
 var TOK_AT = 'hb_login', TOK = ''; try { TOK = localStorage.getItem(TOK_AT) || ''; } catch (e) {}
 function setTok(t) { TOK = t || ''; try { if (t) localStorage.setItem(TOK_AT, t); else localStorage.removeItem(TOK_AT); } catch (e) {} }
-var HUBS = { companies: 1, people: 1, makePass: 1, dropPass: 1, setAccess: 1, setOn: 1, addCompany: 1, saveCompany: 1, dropCompany: 1, login: 1, setup: 1, accept: 1, info: 1, inviteInfo: 1, forgot: 1, recover: 1, recovery: 1, password: 1, logout: 1 };
+var HUBS = { companies: 1, people: 1, makePass: 1, dropPass: 1, setAccess: 1, setOn: 1, addCompany: 1, saveCompany: 1, dropCompany: 1, login: 1, setup: 1, accept: 1, info: 1, inviteInfo: 1, forgot: 1, recover: 1, recovery: 1, password: 1, logout: 1, mailCode: 1, reset: 1, setEmail: 1, confirmEmail: 1 };
+// كل شركة إلها عنوان: /slug من بياناتها، و/app للصفحة العامة. WANT = العنوان اللي انفتح ولسا ما وصلناه
+function pathSlug() { var p = API_URL === '/' ? location.pathname.replace(/^\/|\/$/g, '') : ''; return p === 'app' ? '' : p; }
+var WANT = pathSlug();
+function wanted(l) { var w = WANT && l.filter(function (x) { return x.slug === WANT; })[0]; return w || null; }
+function pageUrl() { if (API_URL !== '/' || !S.cos || WANT) return location.pathname; var c = shGeneral(S.tab) ? null : shCo(shHere()); return c && c.slug ? '/' + c.slug : '/app'; }
+function goWanted(r) { // فتح الشركة اللي بالعنوان. مشروع قديم بيفتح رابطه
+  var w = wanted(r.list); WANT = ''; if (!w) return false; S.land = false;
+  if (w.kind === 'board') openCo(w.id, 'overview'); else location.href = w.url; return true;
+}
 // آخر نسخة من البيانات بتنحفظ على الجهاز، فالصفحة بتفتح فوراً وبتتحدّث بالخلفية
 // الشركة المفتوحة هلأ. فاضي = أول شركة على السيرفر. كل شركة إلها نسختها المحفوظة لحالها
 var CO = ''; try { CO = localStorage.getItem('hb_co') || ''; } catch (e) {}
@@ -789,9 +798,9 @@ function actKey(b) { return ['data-act', 'data-id', 'data-v'].map(function (k) {
 function askPass(msg) {
   dropCache(); S.stale = false; S.waiting = null; closeViewer(); S.data = null; S.cos = null; S.team = null; S.link = null; S.noacc = false; S.locked = true;
   document.getElementById('me').innerHTML = ''; document.getElementById('tabs').innerHTML = ''; document.getElementById('sync').textContent = '';
-  var inv = invite();
+  WANT = pathSlug(); var inv = invite();
   if (inv) { api('inviteInfo', [inv], function (i) { S.inv = i; setLang(i.lang || 'ar'); loginCard('accept', i.reset ? 'اختار كلمة سر جديدة' : 'أهلاً ' + i.name + '، اعمل حسابك على ' + i.company); }, function (e) { history.replaceState(null, '', location.pathname); loginCard('login', e.message); }); return; }
-  api('info', [], function (i) { S.inv = i; if (i.setup) loginCard('setup', 'هاد أول حساب، وبيصير صاحب النظام: بيشوف كل الداشبوردات وبيضيف الباقي.'); else loginCard('login', msg); }, function (e) { loginCard('login', e.message); });
+  api('info', [WANT], function (i) { S.inv = i; if (i.lang) setLang(i.lang); if (i.setup) loginCard('setup', 'هاد أول حساب، وبيصير صاحب النظام: بيشوف كل الداشبوردات وبيضيف الباقي.'); else loginCard('login', msg); }, function (e) { loginCard('login', e.message); });
 }
 function invite() { var m = location.hash.match(/^#invite=([\w-]{20,})$/); return m ? m[1] : ''; }
 function doLogin(mode, v, f) {
@@ -803,7 +812,7 @@ function doLogin(mode, v, f) {
 }
 function logout() { setCo(''); try { localStorage.removeItem('hb_home'); localStorage.removeItem('hb_cos'); } catch (e) {} api('logout', [], function () {}, function () {}); setTok(''); askPass('طلعت من حسابك'); }
 // كل الداشبوردات اللي إلك دخول عليها
-function getCos() { api('companies', [], function (r) { S.cos = r; if (S.noacc && coNext(r)) return; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (e) {} var many = r.list.length > 1; try { localStorage.setItem('hb_home', many ? '1' : ''); } catch (e) {} if (S.land && many) S.tab = 'hub'; else if (!many && !r.owner && S.tab === 'hub') S.tab = 'overview'; S.land = false; if (!busy()) render(); else S.pending = true; }, function () { S.land = false; }); }
+function getCos() { api('companies', [], function (r) { S.cos = r; if (!wanted(r.list) && S.noacc && coNext(r)) return; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (e) {} var many = r.list.length > 1; try { localStorage.setItem('hb_home', many ? '1' : ''); } catch (e) {} if (goWanted(r)) return; if (S.land && many) S.tab = 'hub'; else if (!many && !r.owner && S.tab === 'hub') S.tab = 'overview'; S.land = false; if (!busy()) render(); else S.pending = true; }, function () { S.land = false; }); }
 // فتح شركة ثانية بنفس الصفحة
 function setCo(c) { CO = c || ''; STORE = coStore(CO); try { if (CO) localStorage.setItem('hb_co', CO); else localStorage.removeItem('hb_co'); } catch (e) {} }
 function openCo(c, tab) {
@@ -1308,6 +1317,8 @@ var setLang;
   'تغيير كلمة السر|Change password\nكلمة السر الحالية|Current password\nكلمة السر الجديدة (8 أحرف أو أكثر)|New password (8 characters or more)\nالجديدة مرة ثانية|New password again\nغيّر كلمة السر|Change password\nبعد التغيير، أي جهاز ثاني فاتح حسابك بيطلع منه.|After the change, any other device signed in to your account is logged out.\nخروج من هالجهاز|Log out of this device\n' +
   /* login */
   'تسجيل الدخول|Log in\nأول حساب|First account\nحساب جديد|New account\nادخل بحسابك|Log in with your account\nمين إنت|Who are you\nاسم المستخدم|Username\nاسم المستخدم (بالإنجليزي، بدون فراغات)|Username (Latin letters, no spaces)\nكلمة السر|Password\nكلمة السر (8 أحرف أو أكثر)|Password (8 characters or more)\nكلمة السر مرة ثانية|Password again\nحفظ ودخول|Save and log in\nدخول|Log in\nعندي حساب من داشبورد ثانية|I have an account from another dashboard\nما عندي حساب|I do not have an account\nنسيت كلمة السر؟ اطلب من شريك رابط جديد.|Forgot your password? Ask a partner for a new link.\nنسيت كلمة السر؟|Forgot password?\nاختار كلمة سر جديدة|Choose a new password\nهاد أول حساب، وبيصير صاحب النظام: بيشوف كل الداشبوردات وبيضيف الباقي.|This is the first account. It becomes the system owner: it sees every dashboard and adds everyone else.\n' +
+  'كتبها|Katabha\nالإيميل أو اسم المستخدم|Email or username\nالإيميل|Email\nالرمز من الإيميل (6 أرقام)|Code from the email (6 digits)\nأكّد إيميلك|Confirm your email\nأكّد|Confirm\nابعتلي الرمز|Send me the code\nغيّر الإيميل|Change email\nضيف إيميلك|Add your email\nانحفظ الإيميل|Email saved\nغيّر الإيميل أو ابعت رمز جديد|Change the email or send a new code\nبعتنا رمز على|We sent a code to\n. إذا ما لقيته، شوف الرسائل غير المرغوبة.|. If you cannot find it, look in your spam folder.\nأهلاً|Hello\n. اكتب إيميلك، ومنبعتلك رمز تأكيد.|. Type your email and we will send you a confirmation code.\nمنبعتلك رمز على إيميلك، وبتختار كلمة سر جديدة.|We will email you a code, then you choose a new password.\nإذا الحساب إله إيميل، وصله رمز هلأ. ما وصل؟ شوف الرسائل غير المرغوبة، أو اطلب رابط من صاحب النظام.|If the account has an email, a code was just sent to it. Nothing arrived? Look in your spam folder, or ask the system owner for a link.\nبتدخل فيه، وعليه بيوصلك رمز إذا نسيت كلمة السر.|You log in with it, and a code arrives there if you forget your password.\nتغيّرت كلمة السر|Password changed\nكلمة سر جديدة|New password\nعنوان الصفحة بعد /|Page address after /\n' +
+  'الإيميل مش صحيح|That email is not valid\nالرمز غلط أو خلصت مدته|The code is wrong or has expired\nالإيميل لسا مش مربوط|Email is not connected yet\nبعتنا كذا رمز. استنى ربع ساعة وجرّب|We already sent several codes. Wait 15 minutes and try again\nما قدرنا نبعت الإيميل. جرّب كمان شوي|The email could not be sent. Try again shortly\nهالإيميل إله حساب. ادخل بحسابك|This email already has an account. Log in with it\nالرابط بالإنجليزي: أحرف صغيرة وأرقام و - بس|The address takes small Latin letters, numbers and - only\nهالرابط مأخوذ لمشروع ثاني|Another project already uses this address\n' +
   'وصل الطلب|Request received\nإذا الاسم صحيح، صاحب النظام رح يشوف طلبك ويبعتلك رابط كلمة سر جديدة.|If the name is right, the system owner will see your request and send you a new password link.\nرجوع للدخول|Back to log in\nنسيت كلمة السر|Forgot password\nاكتب اسم المستخدم، وصاحب النظام بيبعتلك رابط جديد.|Type your username and the system owner will send you a new link.\nاطلب رابط جديد|Request a new link\nعندي رمز استعادة|I have a recovery code\nادخل برمز الاستعادة|Log in with a recovery code\nرمز الاستعادة|Recovery code\nاحفظه بمكان آمن، مثل مدير كلمات السر. ما رح يبين مرة ثانية.|Keep it somewhere safe, such as a password manager. It will not be shown again.\nانسخه|Copy it\nحفظته|I saved it\nعندك رمز محفوظ. إذا عملت واحد جديد، القديم ما بيشتغل.|You already have a code. If you make a new one, the old one stops working.\nإذا نسيت كلمة السر، هالرمز بيدخّلك لحالك بدون ما تستنى حدا.|If you forget your password, this code lets you in without waiting for anyone.\nاعمل رمز جديد|Make a new code\nاعمل رمز استعادة|Make a recovery code\n' +
   /* settings */
   'لسا مش محدد|Not decided yet\nاسم الشريك|Partner name\nالنسبة بالمية|Share in percent\nشيل الشريك|Remove partner\nشيل|Remove\n+ شريك|+ Partner\nالنسب بتبلّش من تاريخ|Shares start on\nالنسب القديمة بتضل محفوظة لتواريخها. إذا لسا ما اتفقتوا على الباقي، خليه ناقص.|Old shares stay saved for their dates. If the rest is not agreed yet, leave it short.\nاحفظ النسب|Save shares\nاحذفها|Delete\nعدّل النسب|Edit shares\nحدّد النسب|Set shares\nلسا ما انكتبت النسب.|No shares entered yet.\nاحفظ|Save\nاحذف|Delete\nضيف|Add\n+ فرع|+ Branch\n+ عملة|+ Currency\n+ بند|+ Category\n+ طريقة دفع|+ Payment method\n+ مرحلة|+ Phase\nالدولة|Country\nالفرع شغّال|Branch is active\nالرمز، مثل USD|Code, such as USD\nخانات بعد الفاصلة|Decimal places\n' +
@@ -1658,7 +1669,7 @@ function systemLogo(size) {
 function faviconHref() { return 'data:image/svg+xml,' + encodeURIComponent(systemLogo(64)); }
 
 /* ---------- the frame around the content: side bar, top bar, bottom bar, general home, login, account ---------- */
-var SYS_NAME = 'شركاتي';
+var SYS_NAME = 'شركاتي', APP_NAME = 'كتبها';
 var SH_PATH = {
   overview: '<path d="M3 11 12 4l9 7"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>',
   sales: '<path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/>',
@@ -1889,9 +1900,10 @@ function render() {
   if (keep) shRestore(app, keep);
   else {
     // قسم جديد: من فوق، وزر الرجوع بيرجّع للي قبله
-    if (SH_LAST !== view) { try { history[SH_LAST !== null && SH_USER_NAV ? 'pushState' : 'replaceState']({ shTab: view, co: shHere() }, ''); } catch (e) {} }
+    if (SH_LAST !== view) { try { history[SH_LAST !== null && SH_USER_NAV ? 'pushState' : 'replaceState']({ shTab: view, co: shHere() }, '', pageUrl()); } catch (e) {} }
     SH_LAST = view; SH_VIEW = view; window.scrollTo(0, 0);
   }
+  if (location.pathname !== pageUrl()) try { history.replaceState({ shTab: view, co: shHere() }, '', pageUrl()); } catch (e) {}
 }
 
 /* ---------- الرئيسية العامة ---------- */
@@ -1982,10 +1994,10 @@ function logLang() { var en = LANG === 'en'; return '<button type="button" class
 function loginCard(mode, msg) {
   var i = S.inv || {}, isNew = mode !== 'login' && mode !== 'join', T = { login: 'تسجيل الدخول', setup: 'أول حساب', accept: i.reset ? 'كلمة سر جديدة' : 'حساب جديد', join: 'ادخل بحسابك' }[mode];
   shShut(); SH_VIEW = ''; SH_LAST = null;
-  document.body.classList.add('sh-out'); applyTheme(null); document.title = T + ' · ' + SYS_NAME;
-  document.getElementById('app').innerHTML = '<div class="sh-gate"><div class="sh-gate-brand">' + shSystemLogo(64) + '<b>' + SYS_NAME + '</b></div><form data-form="login" data-id="' + mode + '" class="card login"><h1>' + T + '</h1>' + (msg ? '<div class="muted" role="status">' + esc(msg) + '</div>' : '') +
+  document.body.classList.add('sh-out'); applyTheme(null); document.title = T + ' · ' + APP_NAME;
+  document.getElementById('app').innerHTML = '<div class="sh-gate"><div class="sh-gate-brand">' + shSystemLogo(64) + '<b>' + APP_NAME + '</b></div><form data-form="login" data-id="' + mode + '" class="card login"><h1>' + T + '</h1>' + (msg ? '<div class="muted" role="status">' + esc(msg) + '</div>' : '') +
     (mode === 'setup' ? '<label class="f"><span class="lbl">مين إنت</span><select class="fld" name="person">' + opts(i.people) + '</select></label>' : '') +
-    '<label class="f"><span class="lbl">اسم المستخدم' + (isNew ? ' (بالإنجليزي، بدون فراغات)' : '') + '</span><input class="fld" name="user" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" value="' + esc(i.username || '') + '" required></label>' +
+    '<label class="f"><span class="lbl">' + (i.mail && !isNew ? 'الإيميل أو اسم المستخدم' : 'اسم المستخدم') + (isNew ? ' (بالإنجليزي، بدون فراغات)' : '') + '</span><input class="fld" name="user" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" value="' + esc(i.username || '') + '" required></label>' +
     '<label class="f"><span class="lbl">كلمة السر' + (isNew ? ' (8 أحرف أو أكثر)' : '') + '</span><input class="fld" name="pass" type="password" autocomplete="' + (isNew ? 'new-password' : 'current-password') + '" dir="ltr" required></label>' +
     (isNew ? '<label class="f"><span class="lbl">كلمة السر مرة ثانية</span><input class="fld" name="pass2" type="password" autocomplete="new-password" dir="ltr" required></label>' : '') +
     '<button class="btn" type="submit">' + (isNew ? 'حفظ ودخول' : 'دخول') + '</button>' +
@@ -2401,7 +2413,7 @@ function peopleTab() {
     '<section class="card pcard"><h2>الأشخاص</h2>' + d.users.map(function (u) {
       if (u.owner) return '<div class="pperson"><div class="phead"><div class="pwho"><b>' + esc(u.name) + '</b><small>صاحب النظام · كل المشاريع</small></div></div></div>';
       return '<details class="pperson" data-pd="' + u.id + '"' + (POPEN === u.id ? ' open' : '') + '><summary class="phead"><div class="pwho"><b>' + esc(u.name) + '</b><small>' + (u.on ? pNames(u.access) : 'الحساب موقوف') + '</small></div><span class="chip ' + (u.on ? 'c-done' : 'c-late') + '">' + (u.on ? 'شغّال' : 'موقوف') + '</span><span class="pedit">عدّل</span></summary>' +
-        '<div class="lbl"><span dir="ltr">' + esc(u.username) + '</span>' + (u.last ? ' · آخر دخول ' + esc(ago(u.last.slice(0, 10))) : '') + '</div>' + (u.on ? pRows(u.access, 'data-pu="' + u.id + '"') : '') + '<div class="row">' + (u.on ? '<button class="btn2" data-pact="reset" data-id="' + u.id + '">رابط كلمة سر جديدة</button><button class="btn2 danger" data-pact="off" data-id="' + u.id + '">وقف الحساب كله</button>' : '<button class="btn2" data-pact="on" data-id="' + u.id + '">شغّل الحساب</button>') + '</div></details>'; }).join('') +
+        '<div class="lbl"><span dir="ltr">' + esc(u.username) + '</span>' + (u.email && u.email !== u.username ? ' · <span dir="ltr">' + esc(u.email) + '</span>' : '') + (u.last ? ' · آخر دخول ' + esc(ago(u.last.slice(0, 10))) : '') + '</div>' + (u.on ? pRows(u.access, 'data-pu="' + u.id + '"') : '') + '<div class="row">' + (u.on ? '<button class="btn2" data-pact="reset" data-id="' + u.id + '">رابط كلمة سر جديدة</button><button class="btn2 danger" data-pact="off" data-id="' + u.id + '">وقف الحساب كله</button>' : '<button class="btn2" data-pact="on" data-id="' + u.id + '">شغّل الحساب</button>') + '</div></details>'; }).join('') +
     d.passes.filter(function (p) { return !p.user; }).map(function (p) { return '<div class="pperson"><div class="phead"><div class="pwho"><b>' + esc(p.name) + '</b><small>' + pNames(p.access) + '</small></div><span class="chip c-doing">لسا ما فتح الرابط</span></div><div class="row"><button class="btn2" data-pact="again" data-id="' + p.id + '">رابط جديد</button><button class="btn2 danger" data-pact="drop" data-id="' + p.id + '">ألغِ الدعوة</button></div></div>'; }).join('') +
     d.without.map(function (w) { var p = d.projects.filter(function (x) { return x.id === w.company; })[0]; return '<div class="pperson"><div class="phead"><div class="pwho"><b>' + esc(w.name) + '</b><small>اسمه موجود بـ' + esc(p.name) + '، بس ما عنده حساب</small></div><button class="btn2" data-pact="fill" data-id="' + esc(w.name) + '" data-v="' + esc(w.company) + '">اعمله حساب</button></div></div>'; }).join('') + '</section>' +
     '<form class="card pcard" data-pform="new"><h2>شخص جديد</h2><label class="f"><span class="lbl">الاسم</span><input class="fld" name="name" required autocomplete="off"></label><div class="lbl">شو بيشوف؟</div>' + pRows({}, 'data-pn="1"') + '<div><button class="btn" type="submit">اعمل رابط الدخول</button></div><div class="muted">مشاريع «النظام القديم» بتبين عنده بالقائمة بس. لتفتح معه لازم تبعتله رابطها القديم مرة وحدة، لحد ما ننقلها.</div></form>';
@@ -2419,6 +2431,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'drop') { if (confirm('تلغي الدعوة؟ الرابط ما رح يشتغل.')) pCall('dropPass', [Number(id)], 'انلغت'); }
   else if (a === 'again') { i = S.people.passes.filter(function (p) { return p.id === Number(id); })[0]; pCall('makePass', [{ name: i.name, access: i.access }]); }
   else if (a === 'fill') { var f = document.querySelector('[data-pform=new]'), s = f.querySelector('[data-pc="' + b.getAttribute('data-v') + '"]'); f.querySelector('[name=name]').value = id; if (s && s.options.length > 1) s.selectedIndex = 1; S.dirty = true; f.scrollIntoView({ block: 'center' }); }
+  else if (a === 'mailagain') loginCard('accept', ''); else if (a === 'emailedit') { EM = { step: 'ask' }; render(); } else if (a === 'emailstop') { EM = {}; S.dirty = false; render(); }
   else if (a === 'forgot') forgotCard('ask'); else if (a === 'usecode') forgotCard('code'); else if (a === 'tologin') loginCard('login', '');
 });
 document.addEventListener('toggle', function (e) { var d = e.target; if (!d.getAttribute || !d.getAttribute('data-pd')) return; var id = Number(d.getAttribute('data-pd')); if (d.open) POPEN = id; else if (POPEN === id) POPEN = 0; }, true);
@@ -2428,26 +2441,52 @@ document.addEventListener('submit', function (e) {
   function bad(m) { btn.disabled = false; if (err) err.textContent = m; else toast(m); }
   if (k === 'new') { var acc = pAccess(f); if (!Object.keys(acc).length) { toast('اختار مشروع واحد على الأقل'); return; } pCall('makePass', [{ name: v.name, access: acc }]); return; }
   btn.disabled = true; if (err) err.textContent = '';
-  if (k === 'forgot') api('forgot', [v.user], function () { forgotCard('sent'); }, function (x) { bad(x.message); });
-  if (k === 'recover') { if (v.pass !== v.pass2) { bad('كلمتين السر مش نفس الإشي'); return; } api('recover', [v.user, v.code, v.pass], function (r) { setTok(r.token); S.land = true; S.dirty = false; if (document.activeElement) document.activeElement.blur(); load(); toast('تغيّرت كلمة السر. اعمل رمز استعادة جديد من «حسابي»'); }, function (x) { bad(x.message); }); }
+  if (v.pass2 !== undefined && v.pass !== v.pass2) { bad('كلمتين السر مش نفس الإشي'); return; }
+  if (k === 'forgot') api('forgot', [v.user, LANG], function () { FU = v.user; forgotCard((S.inv || {}).mail ? 'mail' : 'sent'); }, function (x) { bad(x.message); });
+  if (k === 'mreset') api('reset', [FU, v.code, v.pass], function (r) { entered(r); toast('تغيّرت كلمة السر'); }, function (x) { bad(x.message); });
+  if (k === 'mjoin') api('mailCode', [invite(), v.email, LANG], function () { FU = v.email; joinCard(1); }, function (x) { bad(x.message); });
+  if (k === 'mjoin2') api('accept', [invite(), FU, v.pass, 0, v.code], function (r) { history.replaceState(null, '', location.pathname); S.inv = null; entered(r); }, function (x) { bad(x.message); });
+  if (k === 'email') api('setEmail', [v.pass, v.email, LANG], function () { EM = { step: 'code', email: v.email }; still(); }, function (x) { bad(x.message); });
+  if (k === 'email2') api('confirmEmail', [v.code], function (r) { EM = {}; if (S.cos) S.cos.email = r.email; still(); toast('انحفظ الإيميل'); }, function (x) { bad(x.message); });
+  if (k === 'recover') { api('recover', [v.user, v.code, v.pass], function (r) { setTok(r.token); S.land = true; S.dirty = false; if (document.activeElement) document.activeElement.blur(); load(); toast('تغيّرت كلمة السر. اعمل رمز استعادة جديد من «حسابي»'); }, function (x) { bad(x.message); }); }
   if (k === 'code') api('recovery', [v.pass], function (r) { CODE = r.code; if (S.cos) S.cos.code = 1; if (document.activeElement) document.activeElement.blur(); S.dirty = false; render(); }, function (x) { bad(x.message); });
 });
+var EM = {}, FU = ''; // FU = الإيميل اللي انبعت عليه الرمز
+function still() { if (document.activeElement) document.activeElement.blur(); S.dirty = false; render(); }
+function entered(r) { setTok(r.token); S.land = true; S.dirty = false; if (document.activeElement) document.activeElement.blur(); load(); }
+function codeField() { return '<label class="f"><span class="lbl">الرمز من الإيميل (6 أرقام)</span><input class="fld pcode" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" dir="ltr" required></label>'; }
+function newPassFields() { return pField('كلمة السر (8 أحرف أو أكثر)', 'pass', 'password', 'new-password') + pField('كلمة السر مرة ثانية', 'pass2', 'password', 'new-password'); }
+function gate(html) { document.getElementById('app').innerHTML = '<div class="sh-gate"><div class="sh-gate-brand">' + shSystemLogo(64) + '<b>' + APP_NAME + '</b></div>' + html + logLang() + '</div>'; window.scrollTo(0, 0); }
+// حساب جديد من رابط دعوة: الإيميل أول، بعدين الرمز وكلمة السر
+function joinCard(sent) {
+  var i = S.inv || {}, er = '<div role="alert" data-err class="perr"></div>';
+  gate(sent ? '<form class="card login" data-pform="mjoin2"><h1>أكّد إيميلك</h1><div class="muted">بعتنا رمز على <span dir="ltr">' + esc(FU) + '</span>. إذا ما لقيته، شوف الرسائل غير المرغوبة.</div><input type="text" autocomplete="username" value="' + esc(FU) + '" hidden readonly>' + codeField() + newPassFields() + '<button class="btn" type="submit">حفظ ودخول</button><button class="btn2" type="button" data-pact="mailagain">غيّر الإيميل أو ابعت رمز جديد</button>' + er + '</form>' :
+    '<form class="card login" data-pform="mjoin"><h1>حساب جديد</h1><div class="muted">أهلاً <span>' + esc(i.name) + '</span>. اكتب إيميلك، ومنبعتلك رمز تأكيد.</div>' + pField('الإيميل', 'email', 'email', 'email') + '<button class="btn" type="submit">ابعتلي الرمز</button><button class="btn2" type="button" data-act="logmode" data-v="join">عندي حساب من داشبورد ثانية</button>' + er + '</form>');
+}
+function emailCard() {
+  var c = S.cos; if (!c || !c.mail) return ''; var er = '<div role="alert" data-err class="perr"></div>', stop = '<button class="btn2" type="button" data-pact="emailstop">إلغاء</button>';
+  if (EM.step === 'code') return '<form class="card login" data-pform="email2"><h2>أكّد إيميلك</h2><div class="muted">بعتنا رمز على <span dir="ltr">' + esc(EM.email) + '</span>. إذا ما لقيته، شوف الرسائل غير المرغوبة.</div>' + codeField() + '<button class="btn" type="submit">أكّد</button>' + stop + er + '</form>';
+  if (c.email && EM.step !== 'ask') return '<section class="card login"><h2>الإيميل</h2><div><b dir="ltr">' + esc(c.email) + '</b></div><div class="muted">بتدخل فيه، وعليه بيوصلك رمز إذا نسيت كلمة السر.</div><button class="btn2" type="button" data-pact="emailedit">غيّر الإيميل</button></section>';
+  return '<form class="card login" data-pform="email"><h2>' + (c.email ? 'غيّر الإيميل' : 'ضيف إيميلك') + '</h2><div class="muted">بتدخل فيه، وعليه بيوصلك رمز إذا نسيت كلمة السر.</div>' + pField('الإيميل', 'email', 'email', 'email') + pField('كلمة السر الحالية', 'pass', 'password', 'current-password') + '<button class="btn" type="submit">ابعتلي الرمز</button>' + (c.email ? stop : '') + er + '</form>';
+}
 function pField(label, name, type, auto) { return '<label class="f"><span class="lbl">' + label + '</span><input class="fld" name="' + name + '" type="' + type + '" autocomplete="' + auto + '" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></label>'; }
 function forgotCard(step) {
   var logo = typeof systemLogo === 'function' ? systemLogo(44) : '', back = '<button class="btn2" type="button" data-pact="tologin">رجوع للدخول</button>', er = '<div role="alert" data-err class="perr"></div>';
+  var mail = (S.inv || {}).mail, who = mail ? 'الإيميل أو اسم المستخدم' : 'اسم المستخدم';
+  if (step === 'mail') { gate('<form class="card login" data-pform="mreset"><h1>كلمة سر جديدة</h1><div class="muted">إذا الحساب إله إيميل، وصله رمز هلأ. ما وصل؟ شوف الرسائل غير المرغوبة، أو اطلب رابط من صاحب النظام.</div><input type="text" autocomplete="username" value="' + esc(FU) + '" hidden readonly>' + codeField() + newPassFields() + '<button class="btn" type="submit">حفظ ودخول</button>' + back + er + '</form>'); return; }
   document.getElementById('app').innerHTML = step === 'sent' ? '<div class="card login">' + logo + '<h1>وصل الطلب</h1><div class="muted">إذا الاسم صحيح، صاحب النظام رح يشوف طلبك ويبعتلك رابط كلمة سر جديدة.</div>' + back + '</div>' :
-    step === 'ask' ? '<form class="card login" data-pform="forgot">' + logo + '<h1>نسيت كلمة السر</h1><div class="muted">اكتب اسم المستخدم، وصاحب النظام بيبعتلك رابط جديد.</div>' + pField('اسم المستخدم', 'user', 'text', 'username') + '<button class="btn" type="submit">اطلب رابط جديد</button><button class="btn2" type="button" data-pact="usecode">عندي رمز استعادة</button>' + back + er + '</form>' :
-    '<form class="card login" data-pform="recover">' + logo + '<h1>ادخل برمز الاستعادة</h1>' + pField('اسم المستخدم', 'user', 'text', 'username') + pField('رمز الاستعادة', 'code', 'text', 'off') + pField('كلمة السر الجديدة (8 أحرف أو أكثر)', 'pass', 'password', 'new-password') + pField('الجديدة مرة ثانية', 'pass2', 'password', 'new-password') + '<button class="btn" type="submit">حفظ ودخول</button>' + back + er + '</form>';
+    step === 'ask' ? '<form class="card login" data-pform="forgot">' + logo + '<h1>نسيت كلمة السر</h1><div class="muted">' + (mail ? 'منبعتلك رمز على إيميلك، وبتختار كلمة سر جديدة.' : 'اكتب اسم المستخدم، وصاحب النظام بيبعتلك رابط جديد.') + '</div>' + pField(who, 'user', 'text', 'username') + '<button class="btn" type="submit">' + (mail ? 'ابعتلي الرمز' : 'اطلب رابط جديد') + '</button><button class="btn2" type="button" data-pact="usecode">عندي رمز استعادة</button>' + back + er + '</form>' :
+    '<form class="card login" data-pform="recover">' + logo + '<h1>ادخل برمز الاستعادة</h1>' + pField(who, 'user', 'text', 'username') + pField('رمز الاستعادة', 'code', 'text', 'off') + pField('كلمة السر الجديدة (8 أحرف أو أكثر)', 'pass', 'password', 'new-password') + pField('الجديدة مرة ثانية', 'pass2', 'password', 'new-password') + '<button class="btn" type="submit">حفظ ودخول</button>' + back + er + '</form>';
 }
 function codeCard() {
   var has = S.cos && S.cos.code;
   return CODE ? '<section class="card login plink"><h1>رمز الاستعادة</h1><div class="muted">احفظه بمكان آمن، مثل مدير كلمات السر. ما رح يبين مرة ثانية.</div><input class="fld pcode" id="pcode" readonly dir="ltr" value="' + esc(CODE) + '" aria-label="رمز الاستعادة"><div class="row"><button class="btn" data-pact="copycode">انسخه</button><button class="btn2" data-pact="hidecode">حفظته</button></div></section>' :
     '<form class="card login" data-pform="code"><h1>رمز الاستعادة</h1><div class="muted">' + (has ? 'عندك رمز محفوظ. إذا عملت واحد جديد، القديم ما بيشتغل.' : 'إذا نسيت كلمة السر، هالرمز بيدخّلك لحالك بدون ما تستنى حدا.') + '</div><input type="text" autocomplete="username" value="' + esc(S.data.me.username) + '" hidden readonly>' + pField('كلمة السر الحالية', 'pass', 'password', 'current-password') + '<button class="btn" type="submit">' + (has ? 'اعمل رمز جديد' : 'اعمل رمز استعادة') + '</button><div role="alert" data-err class="perr"></div></form>';
 }
-loginCard = (function (old) { return function (mode, msg) { old(mode, msg); var f = document.querySelector('#app form'); if (mode !== 'login' || !f || f.querySelector('[data-pact=forgot]')) return; Array.prototype.forEach.call(f.querySelectorAll('.lbl,.muted'), function (x) { if (/^نسيت كلمة السر/.test(x.textContent)) x.remove(); }); var b = document.createElement('button'); b.type = 'button'; b.className = 'btn2'; b.setAttribute('data-pact', 'forgot'); b.textContent = 'نسيت كلمة السر؟'; f.querySelector('[type=submit]').insertAdjacentElement('afterend', b); }; })(loginCard);
-accountTab = (function (old) { return function () { return old() + codeCard(); }; })(accountTab);
+loginCard = (function (old) { return function (mode, msg) { old(mode, msg); if (mode === 'accept' && S.inv && S.inv.mail && !S.inv.reset) { joinCard(); return; } var f = document.querySelector('#app form'); if (mode !== 'login' || !f || f.querySelector('[data-pact=forgot]')) return; Array.prototype.forEach.call(f.querySelectorAll('.lbl,.muted'), function (x) { if (/^نسيت كلمة السر/.test(x.textContent)) x.remove(); }); var b = document.createElement('button'); b.type = 'button'; b.className = 'btn2'; b.setAttribute('data-pact', 'forgot'); b.textContent = 'نسيت كلمة السر؟'; f.querySelector('[type=submit]').insertAdjacentElement('afterend', b); }; })(loginCard);
+accountTab = (function (old) { return function () { return old() + emailCard() + codeCard(); }; })(accountTab);
 
-READS.people = 1; READS.forgot = 1;
+READS.people = 1; READS.forgot = 1; READS.mailCode = 1; READS.setEmail = 1; READS.confirmEmail = 1;
 
 /* ---------- الإعدادات: كل إشي بيخص الشغل بينتعدّل من هون، مش من الكود ---------- */
 var SET = { shares: 0, edit: '' }; // shares = الفرع اللي عم نعدّل نسبه، edit = السطر المفتوح
@@ -2493,7 +2532,7 @@ function r4(n) { return Math.round(n * 1e4) / 1e4; }
 function brandForm(c) {
   var col = function (name, label, v) { return '<label class="f"><span class="lbl">' + label + '</span><input type="color" class="fld scolor" name="' + name + '" value="' + esc(v || '#4a5260') + '"></label>'; };
   return '<form class="sbrand" data-sform="brand" data-id="' + esc(c.id) + '"><div class="slogo">' + projectLogo(c.id, 72, c.name) + '<label class="btn2">غيّر اللوجو<input type="file" accept="image/png,image/jpeg,image/webp" data-slogo class="sr"></label></div>' +
-    fin('الاسم', 'name', 'required maxlength="60" value="' + esc(c.name) + '"', 'w2') + fin('وصف قصير', 'about', 'maxlength="80" value="' + esc(c.about) + '"', 'w2') + col('color', 'اللون', c.color) + col('accent', 'لون الأزرار', c.accent || c.color) + '<div class="row"><button class="btn" type="submit">احفظ</button></div></form>';
+    fin('الاسم', 'name', 'required maxlength="60" value="' + esc(c.name) + '"', 'w2') + fin('وصف قصير', 'about', 'maxlength="80" value="' + esc(c.about) + '"', 'w2') + fin('عنوان الصفحة بعد /', 'slug', 'dir="ltr" maxlength="31" autocapitalize="off" spellcheck="false" value="' + esc(c.slug) + '"', 'w2') + col('color', 'اللون', c.color) + col('accent', 'لون الأزرار', c.accent || c.color) + '<div class="row"><button class="btn" type="submit">احفظ</button></div></form>';
 }
 function brandsFold() { // كل المشاريع، من الرئيسية العامة
   var c = S.cos; if (!c || !c.owner) return '';
@@ -3354,7 +3393,7 @@ document.addEventListener('submit', function (e) {
   else if (k === 'list') { if (!t(s.name)) return no(L('اكتب الاسم', 'Enter the name')); send('saveListItem', [id, { kind: hidden('kind'), name: t(s.name), flag: s.flag ? 1 : 0 }], L('انحفظ', 'Saved')); }
 });
 
-if (!TOK || invite()) askPass(''); else { try { S.cos = JSON.parse(localStorage.getItem('hb_cos') || 'null'); if (localStorage.getItem('hb_home')) S.tab = 'hub'; } catch (e) {} S.land = S.tab === 'hub'; showCache(); load(); }
+if (!TOK || invite()) askPass(''); else { try { S.cos = JSON.parse(localStorage.getItem('hb_cos') || 'null'); if (localStorage.getItem('hb_home')) S.tab = 'hub'; } catch (e) {} var w0 = S.cos && wanted(S.cos.list); if (w0 && w0.kind === 'board') { WANT = ''; setCo(w0.id); S.tab = 'overview'; } else if (WANT) S.cos = null; S.land = S.tab === 'hub'; showCache(); load(); }
 window.addEventListener('hashchange', function () { if (invite()) askPass(''); });
 setInterval(refresh, 30000);
 setInterval(function () { if (S.pending && !busy()) render(); }, 2000);
