@@ -779,7 +779,7 @@ function busy() {
   return !!(CUR || S.dirty || S.itemEdit || S.rowEdit || S.payFor || S.cEdit || S.editing || S.conv || S.deciding || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.value));
 }
 // والنسخة قديمة: التصفّح والإضافة مسموحين، والتعديل بيستنى النسخة الجديدة عشان ما ينحفظ فوق شغل حدا
-var STALE_OK = { logout: 1, logmode: 1, tab: 1, phase: 1, who: 1, setprice: 1, view: 1, dl: 1, close: 1, upload: 1 };
+var STALE_OK = { logout: 1, logmode: 1, loglang: 1, tab: 1, phase: 1, who: 1, setprice: 1, view: 1, dl: 1, close: 1, upload: 1 };
 function runWaiting() {
   var w = S.waiting; S.waiting = null; if (!w || busy()) return;
   var b = Array.prototype.filter.call(document.querySelectorAll('[data-act]'), function (x) { return actKey(x) === w; })[0];
@@ -1124,6 +1124,7 @@ document.addEventListener('click', function (e) {
   var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
   if (S.stale && !STALE_OK[a]) { S.waiting = actKey(b); toast('ثواني، عم نجيب آخر نسخة…'); return; }
   if (a === 'logout') { logout(); }
+  else if (a === 'loglang') { setLang(v); var lb = document.querySelector('[data-act=loglang]'); lb.outerHTML = logLang(); }
   else if (a === 'logmode') { loginCard(v, v === 'join' ? 'ادخل بحسابك الموجود، وبتنضاف عليه ' + S.inv.company : 'أهلاً ' + S.inv.name); }
   else if (a === 'invite') { var us = S.team.users.filter(function (x) { return x.name === id; })[0], rs = b.closest('.trow').querySelector('[data-urole]'); if (!us.username || confirm('تعمل رابط كلمة سر جديدة لـ ' + id + '؟')) teamCall('invite', [{ person: id, role: rs && rs.value }]); }
   else if (a === 'useroff') { if (confirm('توقف حساب ' + id + '؟ بيطلع من كل أجهزته هلأ.')) teamCall('setUser', [id, { active: 0 }], 'انوقف'); }
@@ -1976,6 +1977,8 @@ function accountTab() {
 }
 
 /* ---------- الدخول ---------- */
+// قبل الدخول ما منعرف لغة الشركة، فكل واحد بيختار
+function logLang() { var en = LANG === 'en'; return '<button type="button" class="btn2" data-act="loglang" data-v="' + (en ? 'ar' : 'en') + '" lang="' + (en ? 'ar' : 'en') + '">' + (en ? 'عربي' : 'English') + '</button>'; }
 function loginCard(mode, msg) {
   var i = S.inv || {}, isNew = mode !== 'login' && mode !== 'join', T = { login: 'تسجيل الدخول', setup: 'أول حساب', accept: i.reset ? 'كلمة سر جديدة' : 'حساب جديد', join: 'ادخل بحسابك' }[mode];
   shShut(); SH_VIEW = ''; SH_LAST = null;
@@ -1986,7 +1989,7 @@ function loginCard(mode, msg) {
     '<label class="f"><span class="lbl">كلمة السر' + (isNew ? ' (8 أحرف أو أكثر)' : '') + '</span><input class="fld" name="pass" type="password" autocomplete="' + (isNew ? 'new-password' : 'current-password') + '" dir="ltr" required></label>' +
     (isNew ? '<label class="f"><span class="lbl">كلمة السر مرة ثانية</span><input class="fld" name="pass2" type="password" autocomplete="new-password" dir="ltr" required></label>' : '') +
     '<button class="btn" type="submit">' + (isNew ? 'حفظ ودخول' : 'دخول') + '</button>' +
-    (mode === 'accept' && !i.reset ? '<button class="btn2" type="button" data-act="logmode" data-v="join">عندي حساب من داشبورد ثانية</button>' : mode === 'join' ? '<button class="btn2" type="button" data-act="logmode" data-v="accept">ما عندي حساب</button>' : mode === 'login' ? '<div class="lbl">نسيت كلمة السر؟ اطلب من شريك رابط جديد.</div>' : '') + '<div class="lbl" role="alert" data-err style="color:var(--bad);font-size:14px"></div></form></div>';
+    (mode === 'accept' && !i.reset ? '<button class="btn2" type="button" data-act="logmode" data-v="join">عندي حساب من داشبورد ثانية</button>' : mode === 'join' ? '<button class="btn2" type="button" data-act="logmode" data-v="accept">ما عندي حساب</button>' : mode === 'login' ? '<div class="lbl">نسيت كلمة السر؟ اطلب من شريك رابط جديد.</div>' : '') + '<div class="lbl" role="alert" data-err style="color:var(--bad);font-size:14px"></div></form>' + logLang() + '</div>';
   window.scrollTo(0, 0);
 }
 
