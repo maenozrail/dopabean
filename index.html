@@ -677,7 +677,10 @@ function money(n) { return Number(n || 0).toLocaleString('en-US'); }
 function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(function () { el.style.display = 'none'; }, 2600); }
 
 /* ---------- الاتصال بالشيت ---------- */
-var API_URL = 'https://dopabean.fast-boards-qa.workers.dev/', TRIAL = false;
+// العنوان القديم بيحوّل على الجديد، بس إذا الجديد بيفتح من هالشبكة
+if (/\.github\.io$/.test(location.hostname)) fetch('https://katabha.com/', { method: 'HEAD', mode: 'no-cors', cache: 'no-store' }).then(function () { location.replace('https://katabha.com/' + location.hash); }).catch(function () {});
+// على الدومين تبعنا الصفحة والسيرفر بنفس العنوان
+var API_URL = location.hostname === 'katabha.com' ? '/' : 'https://dopabean.fast-boards-qa.workers.dev/', TRIAL = false;
 // بينحفظ على الجهاز رمز دخول، مش كلمة السر
 var TOK_AT = 'hb_login', TOK = ''; try { TOK = localStorage.getItem(TOK_AT) || ''; } catch (e) {}
 function setTok(t) { TOK = t || ''; try { if (t) localStorage.setItem(TOK_AT, t); else localStorage.removeItem(TOK_AT); } catch (e) {} }
@@ -1159,10 +1162,11 @@ document.addEventListener('submit', function (e) {
 });
 
 // إذا نزلت نسخة جديدة من الصفحة، بتتحدّث لحالها (بس إذا ما حدا عم يكتب)
-var PAGE_VER = null;
+var PAGE_VER = null, PAGE_TAG = null;
 function checkVersion() {
   fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-    var v = r.headers.get('last-modified'); if (!r.ok || !v) return;
+    var v = r.headers.get('last-modified'), g = (r.headers.get('etag') || '').replace(/^W\//, ''); if (!r.ok) return;
+    if (!v) { if (g && PAGE_TAG && g !== PAGE_TAG) location.replace(location.pathname + '?v=' + Date.now()); PAGE_TAG = g || PAGE_TAG; return; }
     if (!PAGE_VER) PAGE_VER = document.lastModified ? Date.parse(document.lastModified) : Date.parse(v);
     if (Date.parse(v) > PAGE_VER + 1000) { PAGE_VER = Date.parse(v); location.replace(location.pathname + '?v=' + PAGE_VER); }
   }).catch(function () {});
