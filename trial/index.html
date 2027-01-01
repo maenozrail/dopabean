@@ -101,6 +101,7 @@ textarea.fld{padding:10px 12px;min-height:70px;resize:vertical;line-height:1.6}
 .mbody img,.mbody canvas,.mbody video{max-width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .mbody pre{white-space:pre-wrap;background:#fff;padding:14px;border-radius:8px;width:100%;margin:0;font-size:13px}
 .mbody iframe{width:100%;height:75vh;border:0;background:#fff;border-radius:6px}
+.login{padding:24px;max-width:420px;width:100%;margin:24px auto;display:flex;flex-direction:column;gap:14px}.login h1{color:#4F5B30}.login .btn:disabled{opacity:.6}.cos{border:0;background:none;text-decoration:none;color:inherit;cursor:pointer;flex:1}.cos:hover{text-decoration:underline}.lnk{font:inherit;font-size:13px;min-height:40px;border:0;border-top:1px solid #EFE2C8;background:none;color:#5E5A45;cursor:pointer}td .fld{min-width:112px;min-height:40px;font-size:14px}[disabled]{cursor:default}
 </style>
 </head>
 <body>
@@ -161,15 +162,16 @@ function toast(t) { var el = document.getElementById('toast'); el.textContent = 
 
 /* ---------- الاتصال بالشيت ---------- */
 var API_URL = 'https://dopabean.fast-boards-qa.workers.dev/trial', TRIAL = true;
-// الباسورد بينحفظ على الجهاز بعد ما يشتغل
-var PASS = ''; try { PASS = localStorage.getItem('hb_pass') || ''; } catch (e) {}
+// بينحفظ على الجهاز رمز دخول، مش كلمة السر
+var TOK_AT = 'hb_login', TOK = ''; try { TOK = localStorage.getItem(TOK_AT) || ''; } catch (e) {}
+function setTok(t) { TOK = t || ''; try { if (t) localStorage.setItem(TOK_AT, t); else localStorage.removeItem(TOK_AT); } catch (e) {} }
 // آخر نسخة من البيانات بتنحفظ على الجهاز، فالصفحة بتفتح فوراً وبتتحدّث بالخلفية
-var STORE = TRIAL ? 'hb_try' : 'hb_db', SEQ = 0, READS = { getData: 1, getFileData: 1 };
+var STORE = TRIAL ? 'hb_try' : 'hb_db', SEQ = 0, READS = { getData: 1, getFileData: 1, info: 1, inviteInfo: 1, team: 1, companies: 1 };
 function saveCache(d) { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
 function dropCache() { try { localStorage.removeItem(STORE); } catch (e) {} }
 function showCache() {
   var d = null; try { d = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
-  if (!d || !d.now) return;
+  if (!d || !d.now || !d.me || !TOK) return;
   try { S.data = d; S.stale = true; render(); document.getElementById('sync').textContent = 'نسخة ' + d.now + ' · عم يتحدّث…'; }
   catch (e) { S.data = null; S.stale = false; dropCache(); }
 }
@@ -178,7 +180,7 @@ function busy() {
   return !!(CUR || S.dirty || S.itemEdit || S.rowEdit || S.payFor || S.cEdit || S.editing || S.conv || S.deciding || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.value));
 }
 // والنسخة قديمة: التصفّح والإضافة مسموحين، والتعديل بيستنى النسخة الجديدة عشان ما ينحفظ فوق شغل حدا
-var STALE_OK = { me: 1, tab: 1, phase: 1, who: 1, setprice: 1, view: 1, dl: 1, close: 1, upload: 1 };
+var STALE_OK = { logout: 1, logmode: 1, tab: 1, phase: 1, who: 1, setprice: 1, view: 1, dl: 1, close: 1, upload: 1 };
 function runWaiting() {
   var w = S.waiting; S.waiting = null; if (!w || busy()) return;
   var b = Array.prototype.filter.call(document.querySelectorAll('[data-act]'), function (x) { return actKey(x) === w; })[0];
@@ -186,17 +188,39 @@ function runWaiting() {
 }
 function actKey(b) { return ['data-act', 'data-id', 'data-v'].map(function (k) { return b.getAttribute(k); }).join('|'); }
 function askPass(msg) {
-  dropCache(); S.stale = false; S.waiting = null; closeViewer();
-  S.data = null; S.locked = true;
-  document.getElementById('me').innerHTML = ''; document.getElementById('tabs').innerHTML = ''; document.getElementById('sync').textContent = 'مقفول';
-  document.getElementById('app').innerHTML = '<form data-form="unlock" class="card row" style="padding:20px;align-items:flex-end;gap:12px;max-width:460px;margin:24px auto;width:100%"><h2 style="flex:1 0 100%">الباسورد</h2>' +
-    '<label class="f" style="flex:1 1 200px"><span class="lbl">' + esc(msg) + '</span><input class="fld" name="pass" type="password" autocomplete="current-password" autocapitalize="off" dir="ltr" required></label><button class="btn" type="submit">دخول</button></form>';
-  document.querySelector('[name=pass]').focus();
+  dropCache(); S.stale = false; S.waiting = null; closeViewer(); S.data = null; S.cos = null; S.team = null; S.link = null; S.noacc = false; S.locked = true;
+  document.getElementById('me').innerHTML = ''; document.getElementById('tabs').innerHTML = ''; document.getElementById('sync').textContent = '';
+  var inv = invite();
+  if (inv) { api('inviteInfo', [inv], function (i) { S.inv = i; loginCard('accept', i.reset ? 'اختار كلمة سر جديدة' : 'أهلاً ' + i.name + '، اعمل حسابك على ' + i.company); }, function (e) { history.replaceState(null, '', location.pathname); loginCard('login', e.message); }); return; }
+  api('info', [], function (i) { S.inv = i; if (i.setup) loginCard('setup', 'هاد أول حساب، وبيصير صاحب النظام: بيشوف كل الداشبوردات وبيضيف الباقي.'); else loginCard('login', msg); }, function (e) { loginCard('login', e.message); });
 }
+function invite() { var m = location.hash.match(/^#invite=([\w-]{20,})$/); return m ? m[1] : ''; }
+function loginCard(mode, msg) {
+  var i = S.inv || {}, isNew = mode !== 'login' && mode !== 'join', T = { login: 'تسجيل الدخول', setup: 'أول حساب', accept: i.reset ? 'كلمة سر جديدة' : 'حساب جديد', join: 'ادخل بحسابك' }[mode];
+  document.getElementById('app').innerHTML = '<form data-form="login" data-id="' + mode + '" class="card login"><h1>' + T + '</h1>' + (msg ? '<div class="muted" role="status">' + esc(msg) + '</div>' : '') +
+    (mode === 'setup' ? '<label class="f"><span class="lbl">مين إنت</span><select class="fld" name="person">' + opts(i.people, 'معن') + '</select></label>' : '') +
+    '<label class="f"><span class="lbl">اسم المستخدم' + (isNew ? ' (بالإنجليزي، بدون فراغات)' : '') + '</span><input class="fld" name="user" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" value="' + esc(i.username || '') + '" required></label>' +
+    '<label class="f"><span class="lbl">كلمة السر' + (isNew ? ' (8 أحرف أو أكثر)' : '') + '</span><input class="fld" name="pass" type="password" autocomplete="' + (isNew ? 'new-password' : 'current-password') + '" dir="ltr" required></label>' +
+    (isNew ? '<label class="f"><span class="lbl">كلمة السر مرة ثانية</span><input class="fld" name="pass2" type="password" autocomplete="new-password" dir="ltr" required></label>' : '') +
+    '<button class="btn" type="submit">' + (isNew ? 'حفظ ودخول' : 'دخول') + '</button>' +
+    (mode === 'accept' && !i.reset ? '<button class="btn2" type="button" data-act="logmode" data-v="join">عندي حساب من داشبورد ثانية</button>' : mode === 'join' ? '<button class="btn2" type="button" data-act="logmode" data-v="accept">ما عندي حساب</button>' : mode === 'login' ? '<div class="lbl">نسيت كلمة السر؟ اطلب من شريك رابط جديد.</div>' : '') + '<div class="lbl" role="alert" data-err style="color:#8E1F22;font-size:14px"></div></form>';
+}
+function doLogin(mode, v, f) {
+  var err = f.querySelector('[data-err]'), btn = f.querySelector('[type=submit]'); err.textContent = '';
+  if (v.pass2 !== undefined && v.pass !== v.pass2) { err.textContent = 'كلمتين السر مش نفس الإشي'; return; }
+  btn.disabled = true; var a = mode === 'setup' ? ['setup', [v.person, v.user, v.pass]] : mode === 'login' ? ['login', [v.user, v.pass]] : ['accept', [invite(), v.user, v.pass, mode === 'join' ? 1 : 0]];
+  api(a[0], a[1], function (r) { setTok(r.token); if (invite()) history.replaceState(null, '', location.pathname); S.inv = null; S.land = true; document.getElementById('sync').textContent = 'بيحمّل…'; document.getElementById('app').innerHTML = '<div class="muted">بيحمّل البيانات…</div>'; load(); },
+    function (e) { btn.disabled = false; err.textContent = e.message; });
+}
+function logout() { api('logout', [], function () {}, function () {}); setTok(''); askPass('طلعت من حسابك'); }
+// كل الداشبوردات اللي إلك دخول عليها
+function getCos() { api('companies', [], function (r) { S.cos = r; if (S.land && r.list.length > 1) S.tab = 'hub'; S.land = false; if (!busy()) render(); else S.pending = true; }, function () { S.land = false; }); }
+function can(area, edit) { var c = S.data && S.data.me && S.data.me.can[area]; return !!(c && c[edit ? 1 : 0]); }
+
 // الملف بيروح لجوجل درايف، والباقي لقاعدة البيانات
 function send(fn, args) {
-  if (fn !== 'uploadFile') return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args || [] }) });
-  return fetch(API_URL.replace(/\/$/, '') + '/file', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Meta': encodeURIComponent(JSON.stringify({ type: args[0], id: args[1], who: args[5] })) }, body: JSON.stringify({ fn: 'putFile', args: [args[2], args[3], args[4]] }) });
+  if (fn !== 'uploadFile') return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t: TOK, fn: fn, args: args || [] }) });
+  return fetch(API_URL.replace(/\/$/, '') + '/file', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Meta': encodeURIComponent(JSON.stringify({ type: args[0], id: args[1], t: TOK })) }, body: JSON.stringify({ fn: 'putFile', args: [args[2], args[3], args[4]] }) });
 }
 function api(fn, args, ok, fail) {
   if (!READS[fn]) SEQ++;
@@ -208,7 +232,7 @@ function api(fn, args, ok, fail) {
       if (!READS[fn]) SEQ++;
       if (res.data && res.data.now && res.data.people) { S.stale = false; saveCache(res.data); }
       ok(res.data);
-    } else if (res && /^PASS: /.test(res.error)) askPass(res.error.slice(6)); else fail(new Error(res && res.error || 'رد غير متوقع')); })
+    } else if (res && res.error === 'AUTH') { if (!TOK && S.locked) return; setTok(''); askPass('سجّل دخولك من جديد'); } else if (res && res.error === 'NOACCESS') { dropCache(); S.data = null; S.noacc = true; S.tab = 'hub'; getCos(); } else fail(new Error(res && res.error || 'رد غير متوقع')); })
     .catch(function (e) { fail(new Error('ما في اتصال: ' + (e && e.message || e))); });
 }
 function call(fn, args, msg) {
@@ -217,7 +241,7 @@ function call(fn, args, msg) {
     function (e) { document.getElementById('sync').textContent = 'صار خطأ بالحفظ'; toast('ما انحفظ: ' + (e && e.message || e)); if (S.data) S.data.ver = 0; load(); });
 }
 function load() {
-  api('getData', S.data && S.data.ver ? [S.data.ver] : [], function (d) { if (d.same) { S.stale = false; var f0 = (S.data.sync || {}).failing; S.data.sync = d.sync; if (S.waiting || !f0 !== !d.sync.failing) { if (busy()) S.pending = true; else render(); } document.getElementById('sync').textContent = 'محدّث'; runWaiting(); return; } var was = S.locked; S.locked = false; try { localStorage.setItem('hb_pass', PASS); } catch (x) {} S.data = d; document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); if (!was && busy()) S.pending = true; else render(); runWaiting(); },
+  api('getData', S.data && S.data.ver ? [S.data.ver] : [], function (d) { if (d.same) { S.stale = false; var f0 = (S.data.sync || {}).failing; S.data.sync = d.sync; if (S.waiting || !f0 !== !d.sync.failing) { if (busy()) S.pending = true; else render(); } document.getElementById('sync').textContent = 'محدّث'; if (!S.cos) getCos(); runWaiting(); return; } var was = S.locked; S.locked = false; S.data = d; S.noacc = false; if (!S.cos) getCos(); document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); if (!was && busy()) S.pending = true; else render(); runWaiting(); },
     function (e) {
       if (S.data) { document.getElementById('sync').textContent = 'ما قدرنا نحدّث · نسخة ' + S.data.now; if (S.waiting) { S.waiting = null; toast('ما في اتصال، جرّب كمان شوي'); } return; }
       document.getElementById('app').innerHTML = '<div class="card" style="padding:16px">ما قدرنا نقرأ البيانات: ' + esc(e && e.message || e) + '</div>'; });
@@ -335,6 +359,62 @@ function downloadCur() {
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && CUR) closeViewer(); });
 document.getElementById('modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeViewer(); });
 
+/* ---------- الصلاحيات ---------- */
+// السيرفر هو اللي بيمنع. هون بس منشيل الأزرار اللي ما بتشتغل لهالحساب
+var NEED = { rowedit: 'row', payopen: 'row', delivered: 'sales stock', paid: 'sales', delsale: 'sales', delexp: 'purchases', delpay: 'row', deltr: 'money', itemedit: 'stock', delitem: 'stock', cedit: 'contacts', delcontact: 'contacts', deciding: 'tasks', conv: 'tasks', drop: 'tasks', edit: 'tasks', upload: 'tasks', pri: 'tasks', status: 'tasks', sub: 'tasks' };
+var NEEDF = { sale: 'sales', buy: 'purchases', exp: 'purchases', item: 'stock', count: 'stock', itemedit: 'stock', sup: 'contacts', contact: 'contacts', transfer: 'money', idea: 'tasks', task: 'tasks', sub: 'tasks', decide: 'tasks', conv: 'tasks', edit: 'tasks', pay: 'row', rowedit: 'row' };
+function strip(root) {
+  function no(n) { return n && !n.split(' ').some(function (a) { return can(a, 1); }); }
+  Array.prototype.forEach.call(root.querySelectorAll('[data-form]'), function (f) { var n = NEEDF[f.getAttribute('data-form')]; if (n === 'row') n = S.tab === 'expenses' ? 'purchases' : 'sales'; if (no(n)) { var d = f.closest('details'); if (d && f.getAttribute('data-form') === 'exp') d.remove(); else f.remove(); } });
+  Array.prototype.forEach.call(root.querySelectorAll('[data-act]'), function (b) { var a = b.getAttribute('data-act'), n = NEED[a]; if (n === 'row') n = S.tab === 'expenses' ? 'purchases' : 'sales';
+    if (a === 'tab' && b.className.indexOf('btn') === 0 && !can(b.getAttribute('data-v'), 1)) b.remove(); else if (no(n)) { if (/^(pri|status|sub)$/.test(a)) b.disabled = true; else b.remove(); } });
+  if (!S.data.me.cost) Array.prototype.forEach.call(root.querySelectorAll('[data-form=item] [name=price],[data-form=itemedit] [name=price],[data-prices],[data-act=addprice]'), function (x) { (x.closest('label') || x).remove(); });
+}
+function tabOk(t) { return { sales: can('sales'), expenses: can('purchases'), items: can('stock'), suppliers: can('contacts'), tasks: can('tasks'), decisions: can('tasks'), team: can('admin') }[t] !== false; }
+
+/* ---------- الداشبوردات، حسابي، المستخدمين ---------- */
+function hubTab() {
+  var c = S.cos; if (!c) return '<div class="muted">بيحمّل…</div>'; var here = TRIAL ? 'trial' : 'main';
+  return '<h1 style="color:#4F5B30">الداشبوردات</h1>' + (S.noacc && !c.list.some(function (x) { return x.id !== here; }) ? '<div class="card" style="padding:16px 20px">حسابك مش مربوط بأي داشبورد هلأ. اطلب من شريك يضيفك.</div>' : '') + '<div class="grid g3">' + c.list.map(function (x) {
+    var old = x.kind === 'link', in_ = '<span style="font-size:20px;font-weight:500;color:#4F5B30">' + esc(x.name) + '</span><span class="muted">' + (old ? 'على النظام القديم' : x.id === here ? 'على النظام الجديد' : 'على النظام الجديد') + '</span>';
+    return '<div class="card" style="display:flex;flex-direction:column">' + (x.id === here ? '<button class="mcard cos" data-act="tab" data-v="overview">' + in_ + '</button>' : '<a class="mcard cos" href="' + esc(x.url || '#') + '">' + in_ + '</a>') + (c.owner && old ? '<button class="lnk" data-act="dropco" data-id="' + esc(x.id) + '" data-v="' + esc(x.name) + '">شيله من القائمة</button>' : '') + '</div>'; }).join('') + '</div>' +
+    (c.owner ? '<div class="muted">هالقائمة الكاملة بتبين إلك بس. كل شخص ثاني بيشوف الداشبوردات اللي هو مشارك فيها.</div><details class="card" style="padding:12px 16px"><summary style="cursor:pointer;color:#4F5B30;font-weight:500">+ أضف داشبورد برابط</summary><form data-form="addco" class="row" style="padding-top:12px;align-items:flex-end;gap:10px"><label class="f" style="flex:1 1 160px"><span class="lbl">الاسم</span><input class="fld" name="name" required></label><label class="f" style="flex:2 1 260px"><span class="lbl">الرابط</span><input class="fld" name="url" type="url" dir="ltr" placeholder="https://" required></label><button class="btn" type="submit">+ أضف</button></form></details>' : '');
+}
+function accountTab() {
+  var m = S.data.me;
+  return '<form data-form="mypass" class="card login"><h1>حسابي</h1><div class="muted">' + esc(m.name) + ' · <span dir="ltr">' + esc(m.username) + '</span> · ' + (m.owner ? 'صاحب النظام' : esc(m.role)) + '</div><input type="text" autocomplete="username" value="' + esc(m.username) + '" hidden readonly>' +
+    '<label class="f"><span class="lbl">كلمة السر الحالية</span><input class="fld" name="old" type="password" autocomplete="current-password" dir="ltr" required></label><label class="f"><span class="lbl">كلمة السر الجديدة (8 أحرف أو أكثر)</span><input class="fld" name="pass" type="password" autocomplete="new-password" dir="ltr" required></label><label class="f"><span class="lbl">الجديدة مرة ثانية</span><input class="fld" name="pass2" type="password" autocomplete="new-password" dir="ltr" required></label>' +
+    '<button class="btn" type="submit">غيّر كلمة السر</button><div class="lbl">بعد التغيير، أي جهاز ثاني فاتح حسابك بيطلع منه.</div></form>';
+}
+var AREA = [['sales', 'المبيعات'], ['purchases', 'المشتريات والموردين'], ['stock', 'الأصناف والستوك'], ['contacts', 'بيانات الزباين والموردين'], ['money', 'الأرباح وحساب الشركاء'], ['tasks', 'المهام والقرارات والملفات']];
+function roleOpts(sel) { return S.team.roles.map(function (r) { return '<option value="' + r.id + '"' + (r.id === sel ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join(''); }
+function teamTab() {
+  var t = S.team; if (!t) return '<div class="muted">بيحمّل…</div>';
+  return '<h1 style="color:#4F5B30">المستخدمين</h1>' + (S.link ? '<section class="card" data-linkcard style="padding:16px 20px;border-color:#F2662B;display:flex;flex-direction:column;gap:10px"><h3>' + (S.link.reset ? 'رابط كلمة سر جديدة لـ ' : 'رابط الدخول لـ ') + esc(S.link.name) + '</h3><div class="muted">ابعته إله لحاله. بيشتغل مرة وحدة، ولمدة 7 أيام.</div><div class="row" style="flex-wrap:nowrap"><input class="fld" id="invlink" readonly dir="ltr" value="' + esc(S.link.url) + '" aria-label="الرابط"><button class="btn" data-act="copylink">انسخ</button></div><div><button class="btn2" data-act="hidelink">خلص</button></div></section>' : '') +
+    '<section class="card" style="padding:6px 20px">' + t.users.map(function (u) {
+      var st = u.username ? (u.on ? '<span class="chip c-done">شغّال</span>' : '<span class="chip c-late">موقوف</span>') : u.invited ? '<span class="chip c-doing">بانتظار يعمل حسابه</span>' : u.on ? '<span class="chip c-owner">ما عنده دخول</span>' : '<span class="chip c-late">موقوف</span>', d = esc(u.name);
+      var acts = u.me || u.owner ? '' : (u.on ? (u.username ? (u.reset ? '<button class="btn2" data-act="invite" data-id="' + d + '">كلمة سر جديدة</button>' : '') : '<button class="btn2" data-act="invite" data-id="' + d + '">' + (u.invited ? 'رابط جديد' : 'رابط دخول') + '</button>') + '<button class="btn2 danger" data-act="useroff" data-id="' + d + '">وقف</button>' : '<button class="btn2" data-act="useron" data-id="' + d + '">شغّل</button>');
+      return '<div class="trow" style="align-items:center"><div class="grow"><div class="row" style="gap:8px"><b style="font-weight:500">' + d + '</b>' + st + (u.me ? '<span class="lbl">إنت</span>' : '') + '</div><div class="lbl">' + (u.username ? '<span dir="ltr">' + esc(u.username) + '</span> · ' + (u.last ? 'آخر دخول ' + esc(ago(u.last.slice(0, 10))) : '') : '') + '</div></div>' +
+        (u.owner ? '<span class="muted">صاحب النظام</span>' : u.me ? '' : '<select class="fld" style="width:150px" data-urole="' + d + '" aria-label="دور ' + d + '">' + roleOpts(u.role || t.roles[0].id) + '</select>') + '<div class="row">' + acts + '</div></div>'; }).join('') + '</section>' +
+    '<form data-form="newuser" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px"><label class="f" style="flex:2 1 180px"><span class="lbl">شخص جديد</span><input class="fld" name="name" placeholder="الاسم" required></label><label class="f" style="flex:1 1 140px"><span class="lbl">الدور</span><select class="fld" name="role">' + roleOpts(t.roles[1].id) + '</select></label><button class="btn" type="submit">+ اعمله رابط دخول</button></form>' +
+    '<section class="card" style="padding:18px 22px"><h2>مين بيشوف شو</h2><div class="muted" style="margin-bottom:8px">الشريك بيشوف وبيعدّل كل إشي. اللي بيشوف المبيعات والمشتريات مع بعض بيقدر يحسب الربح.</div><div class="scroll"><table style="min-width:520px"><thead><tr><th>القسم</th>' + t.roles.filter(function (r) { return !r.locked; }).map(function (r) { return '<th>' + esc(r.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    AREA.map(function (a) { return '<tr><td style="font-weight:500">' + a[1] + '</td>' + t.roles.filter(function (r) { return !r.locked; }).map(function (r) { var v = r.can[a[0]][0] + r.can[a[0]][1]; return '<td><select class="fld" data-rrole="' + r.id + '" data-area="' + a[0] + '" aria-label="' + esc(r.name + ': ' + a[1]) + '">' + ['ما بيشوف', 'بيشوف', 'بيعدّل'].map(function (n, i) { return '<option value="' + i + '"' + (i === v ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>';
+}
+function teamCall(fn, args, msg) { api(fn, args, function (r) { S.team = r; if (r.link) { S.link = { name: args[0].person || args[0].name, reset: (r.users.filter(function (u) { return u.name === (args[0].person || args[0].name); })[0] || {}).username ? 1 : 0, url: location.origin + location.pathname + '#invite=' + r.link }; } if (document.activeElement) document.activeElement.blur(); S.dirty = false; render(); if (r.link) document.querySelector('[data-linkcard]').scrollIntoView({ block: 'center' }); if (msg) toast(msg); }, function (e) { toast(e.message); if (S.data) render(); }); }
+document.addEventListener('change', function (e) {
+  var el = e.target, u = el.getAttribute('data-urole'), r = el.getAttribute('data-rrole');
+  if (u) { var w = S.team.users.filter(function (x) { return x.name === u; })[0]; if (w.username || w.invited) teamCall('setUser', [u, { role: el.value }], 'انحفظ الدور'); }
+  else if (r) { var c = {}; Array.prototype.forEach.call(document.querySelectorAll('[data-rrole="' + r + '"]'), function (x) { c[x.getAttribute('data-area')] = Number(x.value); }); teamCall('setRole', [r, c], 'انحفظت الصلاحيات'); }
+});
+// للي بيسلّم وما بيشوف المبيعات
+function deliverCard() {
+  var l = S.data.deliver || []; if (!l.length) return '';
+  return '<section class="card" style="padding:16px 20px"><h2>لازم يتسلّم</h2>' + l.map(function (x) { return '<div class="row between" style="border-top:1px solid #EFE2C8;padding:10px 0;margin-top:8px"><span><b style="font-weight:500">' + money(x.qty) + ' × ' + esc(x.item) + '</b>' + (x.client ? ' لـ ' + esc(x.client) : '') + '</span><button class="btn2" data-act="delivered" data-id="' + x.id + '">تسلّم ✓</button></div>'; }).join('') + '</section>';
+}
+function shortItems() {
+  return '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">الأصناف</h2><div class="scroll"><table><thead><tr><th>الصنف</th><th>البند</th><th>جرد: الموجود فعلياً</th><th></th></tr></thead><tbody>' + S.data.items.map(function (i) { return '<tr><td style="font-weight:500">' + esc(i.name) + (i.notes ? '<div class="lbl">' + esc(i.notes) + '</div>' : '') + '</td><td><span class="chip c-owner">' + esc(i.cat) + '</span></td><td>' + (i.cat === 'مشتريات' ? '<form data-form="count" data-id="' + i.id + '" class="row" style="gap:6px;flex-wrap:nowrap"><input class="fld" name="count" aria-label="الموجود فعلياً من ' + esc(i.name) + '" type="number" min="0" step="any" style="width:90px;min-height:38px" required><button class="btn2" type="submit">حفظ</button></form>' : '') + '</td><td><button class="btn2" data-act="itemedit" data-id="' + i.id + '">تعديل</button></td></tr>'; }).join('') + '</tbody></table></div></section>';
+}
+
 /* ---------- العرض ---------- */
 function noteBox() {
   var y = S.data.sync || {}, h = '';
@@ -343,27 +423,31 @@ function noteBox() {
   return h;
 }
 function render() {
-  var d = S.data; if (!d) return;
-  S.pending = false;
-  document.getElementById('me').innerHTML = '<span style="font-size:13px;padding:0 8px">أنا:</span>' + d.people.map(function (p) { return '<button data-act="me" data-v="' + esc(p) + '" class="' + (S.me === p ? 'on' : '') + '">' + esc(p) + '</button>'; }).join('');
-  document.getElementById('tabs').innerHTML = TABS.map(function (t) { return '<button class="tab ' + (S.tab === t[0] ? 'on' : '') + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+  var d = S.data; S.pending = false;
+  if (!d) { if (S.noacc) { document.getElementById('me').innerHTML = '<button data-act="logout">خروج</button>'; document.getElementById('tabs').innerHTML = ''; document.getElementById('app').innerHTML = hubTab(); } return; }
+  S.me = d.me.name; if (!tabOk(S.tab)) S.tab = 'overview';
+  document.getElementById('me').innerHTML = (S.cos && (S.cos.list.length > 1 || S.cos.owner) ? '<button data-act="tab" data-v="hub" class="' + (S.tab === 'hub' ? 'on' : '') + '">الداشبوردات</button>' : '') + '<button data-act="tab" data-v="account" class="' + (S.tab === 'account' ? 'on' : '') + '">' + esc(S.me) + '</button><button data-act="logout">خروج</button>';
+  document.getElementById('tabs').innerHTML = TABS.concat([['team', 'المستخدمين']]).filter(function (t) { return tabOk(t[0]); }).map(function (t) { return '<button class="tab ' + (S.tab === t[0] ? 'on' : '') + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
   var all = prep();
   var html = noteBox();
   if (S.tab === 'overview') html += summary();
-  if (S.tab === 'overview' || S.tab === 'tasks') {
+  if (can('tasks') && (S.tab === 'overview' || S.tab === 'tasks')) {
     html += '<div class="row"><span class="lbl">المرحلة:</span>' + ['تأسيس', 'تشغيل'].map(function (p) {
       var n = all.filter(function (t) { return t.phase === p && t.open; }).length;
       return '<button class="tab ' + (S.phase === p ? 'on' : '') + '" data-act="phase" data-v="' + p + '" style="font-size:14px;min-height:40px">' + (p === 'تأسيس' ? 'تأسيس الشركة' : 'التشغيل') + ' · ' + n + '</button>';
     }).join('') + '<span class="muted">' + (S.phase === 'تأسيس' ? 'الأولوية هلأ: تأسيس الشركة' : 'الطلبيات والتشغيل') + '</span></div>';
   }
-  if (S.tab === 'overview') html += overview(all);
+  if (S.tab === 'overview' && can('tasks')) html += overview(all);
   if (S.tab === 'tasks') html += tasksTab(all);
   if (S.tab === 'decisions') html += decisionsTab();
   if (S.tab === 'items') html += itemsTab();
   if (S.tab === 'suppliers') html += suppliersTab();
   if (S.tab === 'sales') html += salesTab();
   if (S.tab === 'expenses') html += expensesTab();
-  document.getElementById('app').innerHTML = html;
+  if (S.tab === 'hub') html = hubTab();
+  if (S.tab === 'account') html = accountTab();
+  if (S.tab === 'team') html = teamTab();
+  document.getElementById('app').innerHTML = html; strip(document.getElementById('app'));
 }
 
 function whoFilter() {
@@ -406,16 +490,15 @@ function overview(all) {
   // الأرقام + الأفكار
   var inP = inPhase.length || 1, done = inPhase.filter(function (t) { return t.status === 'خلصت'; }).length, doing = inPhase.filter(function (t) { return t.status === 'شغالين عليها'; }).length;
   var C = 326.7, dd = C * done / inP, dg = C * doing / inP, pct = Math.round(100 * done / inP);
-  var s = d.settings, spentPct = s.budget ? Math.round(100 * s.spent / s.budget) : 0;
+  var s = d.settings;
   var launchDays = s.launch ? days(today(), s.launch) : '—';
   h += '<div class="split"><section><h2>الأرقام</h2><div class="grid g5">' +
     '<div class="card" style="padding:14px 18px"><div class="lbl">إنجاز ' + (S.phase === 'تأسيس' ? 'التأسيس' : 'التشغيل') + '</div><div class="num" style="font-size:26px">' + pct + '%</div><div class="muted" style="font-size:12px">' + done + ' من ' + inPhase.length + ' خلصت</div></div>' +
-    '<div class="card" style="padding:14px 18px"><div class="lbl">المصروف من الدفعة ' + s.batch + '</div><div class="num" style="font-size:26px">' + spentPct + '%</div><div class="muted" style="font-size:12px">' + money(s.spent) + ' من ' + money(s.budget) + ' ر.ق</div></div>' +
     '<div class="card" style="padding:14px 18px"><div class="lbl">للإطلاق</div><div class="num" style="font-size:26px">' + launchDays + '</div><div class="muted" style="font-size:12px">يوم لـ ' + esc(fmtDate(s.launch)) + '</div></div></div>' +
     '<div class="grid g3"><div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap"><svg width="130" height="130" viewBox="0 0 140 140" role="img" aria-label="نسبة الإنجاز ' + pct + '%"><circle cx="70" cy="70" r="52" fill="none" stroke="#EFE2C8" stroke-width="16"/><circle cx="70" cy="70" r="52" fill="none" stroke="#8FA05A" stroke-width="16" stroke-dasharray="' + dd.toFixed(1) + ' ' + C + '" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#5E5A45" stroke-width="16" stroke-dasharray="' + dg.toFixed(1) + ' ' + C + '" stroke-dashoffset="' + (-dd).toFixed(1) + '" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-family="Poppins" font-size="24" fill="#4F5B30">' + pct + '%</text></svg><div style="display:flex;flex-direction:column;gap:6px">' +
     STAT.map(function (st) { return '<div class="row" style="gap:8px;font-size:13px"><span style="width:11px;height:11px;border-radius:4px;background:' + DOT[st] + '"></span>' + st + ' <span style="font-family:Poppins;color:#5E5A45">' + inPhase.filter(function (t) { return t.status === st; }).length + '</span></div>'; }).join('') + '</div></div>' +
-    '<div class="card" style="padding:16px 20px;display:flex;flex-direction:column;gap:10px"><div class="lbl">المصاريف حسب البند</div>' + bars(d.expenses, 'cat') + '</div></div>' +
-    '<div class="card" style="padding:14px 20px"><div class="lbl">شو الجديد</div><div class="list">' + d.log.map(function (l) { return '<div><span>' + esc(l.text) + '</span><span class="muted" style="white-space:nowrap">' + esc(l.who) + ' · ' + esc(ago(l.when)) + '</span></div>'; }).join('') + '</div></div></section>';
+    (can('purchases') ? '<div class="card" style="padding:16px 20px;display:flex;flex-direction:column;gap:10px"><div class="lbl">المصاريف حسب البند</div>' + bars(d.expenses, 'cat') + '</div>' : '') + '</div>' +
+    (!d.log.length ? '' : '<div class="card" style="padding:14px 20px"><div class="lbl">شو الجديد</div><div class="list">' + d.log.map(function (l) { return '<div><span>' + esc(l.text) + '</span><span class="muted" style="white-space:nowrap">' + esc(l.who) + ' · ' + esc(ago(l.when)) + '</span></div>'; }).join('') + '</div></div>') + '</section>';
   h += '<aside><h2>أفكار للنقاش</h2><div class="well"><form data-form="idea" class="row" style="flex-wrap:nowrap"><label style="flex:1"><span class="sr">فكرة جديدة</span><input class="fld" name="text" placeholder="عندك فكرة؟ اكتبها هون…" required></label><button class="btn" type="submit" style="padding:0 16px">أضف</button></form>' +
     d.ideas.filter(function (i) { return i.status === 'للنقاش'; }).map(ideaCard).join('') + '</div></aside></div>';
   return h;
@@ -499,6 +582,7 @@ function decisionsTab() {
 }
 
 function suppliersTab() {
+  if (!can('purchases')) return contactCard() + customersCard();
   var spent = {};
   S.data.expenses.forEach(function (x) { if (x.supplier) spent[x.supplier] = (spent[x.supplier] || 0) + (Number(x.amount) || 0); });
   var list = S.data.suppliers.slice().sort(function (a, b) { return (spent[b.name] || 0) - (spent[a.name] || 0); });
@@ -522,7 +606,7 @@ function contactCard() {
 function customersCard() {
   return '<section class="card" style="padding:18px 22px"><h2 style="margin-bottom:8px">الزباين</h2><div class="scroll"><table style="min-width:560px"><thead><tr><th>الزبون</th><th>اشترى</th><th>باقي عليه</th><th>التلفون</th><th>ملاحظات</th><th></th></tr></thead><tbody>' + (S.data.customers.map(function (c) {
     var l = S.data.sales.filter(function (x) { return x.client === c.name; }), left = total(l, 'left');
-    return '<tr><td style="font-weight:500">' + esc(c.name) + '</td><td style="font-family:Poppins">' + money(sum(l)) + '</td><td>' + (left ? '<span class="chip c-late">' + money(left) + '</span>' : '—') + '</td><td dir="ltr" style="text-align:right">' + esc(c.phone || '—') + '</td><td class="muted">' + esc(c.notes) + '</td>' + cBtns(c, l.length) + '</tr>'; }).join('') || '<tr><td colspan="6" class="muted">الزبون بينضاف لحاله مع أول مبيعة.</td></tr>') + '</tbody></table></div></section>';
+    return '<tr><td style="font-weight:500">' + esc(c.name) + '</td><td style="font-family:Poppins">' + (can('sales') ? money(sum(l)) : '—') + '</td><td>' + (left ? '<span class="chip c-late">' + money(left) + '</span>' : '—') + '</td><td dir="ltr" style="text-align:right">' + esc(c.phone || '—') + '</td><td class="muted">' + esc(c.notes) + '</td>' + cBtns(c, l.length) + '</tr>'; }).join('') || '<tr><td colspan="6" class="muted">الزبون بينضاف لحاله مع أول مبيعة.</td></tr>') + '</tbody></table></div></section>';
 }
 
 /* ---------- الأصناف ---------- */
@@ -571,7 +655,8 @@ function itemEditCard() {
 }
 function itemsTab() {
   var list = S.data.items || [];
-  return stockCard() + '<form data-form="item" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
+  if (!S.data.me.cost) return deliverCard() + stockCard() + '<form data-form="item" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px"><label class="f" style="flex:2 1 220px"><span class="lbl">صنف جديد</span><input class="fld" name="name" required></label><label class="f" style="flex:1 1 130px"><span class="lbl">البند</span><select class="fld" name="cat">' + opts(CATS, CATS[0]) + '</select></label><button class="btn" type="submit">+ أضف صنف</button></form>' + itemEditCard() + shortItems();
+  return deliverCard() + stockCard() + '<form data-form="item" class="card row" style="padding:14px 16px;align-items:flex-end;gap:10px">' +
     '<label class="f" style="flex:2 1 220px"><span class="lbl">صنف جديد</span><input class="fld" name="name" placeholder="مثلاً: حليب أبو قوس 1 كغ" required></label>' +
     '<label class="f" style="flex:1 1 130px"><span class="lbl">البند</span><select class="fld" name="cat">' + opts(CATS, CATS[0]) + '</select></label>' +
     '<label class="f" style="flex:1 1 130px"><span class="lbl">سعر الشراء (ر.ق)</span><input class="fld" name="price" type="number" min="0" step="any"></label>' +
@@ -604,11 +689,11 @@ function moneyCard(label, n, note, color, tab) {
 }
 function summary() {
   var t = totals();
-  return '<section style="display:flex;flex-direction:column;gap:12px"><h1 style="color:#4F5B30">المبيعات والمشتريات والأرباح</h1><div class="grid g3">' +
-    moneyCard('مجموع المبيعات', t.sales, 'مقبوض ' + money(t.got) + ' · آجل ' + money(t.due), '#4F5B30', 'sales') +
-    moneyCard('مجموع المشتريات والمصاريف', t.buy, 'بضاعة ' + money(t.goods) + ' · مصاريف تانية ' + money(t.other) + (t.owe ? '<br><b style="color:#8E1F22;font-weight:500">باقي علينا للموردين ' + money(t.owe) + '</b>' : ''), '#B4430F', 'expenses') +
-    moneyCard(t.net < 0 ? 'الخسارة' : 'الأرباح', t.net, 'المبيعات ناقص تكلفة اللي بعناه وكل المصاريف' + (t.toBuy ? '، بعد ما نشتري الناقص (~' + money(t.toBuy) + ')' : '') + (t.shelf ? '<br>بضاعة بالمخزن لسا ما انباعت: ' + money(t.shelf) + '، مش محسوبة خسارة' : '') + (t.noPrice.length ? '<br>مش محسوب، بدون سعر: ' + esc(t.noPrice.join('، ')) : ''), t.net < 0 ? '#8E1F22' : '#4F5B30', '') +
-    partnerCards() + '</div>' + partnerBox() + stockCard() + '<div class="row"><button class="btn" data-act="tab" data-v="expenses">+ أضف مشتريات</button><button class="btn2" style="min-height:44px" data-act="tab" data-v="sales">+ أضف مبيعة</button></div>' + months() + '</section>';
+  return '<section style="display:flex;flex-direction:column;gap:12px">' + (can('money') ? '<h1 style="color:#4F5B30">المبيعات والمشتريات والأرباح</h1>' : '') + '<div class="grid g3">' +
+    (!can('sales') ? '' : moneyCard('مجموع المبيعات', t.sales, 'مقبوض ' + money(t.got) + ' · آجل ' + money(t.due), '#4F5B30', 'sales')) +
+    (!can('purchases') ? '' : moneyCard('مجموع المشتريات والمصاريف', t.buy, 'بضاعة ' + money(t.goods) + ' · مصاريف تانية ' + money(t.other) + (t.owe ? '<br><b style="color:#8E1F22;font-weight:500">باقي علينا للموردين ' + money(t.owe) + '</b>' : ''), '#B4430F', 'expenses')) +
+    (!can('money') ? '' : moneyCard(t.net < 0 ? 'الخسارة' : 'الأرباح', t.net, 'المبيعات ناقص تكلفة اللي بعناه وكل المصاريف' + (t.toBuy ? '، بعد ما نشتري الناقص (~' + money(t.toBuy) + ')' : '') + (t.shelf ? '<br>بضاعة بالمخزن لسا ما انباعت: ' + money(t.shelf) + '، مش محسوبة خسارة' : '') + (t.noPrice.length ? '<br>مش محسوب، بدون سعر: ' + esc(t.noPrice.join('، ')) : ''), t.net < 0 ? '#8E1F22' : '#4F5B30', '')) +
+    partnerCards() + '</div>' + (can('money') ? partnerBox() : '') + deliverCard() + (can('stock') ? stockCard() : '') + '<div class="row"><button class="btn" data-act="tab" data-v="expenses">+ أضف مشتريات</button><button class="btn2" style="min-height:44px" data-act="tab" data-v="sales">+ أضف مبيعة</button></div>' + (can('money') ? months() : '') + '</section>';
 }
 // كل شريك: اللي دفعه من جيبه وحطه بالشركة، ناقص اللي وصله
 function partnerCards() {
@@ -647,12 +732,14 @@ function stockRows() {
     var o = { id: i.id, name: i.name, price: i.price, avg: Number(i.avg) || Number(i.price) || 0, bought: 0, sold: 0, given: 0, adj: Number(i.adj) || 0 };
     S.data.expenses.forEach(function (x) { if (x.item === i.name && x.cat !== 'عينات') o.bought += Number(x.qty) || 0; });
     (S.data.sales || []).forEach(function (x) { if (x.stock !== i.name) return; var q = Number(x.qty) || 0; o.sold += q; if (x.delivered !== 'لسا') o.given += q; });
+    if (i.st) { o.bought = i.st.bought; o.sold = i.st.sold; o.given = i.st.given; } // من السيرفر، عشان اللي ما بيشوف المبيعات
     o.wait = r2(o.sold - o.given); o.have = r2(o.bought - o.given + o.adj); o.need = Math.max(0, r2(o.wait - o.have)); o.free = Math.max(0, r2(o.have - o.wait));
     return o;
   });
 }
 // أشياء ما بتدخل بحساب الناقص، فالربح بيطلع أعلى من الحقيقي
 function stockGaps() {
+  if (!S.data.me.cost || !can('sales')) return [];
   var reg = {}, out = {};
   (S.data.items || []).forEach(function (i) { reg[i.name] = i.cat; });
   S.data.expenses.forEach(function (x) { if (x.item && !(x.item in reg)) out['«' + x.item + '» موجود بالمشتريات ومش مسجّل بالأصناف'] = 1; });
@@ -808,8 +895,15 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b) return;
   var a = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
   if (S.stale && !STALE_OK[a]) { S.waiting = actKey(b); toast('ثواني، عم نجيب آخر نسخة…'); return; }
-  if (a === 'me') { S.me = v; try { localStorage.setItem('hb_me', v); } catch (x) {} render(); }
-  else if (a === 'tab') { S.tab = v; S.dirty = false; S.itemEdit = null; S.rowEdit = null; S.payFor = null; S.cEdit = null; render(); }
+  if (a === 'logout') { logout(); }
+  else if (a === 'logmode') { loginCard(v, v === 'join' ? 'ادخل بحسابك الموجود، وبتنضاف عليه ' + S.inv.company : 'أهلاً ' + S.inv.name); }
+  else if (a === 'invite') { var us = S.team.users.filter(function (x) { return x.name === id; })[0], rs = b.closest('.trow').querySelector('[data-urole]'); if (!us.username || confirm('تعمل رابط كلمة سر جديدة لـ ' + id + '؟')) teamCall('invite', [{ person: id, role: rs && rs.value }]); }
+  else if (a === 'useroff') { if (confirm('توقف حساب ' + id + '؟ بيطلع من كل أجهزته هلأ.')) teamCall('setUser', [id, { active: 0 }], 'انوقف'); }
+  else if (a === 'useron') { teamCall('setUser', [id, { active: 1 }], 'رجع شغّال'); }
+  else if (a === 'copylink') { var il = document.getElementById('invlink'); il.select(); if (navigator.clipboard) navigator.clipboard.writeText(il.value).then(function () { toast('انتسخ'); }, function () { toast('اضغط مطوّل وانسخه'); }); }
+  else if (a === 'hidelink') { S.link = null; render(); }
+  else if (a === 'dropco') { if (confirm('تشيل «' + v + '» من القائمة؟ الداشبورد نفسها ما بتنحذف.')) api('dropCompany', [id], function (r) { S.cos = r; render(); }, function (e) { toast(e.message); }); }
+  else if (a === 'tab') { S.tab = v; S.dirty = false; S.itemEdit = null; S.rowEdit = null; S.payFor = null; S.cEdit = null; if (v !== 'team') S.link = null; render(); if (v === 'team') teamCall('team', []); }
   else if (a === 'rowedit') { S.rowEdit = id ? { k: v, id: id } : null; S.dirty = false; render(); var rf = document.querySelector('form[data-form=rowedit]'); if (rf) rf.scrollIntoView({ block: 'center' }); }
   else if (a === 'addprice') { S.dirty = true; b.closest('form').querySelector('[data-prices]').insertAdjacentHTML('beforeend', priceRow({ kind: 'شراء', label: '', price: '' })); }
   else if (a === 'delprice') { S.dirty = true; b.closest('[data-prow]').remove(); }
@@ -872,7 +966,10 @@ document.addEventListener('submit', function (e) {
   var k = f.getAttribute('data-form'), id = f.getAttribute('data-id');
   var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.value.trim(); });
   S.dirty = false;
-  if (k === 'unlock') { PASS = v.pass; document.getElementById('sync').textContent = 'بيحمّل…'; load(); return; }
+  if (k === 'login') { doLogin(id, v, f); return; }
+  if (k === 'mypass') { if (v.pass !== v.pass2) { toast('كلمتين السر مش نفس الإشي'); return; } api('password', [v.old, v.pass], function () { f.reset(); S.dirty = false; if (document.activeElement) document.activeElement.blur(); toast('تغيّرت كلمة السر'); }, function (e) { toast(e.message); }); return; }
+  if (k === 'newuser') { teamCall('invite', [{ name: v.name, role: v.role }]); return; }
+  if (k === 'addco') { api('addCompany', [v], function (r) { S.cos = r; render(); toast('انضافت'); }, function (e) { toast(e.message); }); return; }
   if (k === 'buy') {
     if (v.item === NEW) v.item = v.itemNew;
     if (v.supplier === NEW) v.supplier = v.supplierNew;
@@ -922,8 +1019,8 @@ function checkVersion() {
 }
 
 function refresh() { if (!S.locked && !document.hidden && !busy()) { load(); checkVersion(); } }
-showCache();
-load();
+if (!TOK || invite()) askPass(''); else { showCache(); load(); }
+window.addEventListener('hashchange', function () { if (invite()) askPass(''); });
 setInterval(refresh, 30000);
 setInterval(function () { if (S.pending && !busy()) render(); }, 2000);
 document.addEventListener('visibilitychange', refresh);
