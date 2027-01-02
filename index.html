@@ -770,7 +770,7 @@ function goWanted(r) { // فتح الشركة اللي بالعنوان. مشر�
 // الشركة المفتوحة هلأ. فاضي = أول شركة على السيرفر. كل شركة إلها نسختها المحفوظة لحالها
 var CO = ''; try { CO = localStorage.getItem('hb_co') || ''; } catch (e) {}
 function coStore(c) { return (TRIAL ? 'hb_try' : 'hb_db4') + (c ? '_' + c : ''); }
-var STORE = coStore(CO), SEQ = 0, READS = { getData: 1, getFileData: 1, info: 1, inviteInfo: 1, team: 1, companies: 1 };
+var STORE = coStore(CO), SEQ = 0, READS = { getData: 1, getFileData: 1, info: 1, inviteInfo: 1, team: 1, companies: 1, assistant: 1 };
 function saveCache(d) { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
 function dropCache() { try { Object.keys(localStorage).forEach(function (k) { if (k === STORE || k.indexOf(coStore('')) === 0) localStorage.removeItem(k); }); } catch (e) {} }
 function showCache() {
@@ -2991,13 +2991,22 @@ function srcAccountForm(key, a) {
   var s = srcState(key, function () { return a ? { name: a.name, person: a.person } : { name: '', person: '' }; });
   return srcForm('account', key, a ? a.id : 0, srcIn(key, 'name', L('اسم الحساب', 'Account name'), s.name, 'text', 'full', 'required maxlength="60"') + srcSel(key, 'person', L('حساب مين', 'Whose account'), srcNameOpts(S.data.people, s.person, L('مش لحدا لحاله', "Nobody's own")), 'full') + srcEnd(L('احفظ الحساب', 'Save account'), key));
 }
+/** The key an AI assistant (claude.ai) works with. Shown once, right after it is made */
+function srcBot(op) { api('assistant', [op], function (r) { r.co = CO; SRC.bot = r; render(); if (op) toast(op === 'new' ? L('المفتاح جاهز', 'The key is ready') : L('انوقف', 'Stopped')); }, function (e) { if (op) toast(e.message); }); }
+function srcBotCard() {
+  var b = SRC.bot; if (!b || b.co !== CO) { b = SRC.bot = { co: CO }; srcBot(); }
+  return (b.key ? '<div class="muted">' + L('انسخه هلأ، ما بيظهر مرة ثانية. لا تبعته لحدا.', 'Copy it now, it is not shown again. Do not send it to anyone.') + '</div><div class="row" style="flex-wrap:nowrap"><input class="fld" id="invlink" readonly dir="ltr" value="' + esc(b.key) + '" aria-label="' + L('المفتاح', 'Key') + '" style="min-width:0"><button type="button" class="btn" data-act="copylink">' + L('انسخ', 'Copy') + '</button></div>' : '') +
+    '<div><b class="strong">' + L('العنوان: ', 'Address: ') + '</b><bdi dir="ltr">' + esc(location.origin) + '/mcp</bdi></div><div class="muted">' + (b.on ? L('شغّال من ', 'On since ') + srcDate(srcD10(b.made)) + ' · ' + (b.used ? L('آخر استعمال ', 'last used ') + srcDate(srcD10(b.used)) : L('لسا ما انستعمل', 'not used yet')) : L('مش مربوط', 'Not connected')) + '</div>' +
+    '<div class="src-acts">' + srcBtn('bot', b.on ? L('مفتاح جديد', 'New key') : L('اعمل مفتاح', 'Make a key'), 'data-v="new"') + (b.on ? srcBtn('bot', L('وقّفه', 'Stop it'), 'data-v="off"', 'tbtn danger') : '') + '</div>';
+}
 function srcSettings() {
   srcSettle();
   if (!srcOwner()) return '';
   var d = srcData(), s = srcState('agent', function () { return { agent: d.agent }; }), card = function (title, sub, body) { return '<section class="card sec"><div class="shead"><h2>' + title + '</h2><p class="muted">' + sub + '</p></div>' + body + '</section>'; };
   return '<div class="src"><div class="src-grid">' + card(L('مسؤول التوريد', 'Sourcing agent'), L('هالشخص بيقدر يدعي موظفينه. هو وهم بيشوفوا العمولات، بس ما بيشوفوا شو الزبون دفعلك ولا الإعدادات.', 'This person can invite their own staff. They see the commissions, but not what clients paid you, nor the settings.'), srcForm('agent', 'agent', 0, srcSel('agent', 'agent', L('مين', 'Who'), srcNameOpts(S.data.people, s.agent, L('اختار…', 'Choose…')), 'full', 'required') + srcEnd(L('احفظ', 'Save'), ''))) +
     card(L('الحسابات', 'Accounts'), L('لوين بتندفع المصاري.', 'Where money is paid to.'), '<div class="items">' + d.accounts.map(function (a) { var key = 'account:' + a.id; return SRC.open[key] ? '<div class="item">' + srcAccountForm(key, a) + '</div>' : '<div class="item"><span class="txt"><b class="strong">' + esc(a.name) + '</b><span class="sub">' + esc(a.person) + '</span></span>' + srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + a.name) + '"', 'tbtn') + '</div>'; }).join('') + '</div>' +
-      (SRC.open['account:0'] ? srcAccountForm('account:0') : '<div>' + srcBtn('open', L('+ حساب', '+ Account'), srcKeyAttr('account:0')) + '</div>')) + '</div></div>';
+      (SRC.open['account:0'] ? srcAccountForm('account:0') : '<div>' + srcBtn('open', L('+ حساب', '+ Account'), srcKeyAttr('account:0')) + '</div>')) +
+    card(L('مساعد ذكي', 'AI assistant'), L('بيخلّي Claude يشوف الطلبات ويبعت طلب، يختار خيار، يعمل أوردر ويسجّل دفعة باسمك. ما بيقدر يغيّر العمولات أو الإعدادات أو يلغي إشي.', 'Lets Claude see the requests and, in your name, send a request, choose an option, make an order and record a payment. It cannot change commissions or settings, or void anything.'), srcBotCard()) + '</div></div>';
 }
 
 /* ================= events ================= */
@@ -3040,6 +3049,7 @@ document.addEventListener('click', function (e) {
     render();
   }
   else if (a === 'choose') srcCall('chooseQuote', [id, Number(v)], L('انحفظ الاختيار', 'Choice saved'));
+  else if (a === 'bot') { if (v === 'off' || !(SRC.bot && SRC.bot.on)) srcBot(v); else if (confirm(L('المفتاح القديم بيوقف. تكمّل؟', 'The old key stops working. Continue?'))) srcBot(v); }
   else if (a === 'state') srcCall('setDealState', [id, v], L('انحفظ', 'Saved'));
   else if (a === 'void' && !srcStale()) {
     var fn = b.getAttribute('data-fn');
