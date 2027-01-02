@@ -362,7 +362,7 @@ main .tab{min-height:var(--hit)!important}
 .pill.on,main .tab.on{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:500}
 .goto{color:var(--brand)}
 .morebtn{display:block;width:100%;border-top:1px solid var(--line);border-radius:0;color:var(--brand);font-weight:600}
-.few5>:nth-child(n+6):not(.morebtn),.few4>:nth-child(n+5):not(.morebtn),.few3>:nth-child(n+4):not(.morebtn),.few10.items>:nth-child(n+11):not(.morebtn),.few10 tbody>tr:nth-child(n+11),.few8 tbody>tr:nth-child(n+9){display:none}
+.few5>:nth-child(n+6):not(.morebtn),.few4>:nth-child(n+5):not(.morebtn),.few3>:nth-child(n+4):not(.morebtn),.few8 tbody>tr:nth-child(n+9){display:none}
 
 /* ---------- fields and forms: groups with a title ---------- */
 .fld{min-height:44px;border-radius:var(--r2);background:var(--field);border-color:var(--line-strong);font-size:16px}
@@ -2051,7 +2051,7 @@ function openRow(tr) {
 }
 document.addEventListener('click', function (e) {
   var t = e.target; if (!t.closest) return;
-  var m = t.closest('[data-few]'); if (m) { S.open = S.open || {}; S.open[m.getAttribute('data-few')] = true; m.parentNode.classList.remove('few'); m.remove(); return; }
+  var m = t.closest('[data-few]'); if (m) { S.open = S.open || {}; S.open[m.getAttribute('data-few')] = true; m.parentNode.className = m.parentNode.className.replace(/\bfew\d*/g, ''); m.remove(); return; }
   var tr = t.closest('tr[data-row]'), dots = t.closest('[data-dots]');
   if (dots) { openRow(tr); return; }
   if (tr && getComputedStyle(tr).display !== 'table-row') { if (!t.closest('button,a,input,select,label,form')) openRow(tr); return; }
@@ -2279,7 +2279,7 @@ function salesTab() {
   }).join('') : emptyRow(8, 'لسا ما في مبيعات مسجّلة.');
   return pageHead('المبيعات', adder('sales', 'sale', 'سجّل مبيعة', form, true)) + '<div class="stats three">' + moneyCard('مجموع المبيعات', t.sales, list.length + ' عملية بيع', 'var(--ink)') + moneyCard('مقبوض', t.got, 'وصل فعلياً', 'var(--ink)') + moneyCard('آجل', t.due, 'لسا ما انقبض', 'var(--ink)') + '</div>' +
     payCard('sale') + rowEditCard('sale') +
-    listCard('كل المبيعات', few('allsale', 10, list.length, rtable(['المنتج', 'التاريخ', 'العميل', 'الكمية', ['المبلغ', 'amt'], 'التسليم', 'الدفع', ''], rows))) + voidedFold(['sale', 'pay_sale'], 'vsale') +
+    listCard('كل المبيعات', rtable(['المنتج', 'التاريخ', 'العميل', 'الكمية', ['المبلغ', 'amt'], 'التسليم', 'الدفع', ''], rows)) + voidedFold(['sale', 'pay_sale'], 'vsale') +
     barsRow(barCard('حسب المنتج', list, 'item') + barCard('حسب العميل', list, 'client'));
 }
 function buyForm() {
@@ -2312,7 +2312,7 @@ function expensesTab() {
   }).join('') : emptyRow(9, 'لسا ما في مشتريات مسجّلة.');
   return pageHead('المشتريات', adder('purchases', 'buy', 'أضف مشتريات', buyForm(), true) + fold('exp', 'مصروف تاني بدون صنف', expForm())) + '<div class="stats three">' + moneyCard('مجموع المشتريات والمصاريف', t.buy, list.length + ' عملية' + (t.owe ? ' · باقي علينا ' + money(t.owe) : ''), 'var(--ink)') + moneyCard('مشتريات البضاعة', t.goods, 'بضاعة للبيع', 'var(--ink)') + moneyCard('مصاريف تانية', t.other, 'تغليف، مواصلات، عينات وغيرها', 'var(--ink)') + '</div>' +
     payCard('exp') + rowEditCard('exp') +
-    listCard('كل المشتريات والمصاريف', few('allexp', 10, list.length, rtable(['الصنف', 'التاريخ', 'البند', 'المورد', 'العدد', ['المجموع', 'amt'], 'مين دفع', 'الدفع', ''], rows))) + voidedFold(['exp', 'pay_exp'], 'vexp') +
+    listCard('كل المشتريات والمصاريف', rtable(['الصنف', 'التاريخ', 'البند', 'المورد', 'العدد', ['المجموع', 'amt'], 'مين دفع', 'الدفع', ''], rows)) + voidedFold(['exp', 'pay_exp'], 'vexp') +
     barsRow(barCard('حسب المورد', list.filter(function (x) { return x.supplier; }), 'supplier') + barCard('حسب الصنف', list.filter(function (x) { return x.item; }), 'item') + barCard('حسب البند', list, 'cat'));
 }
 function rowEditCard(kind) {
