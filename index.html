@@ -593,6 +593,8 @@ td.s-need.some{background:none;color:var(--warn-ink)}
 .voidbox form{display:grid;gap:14px}.voidbox h2,.voidbox p{margin:0}.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
 .docno bdi{white-space:nowrap}.item .sub{display:block}
 
+.min{color:var(--ok-ink)}.mout{color:var(--bad)}
+
 /* sourcing screens. Logical properties only, so RTL and LTR both work. */
 .src{--hit:44px;display:flex;flex-direction:column;gap:var(--s5);min-width:0}
 .src .btn2,.src .tbtn,.src .pill,.src .btn{min-height:44px}
@@ -1003,7 +1005,7 @@ function strip(root) {
     if (a === 'tab' && b.getAttribute('data-v') !== 'people' && b.className.indexOf('btn') === 0 && !can({ expenses: 'purchases', items: 'stock', suppliers: 'contacts', decisions: 'tasks' }[b.getAttribute('data-v')] || b.getAttribute('data-v'), 1)) b.remove(); else if (no(n)) { if (/^(pri|status|sub)$/.test(a)) b.disabled = true; else b.remove(); } });
   if (!S.data.me.cost) Array.prototype.forEach.call(root.querySelectorAll('[data-form=item] [name=price],[data-form=itemedit] [name=price],[data-prices],[data-act=addprice]'), function (x) { (x.closest('label') || x).remove(); });
 }
-function tabOk(t) { return { sales: can('sales'), expenses: can('purchases'), items: can('stock'), suppliers: can('contacts'), tasks: can('tasks'), decisions: can('tasks'), team: can('admin') || srcIsAgent(), settings: can('admin'), src_requests: can('sourcing'), src_deals: can('sourcing'), src_contacts: can('sourcing') }[t] !== false && !(t === 'suppliers' && !modOn('sales') && !modOn('purchases')); }
+function tabOk(t) { return { money: can('money') && can('sales') && can('purchases'), sales: can('sales'), expenses: can('purchases'), items: can('stock'), suppliers: can('contacts'), tasks: can('tasks'), decisions: can('tasks'), team: can('admin') || srcIsAgent(), settings: can('admin'), src_requests: can('sourcing'), src_deals: can('sourcing'), src_contacts: can('sourcing') }[t] !== false && !(t === 'suppliers' && !modOn('sales') && !modOn('purchases')); }
 function modOn(n) { var m = ((S.data && S.data.cfg && S.data.cfg.modules) || []).filter(function (x) { return x.name === n; })[0]; return !m || !!m.on; }
 
 /* ---------- الداشبوردات، حسابي، المستخدمين ---------- */
@@ -1692,6 +1694,7 @@ function faviconHref() { return 'data:image/svg+xml,' + encodeURIComponent(syste
 var SYS_NAME = 'شركاتي', APP_NAME = 'كتبها';
 var SH_PATH = {
   overview: '<path d="M3 11 12 4l9 7"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>',
+  money: '<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M4 7l11-3.500V7M20 11.500h-4a2 2 0 0 0 0 4h4"/>',
   sales: '<path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/>',
   expenses: '<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2.2l2.3 11.5h11L20.5 8H6"/>',
   items: '<path d="M12 3 20.5 7.500v9L12 21l-8.500-4.5v-9Z"/><path d="M3.500 7.500 12 12l8.500-4.5M12 12v9"/>',
@@ -1725,7 +1728,7 @@ function shHere() { if (!S.data && CO) return CO; var b = ((S.cos && S.cos.list)
 function shMainName() { var c = shCo(shHere()); return c ? c.name : ''; }
 function shMulti() { return !!(S.cos && (S.cos.list.length > 1 || S.cos.owner)); }
 function shPeople() { return !!(S.cos && S.cos.owner && typeof peopleTab === 'function'); }
-function shTabs() { return TABS.slice(0, 1).concat([['src_requests', L('الطلبات', 'Requests')], ['src_deals', L('الأوردرات', 'Orders')], ['src_contacts', L('الزباين والعمولات', 'Clients')]], TABS.slice(1)); }
+function shTabs() { return TABS.slice(0, 1).concat([['src_requests', L('الطلبات', 'Requests')], ['src_deals', L('الأوردرات', 'Orders')], ['src_contacts', L('الزباين والعمولات', 'Clients')], ['money', L('الحساب', 'Money')]], TABS.slice(1)); }
 function shLabel(t) {
   if (t === 'hub') return 'الرئيسية العامة';
   if (t === 'account') return 'حسابي';
@@ -1841,7 +1844,7 @@ function shRestore(app, k) {
 }
 
 /* ---------- العرض ---------- */
-function shBarTabs() { return ['overview', 'src_requests', 'src_deals', 'src_contacts', 'sales', 'expenses', 'items', 'tasks', 'suppliers', 'decisions', 'team'].filter(tabOk).slice(0, 4); }
+function shBarTabs() { return ['overview', 'src_requests', 'src_deals', 'src_contacts', 'money', 'sales', 'expenses', 'items', 'tasks', 'suppliers', 'decisions', 'team'].filter(tabOk).slice(0, 4); }
 function shFrame() {
   var general = shGeneral(S.tab), d = S.data, name = d ? d.me.name : (S.cos && S.cos.name) || '';
   var project = general ? SYS_NAME : shMainName();
@@ -1908,6 +1911,7 @@ function render() {
   if (S.tab === 'decisions') html += decisionsTab();
   if (S.tab === 'items') html += itemsTab();
   if (S.tab === 'suppliers') html += suppliersTab();
+  if (S.tab === 'money') html += moneyTab();
   if (S.tab === 'sales') html += salesTab();
   if (S.tab === 'expenses') html += expensesTab();
   if (S.tab === 'settings') html += settingsTab();
@@ -2003,7 +2007,7 @@ var BOT = null;
 function botCall(op) { api('assistant', [op], function (r) { BOT = r; render(); if (op) toast(op === 'new' ? L('المفتاح جاهز', 'The key is ready') : L('انوقف', 'Stopped')); }, function (e) { if (op) toast(e.message); }); }
 function botCard() {
   var b = BOT, day = function (v) { return '<bdi dir="ltr">' + esc(v.slice(0, 10)) + '</bdi>'; }; if (!b) { b = BOT = {}; botCall(); }
-  return '<section class="card login" data-bot><h2>' + L('مساعد ذكي', 'AI assistant') + '</h2><div class="muted">' + L('مفتاح واحد لكل شركاتك. بيخلّي Claude يشوف كل إشي، ويسجّل باسمك مبيعات ومشتريات ومصاريف ودفعات ومهام وطلبات. ما بيقدر يعدّل أو يلغي، ولا يغيّر النسب أو الإعدادات.', 'One key for all your companies. Lets Claude see everything and, in your name, record sales, purchases, expenses, payments, tasks and requests. It cannot edit or void, nor change percentages or settings.') + '</div>' +
+  return '<section class="card login" data-bot><h2>' + L('مساعد ذكي', 'AI assistant') + '</h2><div class="muted">' + L('مفتاح واحد لكل شركاتك. بيخلّي Claude يشتغل باسمك بكل إشي جوّا الشركات: يسجّل، يعدّل، يلغي، يحوّل، ويغيّر النسب والإعدادات. ما بيقدر يضيف مستخدمين أو يغيّر صلاحيات أو كلمات سر.', 'One key for all your companies. Lets Claude do everything inside them in your name: record, edit, void, transfer, change percentages and settings. It cannot add users or change access or passwords.') + '</div>' +
     (b.key ? '<div class="strong">' + L('انسخه هلأ، ما بيظهر مرة ثانية. لا تبعته لحدا.', 'Copy it now, it is not shown again. Do not send it to anyone.') + '</div><div class="row" style="flex-wrap:nowrap"><input class="fld" id="invlink" readonly dir="ltr" value="' + esc(b.key) + '" aria-label="' + L('المفتاح', 'Key') + '" style="min-width:0"><button type="button" class="btn" data-act="copylink">' + L('انسخ', 'Copy') + '</button></div>' : '') +
     '<div>' + L('العنوان: ', 'Address: ') + '<bdi dir="ltr">' + esc(location.origin) + '/mcp</bdi></div><div class="lbl">' + (b.on ? L('شغّال من ', 'On since ') + day(b.made) + ' · ' + (b.used ? L('آخر استعمال ', 'last used ') + day(b.used) : L('لسا ما انستعمل', 'not used yet')) : L('مش مربوط', 'Not connected')) + '</div>' +
     '<div class="row"><button type="button" class="btn2" data-act="bot" data-v="new">' + (b.on ? L('مفتاح جديد', 'New key') : L('اعمل مفتاح', 'Make a key')) + '</button>' + (b.on ? '<button type="button" class="tbtn danger" data-act="bot" data-v="off">' + L('وقّفه', 'Stop it') + '</button>' : '') + '</div></section>';
@@ -2106,7 +2110,7 @@ function actionCard() {
 }
 function summary() {
   var t = totals();
-  var cards = (!can('sales') ? '' : moneyCard('مجموع المبيعات', t.sales, 'مقبوض ' + money(t.got) + ' · آجل ' + money(t.due), 'var(--ink)', 'sales')) +
+  var cards = (!tabOk('money') ? '' : cashCard(true)) + (!can('sales') ? '' : moneyCard('مجموع المبيعات', t.sales, 'مقبوض ' + money(t.got) + ' · آجل ' + money(t.due), 'var(--ink)', 'sales')) +
     (!can('purchases') ? '' : moneyCard('مجموع المشتريات والمصاريف', t.buy, t.owe ? '<b class="bad">باقي علينا للموردين ' + money(t.owe) + '</b>' : '', 'var(--ink)', 'expenses')) +
     (!can('money') ? '' : moneyCard(t.net < 0 ? 'الخسارة' : 'الأرباح', t.net, '', t.net < 0 ? 'var(--bad)' : 'var(--ink)', '')) +
     partnerCards();
@@ -2114,7 +2118,7 @@ function summary() {
   var quick = '<div class="row quick"><button class="btn" data-act="tab" data-v="expenses">+ أضف مشتريات</button><button class="btn2" data-act="tab" data-v="sales">+ أضف مبيعة</button></div>';
   return pageHead(S.data.src ? 'المبيعات والمشتريات والأرباح' : 'الرئيسية', quick) +
     (cards ? '<div>' + '<div class="stats four">' + cards + '</div>' + (can('money') ? '<details class="why" data-fold="why"' + (S.open && S.open.why ? ' open' : '') + '><summary>كيف انحسبت؟</summary><div class="muted">' + why + '</div></details>' : '') + '</div>' : '') +
-    dueCard() + (can('tasks') ? actionCard() : '') + deliverCard() + (can('stock') ? stockCard() : '') + (can('money') ? months() + partnerBox() : '');
+    dueCard() + (can('tasks') ? actionCard() : '') + deliverCard() + (can('stock') ? stockCard() : '') + (can('money') ? months() + (tabOk('money') ? '' : partnerBox()) : '');
 }
 function deliverCard() {
   var l = S.data.deliver || []; if (!l.length) return '';
@@ -2714,6 +2718,59 @@ function voidedFold(kinds, key) {
   var l = (S.data.voided || []).filter(function (x) { return kinds.indexOf(x.kind) > -1; }); if (!l.length) return '';
   return fold(key, 'الملغي · ' + l.length, '<div class="items">' + l.map(function (x) { return '<div class="item"><span class="txt">' + docNo(x) + ' ' + esc(x.text) + ' · <s>' + money(x.amount) + '</s><span class="sub">' + (x.reason ? 'السبب: ' + esc(x.reason) : 'انحذفت قبل ما يصير في أسباب') + ' · ' + esc([x.by, x.at].filter(Boolean).join(' · ')) + '</span></span></div>'; }).join('') + '</div>');
 }
+
+/* ---------- الحساب: كل رقم هون من الدفعات المسجّلة، وما في إشي محفوظ لحاله ---------- */
+function isPartner(n) { return S.data.partners.some(function (p) { return p.name === n; }); }
+// كل حركة مصاري مرة وحدة: دفعة زبون، دفعة لمورد، أو نقل بين حسابين. من القديم للجديد
+function moneyMoves() {
+  var l = [];
+  (S.data.sales || []).forEach(function (x) { x.pays.forEach(function (p) { l.push({ id: p.id, date: p.date, k: 'sale', doc: x, from: x.client || L('زبون', 'Client'), to: p.who, acc: p.who, what: x.item || x.desc, method: p.method, n: p.amount }); }); });
+  (S.data.expenses || []).forEach(function (x) { x.pays.forEach(function (p) { l.push({ id: p.id, date: p.date, k: 'exp', doc: x, from: p.who, to: x.supplier || x.cat, acc: p.who, what: x.item || x.desc || x.cat, method: p.method, n: -p.amount }); }); });
+  S.data.transfers.forEach(function (t) { l.push({ id: 1e9 + t.id, date: t.date, k: 'tr', from: t.from, to: t.to, what: TKIND[t.kind], method: t.notes, kind: t.kind, n: t.amount }); });
+  return l.sort(function (a, b) { var x = a.date || '9999', y = b.date || '9999'; return x < y ? -1 : x > y ? 1 : a.id - b.id; });
+}
+// المبلغ كما بيشوفه الحساب: داخل (+) أو طالع (-)، وصفر إذا ما خصّه
+function moveOn(m, acc) { return m.k === 'tr' ? (m.to === acc ? m.n : m.from === acc ? -m.n : 0) : m.acc === acc ? m.n : 0; }
+function cashNow() {
+  var c = { box: 0, held: 0, owed: 0 }, moves = moneyMoves();
+  S.data.accounts.forEach(function (a) { if (!isPartner(a)) c.box += moves.reduce(function (n, m) { return n + moveOn(m, a); }, 0); });
+  S.data.partners.forEach(function (p) { if (p.owed > 0) c.owed += p.owed; else c.held -= p.owed; });
+  c.box = r2(c.box); c.held = r2(c.held); c.owed = r2(c.owed); c.cash = r2(c.box + c.held); return c;
+}
+function cashCard(link) {
+  var c = cashNow();
+  return moneyCard(L('معنا كاش هلأ', 'Cash now'), c.cash, c.box < 0 ? '<b class="bad">' + L('طلع من حساب الشركة أكثر من اللي مسجّل إنه دخل', 'More left the company account than was recorded coming in') + '</b>' : c.held ? L('بحساب الشركة ', 'Company account ') + money(c.box) + L(' · مع الشركاء ', ' · with partners ') + money(c.held) : '', c.cash < 0 ? 'var(--bad)' : 'var(--ink)', link ? 'money' : '');
+}
+function openBills(k, list, who) {
+  return list.filter(function (x) { return x.left > 0; }).sort(function (a, b) { return String(a.due || '9999') < String(b.due || '9999') ? -1 : 1; }).map(function (x) {
+    var d = x.due ? days(today(), x.due) : 0;
+    return '<div class="item"><span class="txt"><b class="strong">' + esc(x[who] || x.item || x.desc || x.cat) + ' · ' + money(x.left) + '</b><span class="sub' + (x.due && d < 0 ? ' bad' : '') + '">' + esc(x.item || x.desc || x.cat) + ' · ' + (x.due ? dueWords(d, x.due) : L('بدون موعد', 'No due date')) + '</span></span><button class="btn2" data-duego="' + k + '" data-id="' + esc(x.id) + '">' + L('افتح', 'Open') + '</button></div>';
+  }).join('');
+}
+function moneyTab() {
+  var t = totals(), c = cashNow(), moves = moneyMoves(), accs = S.data.accounts, pick = accs.indexOf(S.acc) < 0 ? '' : S.acc, none = '<div class="empty">' + L('ما في إشي.', 'Nothing.') + '</div>', bal = 0;
+  var owe = r2(t.owe + c.owed), net = r2(c.cash + t.due - owe);
+  var list = !pick ? moves : moves.filter(function (m) { return moveOn(m, pick); });
+  var rows = list.map(function (m) {
+    var n = pick ? moveOn(m, pick) : m.n, tr = !pick && m.k === 'tr', key = 'm' + m.k + m.id; bal = r2(bal + n);
+    return trow(key, tc('', '<span class="strong">' + esc(m.what) + '</span>' + phoneLine([esc(m.from) + ' ← ' + esc(m.to), m.date ? esc(fmtDate(m.date)) : L('بدون تاريخ', 'No date')]) + (m.doc ? docNo(m.doc, 1) : ''), 'ttl') +
+      tc(L('التاريخ', 'Date'), m.date ? esc(m.date) : L('بدون تاريخ', 'No date'), 'nw det') + tc(L('من', 'From'), esc(m.from), 'det') + tc(L('لـ', 'To'), esc(m.to), 'det') + tc(L('الطريقة', 'Method'), esc(m.method || '—'), 'det') +
+      tc(L('المبلغ', 'Amount'), '<span class="' + (tr ? '' : n > 0 ? 'min' : 'mout') + '" dir="ltr">' + (tr ? '' : n > 0 ? '+' : '−') + money(Math.abs(n)) + '</span>', 'nw amt') + (pick ? tc(L('الرصيد بعدها', 'Balance after'), signed(bal), 'nw det') : ''));
+  }).reverse().join('');
+  return pageHead(L('الحساب', 'Money')) + '<div class="stats four">' + cashCard() +
+    moneyCard(L('إلنا بالسوق', 'Owed to us'), t.due, L('زباين لسا ما دفعوا', 'Clients who have not paid yet'), 'var(--ink)') +
+    moneyCard(L('علينا', 'We owe'), owe, L('موردين ', 'Suppliers ') + money(t.owe) + L(' · شركاء ', ' · partners ') + money(c.owed), owe > 0 ? 'var(--bad)' : 'var(--ink)') +
+    moneyCard(L('الصافي', 'Net'), net, L('الكاش + إلنا − علينا', 'Cash + owed to us − we owe') + (t.shelf ? '<br>' + L('بدون بضاعة بالمخزن بـ', 'Not counting stock worth ') + money(t.shelf) : ''), net < 0 ? 'var(--bad)' : 'var(--ink)') + '</div>' +
+    partnerBox() +
+    '<div class="cols">' + listCard(L('مين لازم يدفعلنا', 'Who has to pay us'), '<div class="items">' + (openBills('sale', S.data.sales, 'client') || none) + '</div>') +
+    listCard(L('لمين لازم ندفع', 'Who we have to pay'), '<div class="items">' + (openBills('exp', S.data.expenses, 'supplier') + S.data.partners.filter(function (p) { return p.owed > 0; }).map(function (p) { return '<div class="item"><span class="txt"><b class="strong">' + esc(p.name) + ' · ' + money(p.owed) + '</b><span class="sub">' + L('دفع من جيبه أكثر من اللي قبضه', 'Paid more from their pocket than they collected') + '</span></span></div>'; }).join('') || none) + '</div>') + '</div>' +
+    listCard(L('حركة كل حساب', 'Each account'), '<div class="muted">' + L('رصيد الشريك بالسالب = دفع للشركة أكثر من اللي قبضه.', 'A minus next to a partner = they paid more for the company than they collected.') + '</div>' + rtable([L('الحساب', 'Account'), L('دخل', 'In'), L('طلع', 'Out'), [L('الرصيد', 'Balance'), 'amt']], accs.map(function (a) {
+      var i = 0, o = 0, cap = 0; moves.forEach(function (m) { var n = moveOn(m, a); if (n > 0) i += n; else o -= n; if (m.kind === 'capital' && isPartner(a)) cap -= n; });
+      return '<tr>' + tc('', '<span class="strong">' + esc(a) + '</span>' + (cap > 0 ? '<span class="sub">' + L('منها رأس مال ', 'Of that, capital ') + money(r2(cap)) + '</span>' : ''), 'ttl') + tc(L('دخل', 'In'), money(r2(i))) + tc(L('طلع', 'Out'), money(r2(o))) + tc(L('الرصيد', 'Balance'), signed(r2(i - o)), 'nw amt') + '</tr>'; }).join(''))) +
+    listCard(L('سجل الدفعات', 'All payments') + ' · ' + list.length, '<div class="row filters">' + [''].concat(accs).map(function (a) { return '<button type="button" class="pill' + (a === pick ? ' on' : '') + '" aria-pressed="' + (a === pick) + '" data-acc="' + esc(a) + '">' + (a ? esc(a) : L('الكل', 'All')) + '</button>'; }).join('') + '</div>' +
+      rtable([L('البيان', 'What'), L('التاريخ', 'Date'), L('من', 'From'), L('لـ', 'To'), L('الطريقة', 'Method'), [L('المبلغ', 'Amount'), 'amt']].concat(pick ? [L('الرصيد بعدها', 'Balance after')] : []), rows || emptyRow(7, L('لسا ما في دفعات.', 'No payments yet.'))));
+}
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-acc]'); if (b) { S.acc = b.getAttribute('data-acc'); render(); } });
 
 /* ---------- sourcing: request, options, order, payments ----------
    The owner gets both sides of an order: cl = the client, ag = the agent. Everybody else gets only ag; the rest never leaves the server.
