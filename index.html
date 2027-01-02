@@ -674,6 +674,7 @@ td.s-need.some{background:none;color:var(--warn-ink)}
 .src-tbl th,.src-tbl td{padding:var(--s2);border-bottom:1px solid var(--line);text-align:start;overflow-wrap:anywhere}
 .src-tbl :is(th,td):not(:first-child){text-align:end;white-space:nowrap}
 
+
 /* English (LTR). Everything here is under [dir=ltr]; Arabic is untouched */
 /* phone tables print the column name from data-l; the English one sits beside it in data-l-en */
 @container (max-width:760px){
@@ -1002,13 +1003,13 @@ function strip(root) {
     if (a === 'tab' && b.getAttribute('data-v') !== 'people' && b.className.indexOf('btn') === 0 && !can({ expenses: 'purchases', items: 'stock', suppliers: 'contacts', decisions: 'tasks' }[b.getAttribute('data-v')] || b.getAttribute('data-v'), 1)) b.remove(); else if (no(n)) { if (/^(pri|status|sub)$/.test(a)) b.disabled = true; else b.remove(); } });
   if (!S.data.me.cost) Array.prototype.forEach.call(root.querySelectorAll('[data-form=item] [name=price],[data-form=itemedit] [name=price],[data-prices],[data-act=addprice]'), function (x) { (x.closest('label') || x).remove(); });
 }
-function tabOk(t) { return { sales: can('sales'), expenses: can('purchases'), items: can('stock'), suppliers: can('contacts'), tasks: can('tasks'), decisions: can('tasks'), team: can('admin'), settings: can('admin'), src_requests: can('sourcing'), src_deals: can('sourcing'), src_contacts: can('sourcing') && !!S.data.me.owner }[t] !== false && !(t === 'suppliers' && !modOn('sales') && !modOn('purchases')); }
+function tabOk(t) { return { sales: can('sales'), expenses: can('purchases'), items: can('stock'), suppliers: can('contacts'), tasks: can('tasks'), decisions: can('tasks'), team: can('admin') || srcIsAgent(), settings: can('admin'), src_requests: can('sourcing'), src_deals: can('sourcing'), src_contacts: can('sourcing') }[t] !== false && !(t === 'suppliers' && !modOn('sales') && !modOn('purchases')); }
 function modOn(n) { var m = ((S.data && S.data.cfg && S.data.cfg.modules) || []).filter(function (x) { return x.name === n; })[0]; return !m || !!m.on; }
 
 /* ---------- الداشبوردات، حسابي، المستخدمين ---------- */
 var AREA = [['sales', 'المبيعات'], ['purchases', 'المشتريات والموردين'], ['stock', 'الأصناف والستوك'], ['contacts', 'بيانات الزباين والموردين'], ['money', 'الأرباح وحساب الشركاء'], ['tasks', 'المهام والقرارات والملفات'], ['sourcing', 'طلبات الزباين والأوردرات']];
 function roleOpts(sel) { return S.team.roles.map(function (r) { return '<option value="' + r.id + '"' + (r.id === sel ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join(''); }
-function teamCall(fn, args, msg) { api(fn, args, function (r) { S.team = r; if (r.link) { S.link = { name: args[0].person || args[0].name, reset: (r.users.filter(function (u) { return u.name === (args[0].person || args[0].name); })[0] || {}).username ? 1 : 0, url: location.origin + location.pathname + '#invite=' + r.link }; } if (document.activeElement) document.activeElement.blur(); S.dirty = false; render(); if (r.link) document.querySelector('[data-linkcard]').scrollIntoView({ block: 'center' }); if (msg) toast(msg); }, function (e) { toast(e.message); if (S.data) render(); }); }
+function teamCall(fn, args, msg) { if (srcIsAgent()) fn = { team: 'staff', invite: 'inviteStaff' }[fn]; api(fn, args, function (r) { S.team = r; if (r.link) { S.link = { name: args[0].person || args[0].name, reset: (r.users.filter(function (u) { return u.name === (args[0].person || args[0].name); })[0] || {}).username ? 1 : 0, url: location.origin + location.pathname + '#invite=' + r.link }; } if (document.activeElement) document.activeElement.blur(); S.dirty = false; render(); if (r.link) document.querySelector('[data-linkcard]').scrollIntoView({ block: 'center' }); if (msg) toast(msg); }, function (e) { toast(e.message); if (S.data) render(); }); }
 document.addEventListener('change', function (e) {
   var el = e.target, u = el.getAttribute('data-urole'), r = el.getAttribute('data-rrole');
   if (u) { var w = S.team.users.filter(function (x) { return x.name === u; })[0]; if (w.username || w.invited) teamCall('setUser', [u, { role: el.value }], 'انحفظ الدور'); }
@@ -2395,20 +2396,20 @@ function suppliersTab() {
 
 /* ---------- المستخدمين ---------- */
 function teamTab() {
-  var t = S.team; if (!t) return '<div class="empty">بيحمّل…</div>';
+  var t = S.team, staff = srcIsAgent(); if (!t) return '<div class="empty">بيحمّل…</div>';
   var roles = t.roles.filter(function (r) { return !r.locked; });
   return pageHead('المستخدمين') + (S.link ? '<section class="card sec editing" data-linkcard><h3>' + (S.link.reset ? 'رابط كلمة سر جديدة لـ ' : 'رابط الدخول لـ ') + esc(S.link.name) + '</h3><div class="muted">ابعته إله لحاله. بيشتغل مرة وحدة، ولمدة 7 أيام.</div><div class="row" style="flex-wrap:nowrap"><input class="fld" id="invlink" readonly dir="ltr" value="' + esc(S.link.url) + '" aria-label="الرابط" style="min-width:0"><button class="btn" data-act="copylink">انسخ</button></div><div><button class="btn2" data-act="hidelink">خلص</button></div></section>' : '') +
     '<section class="card sec people">' + t.users.map(function (u) {
       var st = u.username ? (u.on ? '<span class="chip c-done">شغّال</span>' : '<span class="chip c-late">موقوف</span>') : u.invited ? '<span class="chip c-doing">بانتظار يعمل حسابه</span>' : u.on ? '<span class="chip c-owner">ما عنده دخول</span>' : '<span class="chip c-late">موقوف</span>', d = esc(u.name);
-      var acts = u.me || u.owner ? '' : (u.on ? (u.username ? (u.reset ? '<button class="btn2" data-act="invite" data-id="' + d + '">كلمة سر جديدة</button>' : '') : '<button class="btn2" data-act="invite" data-id="' + d + '">' + (u.invited ? 'رابط جديد' : 'رابط دخول') + '</button>') + '<button class="tbtn danger" data-act="useroff" data-id="' + d + '">وقف</button>' : '<button class="btn2" data-act="useron" data-id="' + d + '">شغّل</button>');
+      var acts = u.me || u.owner ? '' : (u.on ? (u.username ? (u.reset ? '<button class="btn2" data-act="invite" data-id="' + d + '">كلمة سر جديدة</button>' : '') : '<button class="btn2" data-act="invite" data-id="' + d + '">' + (u.invited ? 'رابط جديد' : 'رابط دخول') + '</button>') + (staff ? '' : '<button class="tbtn danger" data-act="useroff" data-id="' + d + '">وقف</button>') : '<button class="btn2" data-act="useron" data-id="' + d + '">شغّل</button>');
       return '<div class="trow"><div class="grow"><div class="row"><b class="strong">' + d + '</b>' + st + (u.me ? '<span class="lbl">إنت</span>' : '') + '</div><div class="lbl">' + (u.username ? '<span dir="ltr">' + esc(u.username) + '</span> · ' + (u.last ? 'آخر دخول ' + esc(ago(u.last.slice(0, 10))) : '') : '') + '</div></div>' +
-        (u.owner ? '<span class="muted">صاحب النظام</span>' : u.me ? '' : '<select class="fld" data-urole="' + d + '" aria-label="دور ' + d + '">' + roleOpts(u.role || t.roles[0].id) + '</select>') + (acts ? '<div class="acts">' + acts + '</div>' : '') + '</div>';
+        (u.owner ? '<span class="muted">صاحب النظام</span>' : u.me || staff ? '' : '<select class="fld" data-urole="' + d + '" aria-label="دور ' + d + '">' + roleOpts(u.role || t.roles[0].id) + '</select>') + (acts ? '<div class="acts">' + acts + '</div>' : '') + '</div>';
     }).join('') + '</section>' +
-    '<form data-form="newuser" class="card form">' + fin('شخص جديد', 'name', 'placeholder="الاسم" required', 'w2') + fsel('الدور', 'role', roleOpts(t.roles[1].id)) + '<div class="end"><button class="btn" type="submit">+ اعمله رابط دخول</button></div></form>' +
-    listCard('مين بيشوف شو', '<div class="muted">الشريك بيشوف وبيعدّل كل إشي. اللي بيشوف المبيعات والمشتريات مع بعض بيقدر يحسب الربح.</div>' +
+    '<form data-form="newuser" class="card form">' + fin('شخص جديد', 'name', 'placeholder="الاسم" required', 'w2') + (staff ? '' : fsel('الدور', 'role', roleOpts(t.roles[1].id))) + '<div class="end"><button class="btn" type="submit">+ اعمله رابط دخول</button></div></form>' +
+    (staff ? '' : listCard('مين بيشوف شو', '<div class="muted">الشريك بيشوف وبيعدّل كل إشي. اللي بيشوف المبيعات والمشتريات مع بعض بيقدر يحسب الربح.</div>' +
       rtable(['القسم'].concat(roles.map(function (r) { return esc(r.name); })), AREA.filter(function (a) { return modOn(a[0]); }).map(function (a) {
         return '<tr>' + tc('', '<span class="strong">' + a[1] + '</span>', 'ttl') + roles.map(function (r) { var v = r.can[a[0]][0] + r.can[a[0]][1]; return tc(esc(r.name), '<select class="fld" data-rrole="' + r.id + '" data-area="' + a[0] + '" aria-label="' + esc(r.name + ': ' + a[1]) + '">' + ['ما بيشوف', 'بيشوف', 'بيعدّل'].map(function (n, i) { return '<option value="' + i + '"' + (i === v ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>'); }).join('') + '</tr>';
-      }).join('')));
+      }).join(''))));
 }
 
 /* ---------- الحسابات والصلاحيات (صاحب النظام)، واستعادة كلمة السر ---------- */
@@ -2714,6 +2715,8 @@ function srcData() {
 }
 function srcOwner() { return !!(S.data && S.data.me && S.data.me.owner); }
 function srcEdit() { return can('sourcing', 1); }
+/** The one sourcing for us: besides the owner, the only one who invites people */
+function srcIsAgent() { var d = S.data; return !!(d && d.src && d.src.agent && d.me && !d.me.owner && d.src.agent === d.me.name && srcEdit()); }
 function srcAgent() { return esc(srcData().agent || L('المورّد', 'the agent')); }
 function srcFind(list, v) { return list.filter(function (x) { return String(x.id) === String(v); })[0] || null; }
 function srcClient(v) { return v || L('الزبون مش محدد', 'Client not set'); }
@@ -2860,11 +2863,16 @@ function srcReqCard(r) {
     (closed || !srcEdit() ? '' : '<div class="src-acts">' + (own && r.stage === 'ready' ? srcGo('src_deals', L('اعمل أوردر', 'Make order'), 'data-srcorder="' + r.id + '"', 'src-go btn2 src-primary') : '') + (replying ? '' : srcBtn('open', own ? L('رد', 'Reply') : L('جاوب', 'Answer'), srcKeyAttr('reply:' + r.id))) + '</div>');
   return srcRow('src-r' + r.id, srcMine(r) ? 'mine' : '', head, '<div class="src-two"><div class="src-col">' + ask + '</div><div class="src-col">' + ans + '</div></div>', replying || r.quotes.some(function (q) { return SRC.open['option:' + q.id]; }));
 }
+/** Where the open requests stand, in three numbers */
+function srcCounts() {
+  var open = srcData().requests.filter(function (r) { return !Number(r.closed); }), wait = open.filter(function (r) { return Number(r.agentTurn); }).length;
+  return '<div class="stats three">' + [[L('بانتظار ', 'Waiting for ') + srcAgent(), wait], [L('جاوب ', 'Answered by ') + srcAgent(), open.length - wait], [L('كل الطلبات المفتوحة', 'All open requests'), open.length]].map(function (x) { return '<button type="button" class="card stat" data-act="tab" data-v="src_requests"><span class="lbl">' + x[0] + '</span><span class="num">' + x[1] + '</span></button>'; }).join('') + '</div>';
+}
 function srcRequestsTab() {
   srcSettle();
   var all = newest(srcData().requests), open = all.filter(function (r) { return !Number(r.closed); }), closed = all.filter(function (r) { return Number(r.closed); });
   var part = function (title, list) { return list.length ? '<section class="src-group"><h2>' + title + ' <span class="muted n">' + list.length + '</span></h2><div class="card rows">' + list.map(srcReqCard).join('') + '</div></section>' : ''; };
-  return srcPage(L('الطلبات', 'Requests'), (part(L('الدور عليك', 'Your turn'), open.filter(srcMine)) + part(srcOwner() ? L('بانتظار ', 'Waiting for ') + srcAgent() : L('بانتظار الرد عليكم', 'Waiting for a reply'), open.filter(function (r) { return !srcMine(r); })) || srcEmpty(L('ما في طلبات مفتوحة.', 'No open requests.'))) +
+  return srcPage(L('الطلبات', 'Requests'), srcCounts() + (part(L('الدور عليك', 'Your turn'), open.filter(srcMine)) + part(srcOwner() ? L('بانتظار ', 'Waiting for ') + srcAgent() : L('بانتظار الرد عليكم', 'Waiting for a reply'), open.filter(function (r) { return !srcMine(r); })) || srcEmpty(L('ما في طلبات مفتوحة.', 'No open requests.'))) +
     (closed.length ? '<div>' + srcFold('src-closed', L('صارت أوردرات أو تسكّرت', 'Ordered or closed') + ' · ' + closed.length, closed.map(srcReqCard).join(''), 'src-list') + '</div>' : '') +
     srcVoided(['request', 'quote'], 'src-vreq'), srcOwner() ? srcFold('src-newreq', L('طلب جديد', 'New request'), srcReqForm('req:0'), 'main') : '');
 }
@@ -2873,6 +2881,8 @@ function srcRequestsTab() {
 function srcSide(x) { return x.cl || x.ag || {}; }
 function srcLate(x) { return x.state === 'done' ? null : (x.parts || []).filter(function (p) { var a = p.cl || p.ag; return p.due && p.due < today() && a.paid < a.amount; })[0] || null; }
 function srcPctOf(shares, agent) { var l = (shares || []).filter(function (x) { return (x.person === srcData().agent) === agent; }); return l.length ? total(l, 'pct') : ''; }
+/** Whose percentage it is, beside the agent's: "Mine" for the owner, the name for the others */
+function srcMineName(shares) { var l = (shares || []).filter(function (x) { return x.person !== srcData().agent; }); return srcOwner() ? L('عمولتي', 'Mine') : l.length ? l.map(function (x) { return esc(x.person); }).join(' + ') : L('صاحب النظام', 'Owner'); }
 function srcPcts(key, s) {
   return srcData().agent ? srcNumIn(key, 'his', L('عمولة ', 'Commission of ') + srcAgent() + ' %', s.his, '', 'min="0" max="100"') + srcNumIn(key, 'mine', L('عمولتي %', 'My commission %'), s.mine, '', 'min="0" max="100"')
     : '<p class="full src-warn">' + L('حدّد بالإعدادات مين مسؤول التوريد، عشان تقدر تحط العمولات.', 'Choose the sourcing agent in Settings first, then you can set commissions.') + '</p>';
@@ -2930,7 +2940,7 @@ function srcDealCard(x) {
   var head = '<span class="src-title withpic">' + pic('صفقة', x.id, srcClient(x.client), x.request && photoOf('طلب', x.request)) + '<span class="src-tt"><b class="ttl">' + esc(goods[0] ? goods[0].what.split('\n')[0] : '') + (goods.length > 1 ? ' <bdi dir="ltr">+' + (goods.length - 1) + '</bdi>' : '') + '</b><span class="muted">' + esc(srcClient(x.client)) + ' · ' + docNo(x) + ' · ' + srcDate(x.date) + '</span></span></span><b class="src-sum">' + srcM(side.total) + '</b><span class="row src-tags"><span class="chip ' + chip[0] + '">' + chip[1] + '</span></span>';
   var items = '<div class="src-tbl"><table><thead><tr><th>' + L('القطعة', 'Item') + '</th><th>' + L('الكمية', 'Qty') + '</th><th>' + L('السعر', 'Price') + '</th><th>' + L('المجموع', 'Total') + '</th></tr></thead><tbody>' + x.lines.map(function (l) { return '<tr><td>' + esc(l.kind === 'goods' ? l.what : L('الشحن', 'Shipping')) + '</td><td>' + (l.qty === '' ? '' : money(l.qty)) + '</td><td>' + (l.price === '' ? '' : money(l.price)) + '</td><td>' + money(l.amount) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   var h = items + (x.notes ? '<div class="notes">' + esc(x.notes) + '</div>' : '') + (x.cl ? srcSums(L('الزبون', 'Client'), x.cl, L('دفع', 'Paid')) : '') + srcSums(own ? srcAgent() : L('إلنا', 'For us'), x.ag, L('وصله', 'Received')) +
-    srcSec(L('العمولة', 'Commission'), '<div class="src-stats">' + srcStat(srcAgent() + ' ' + pct(x.share.pct), srcM(x.share.net)) + (x.mine ? srcStat(L('عمولتي ', 'Mine ') + pct(x.mine.pct), srcM(x.mine.net)) + srcStat(L('بإيدي هلأ', 'In my hands now'), srcM(x.mine.kept)) : '') + '</div>');
+    srcSec(L('العمولة', 'Commission'), '<div class="src-stats">' + srcStat(srcAgent() + ' ' + pct(x.share.pct), srcM(x.share.net)) + srcStat(srcMineName(x.shares) + ' ' + pct(x.mine.pct), srcM(x.mine.net)) + (own ? srcStat(L('بإيدي هلأ', 'In my hands now'), srcM(x.mine.kept)) : '') + '</div>');
   var plan = SRC.open[tk] && edit ? srcTermsForm(x) : srcSec(L('الموعد والدفعات', 'Lead time and payments'), (x.lead !== '' ? '<div>' + L('التجهيز ', 'Lead time ') + esc(x.lead) + L(' يوم', ' days') + (x.ready ? ' · ' + L('جاهز ', 'ready ') + srcDate(x.ready) : ' · ' + L('بتبلّش من أول دفعة', 'starts with the first payment')) + '</div>' : '') +
     (x.parts.length ? '<div class="items">' + x.parts.map(function (p) { var a = p.cl || p.ag, full = a.paid >= a.amount, over = !full && p.due && p.due < today(); return '<div class="item"><div class="txt"><div class="src-line-h"><b class="strong">' + esc(p.name) + ' <bdi>' + pct(p.pct) + '</bdi></b><b class="strong">' + srcM(a.amount) + '</b></div><div class="' + (over ? 'src-bad' : 'muted') + '">' + [full ? L('اندفعت', 'Paid') : a.paid > 0 ? L('اندفع منها ', 'Paid so far ') + srcM(a.paid) : L('لسا ما اندفعت', 'Not paid yet'), p.due ? L('موعدها ', 'Due ') + srcDate(p.due) : '', p.cl ? L('وصل لـ', 'reached ') + srcAgent() + ' ' + srcM(p.ag.paid) + L(' من ', ' of ') + srcM(p.ag.amount) : ''].filter(Boolean).join(' · ') + '</div></div></div>'; }).join('') + '</div>' : '<div class="muted">' + L('لسا ما انحطت.', 'Not set yet.') + '</div>') +
     (edit && !done ? '<div>' + srcBtn('open', x.parts.length ? L('عدّل الموعد والدفعات', 'Edit lead time and payments') : L('حط الموعد والدفعات', 'Add lead time and payments'), srcKeyAttr(tk), x.parts.length || own ? 'tbtn' : 'btn2 src-primary') + '</div>' : ''));
@@ -2954,7 +2964,7 @@ function srcHomeTab() {
   var sum = function (l, f) { return r2(l.reduce(function (n, x) { return n + Math.max(0, f(x)); }, 0)); }, stat = function (label, value, tab) { return '<button type="button" class="card stat" data-act="tab" data-v="' + tab + '"><span class="lbl">' + label + '</span><span class="num">' + value + '</span></button>'; };
   var go = function (title, sub, tab, show) { return '<div class="item"><span class="txt"><b class="strong">' + title + '</b><span class="sub">' + sub + '</span></span>' + srcGo(tab, L('افتح', 'Open'), 'data-srcshow="' + show + '"', 'src-go tbtn go') + '</div>'; };
   var todo = mine.map(function (r) { return go(esc(r.what), srcStage(r) + ' · ' + esc(srcClient(r.client)), 'src_requests', 'src-r' + r.id); }).concat(terms.map(function (x) { return go(esc(x.no + ' · ' + srcClient(x.client)), L('حط الموعد والدفعات', 'Add lead time and payments'), 'src_deals', 'src-d' + x.id); }));
-  return srcPage(L('الرئيسية', 'Home'), '<div class="stats">' + stat(L('طلبات الدور فيها عليك', 'Requests waiting for you'), mine.length, 'src_requests') +
+  return srcPage(L('الرئيسية', 'Home'), srcCounts() + '<div class="stats">' +
     (own ? stat(L('باقي على الزباين', 'Clients still owe'), srcM(sum(d.deals, function (x) { return x.cl.left; })), 'src_deals') + stat(L('باقي يوصل لـ', 'Still to reach ') + srcAgent(), srcM(sum(d.deals, function (x) { return x.ag.left; })), 'src_deals') + stat(L('عمولتي من كل الأوردرات', 'My commission, all orders'), srcM(sum(d.deals, function (x) { return x.mine.net; })), 'src_deals')
       : stat(L('باقي يوصلنا', 'Still to receive'), srcM(sum(d.deals, function (x) { return x.ag.left; })), 'src_deals') + stat(L('عمولة ', 'Commission of ') + srcAgent(), srcM(sum(d.deals, function (x) { return x.share.net; })), 'src_deals')) + '</div>' +
     listCard(L('الدور عليك', 'Your turn'), todo.length ? '<div class="items">' + todo.join('') + '</div>' : '<div class="empty">' + L('ما في إشي بيستناك.', 'Nothing is waiting for you.') + '</div>') +
@@ -2970,13 +2980,12 @@ function srcClientForm(key, c) {
 }
 function srcContactsTab() {
   srcSettle();
-  if (!srcOwner()) return '';
-  var d = srcData();
-  return srcPage(L('الزباين والعمولات', 'Clients and commissions'), '<p class="muted">' + L('إنت بس بتشوف هالصفحة. النسبة الجديدة للأوردرات الجاية، والقديمة بتتعدّل من الأوردر نفسه.', 'Only you see this page. A new percentage is for the next orders; change an older order inside the order itself.') + '</p>' + (d.clients.length ? '<div class="card sec"><div class="items">' + d.clients.map(function (c) {
+  var d = srcData(), own = srcOwner();
+  return srcPage(L('الزباين والعمولات', 'Clients and commissions'), '<p class="muted">' + (own ? L('الكل بيشوف النسب، وإنت بس بتعدّلها. النسبة الجديدة للأوردرات الجاية، والقديمة بتتعدّل من الأوردر نفسه.', 'Everyone sees the percentages, only you change them. A new percentage is for the next orders; change an older order inside the order itself.') : L('صاحب النظام بس بيعدّل هالنسب.', 'Only the owner changes these percentages.')) + '</p>' + (d.clients.length ? '<div class="card sec"><div class="items">' + d.clients.map(function (c) {
     var key = 'client:' + c.id; if (SRC.open[key]) return '<div class="item">' + srcClientForm(key, c) + '</div>';
-    var his = srcPctOf(c.shares, true), mine = srcPctOf(c.shares, false), to = srcFind(d.accounts, c.paysTo.slice(2));
-    return '<div class="item">' + pic('جهة', c.id, c.name) + '<div class="txt"><b class="strong">' + esc(c.name) + '</b><div class="muted">' + (his === '' && mine === '' ? '<span class="chip c-late">' + L('حدّد العمولة', 'Set the commission') + '</span>' : srcAgent() + ' <bdi>' + pct(Number(his) || 0) + '</bdi> · ' + L('أنا ', 'Me ') + '<bdi>' + pct(Number(mine) || 0) + '</bdi>') + (to ? ' · ' + L('بيدفع لـ', 'Pays ') + esc(to.name) : '') + (c.phone ? ' · <bdi dir="ltr">' + esc(c.phone) + '</bdi>' : '') + '</div>' + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>' + srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + c.name) + '"', 'tbtn') + '</div>';
-  }).join('') + '</div></div>' : srcEmpty(L('لسا ما في زباين.', 'No clients yet.'))), srcFold('src-newclient', L('زبون جديد', 'New client'), srcClientForm('client:0'), 'main'));
+    var his = srcPctOf(c.shares, true), mine = srcPctOf(c.shares, false), to = own && srcFind(d.accounts, c.paysTo.slice(2));
+    return '<div class="item">' + pic('جهة', c.id, c.name) + '<div class="txt"><b class="strong">' + esc(c.name) + '</b><div class="muted">' + (his === '' && mine === '' ? '<span class="chip c-late">' + (own ? L('حدّد العمولة', 'Set the commission') : L('لسا بدون نسبة', 'Not set yet')) + '</span>' : srcAgent() + ' <bdi>' + pct(Number(his) || 0) + '</bdi> · ' + srcMineName(c.shares) + ' ' + '<bdi>' + pct(Number(mine) || 0) + '</bdi>') + (to ? ' · ' + L('بيدفع لـ', 'Pays ') + esc(to.name) : '') + (c.phone ? ' · <bdi dir="ltr">' + esc(c.phone) + '</bdi>' : '') + '</div>' + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>' + (own ? srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + c.name) + '"', 'tbtn') : '') + '</div>';
+  }).join('') + '</div></div>' : srcEmpty(L('لسا ما في زباين.', 'No clients yet.'))), own ? srcFold('src-newclient', L('زبون جديد', 'New client'), srcClientForm('client:0'), 'main') : '');
 }
 function srcAccountForm(key, a) {
   var s = srcState(key, function () { return a ? { name: a.name, person: a.person } : { name: '', person: '' }; });
@@ -2986,7 +2995,7 @@ function srcSettings() {
   srcSettle();
   if (!srcOwner()) return '';
   var d = srcData(), s = srcState('agent', function () { return { agent: d.agent }; }), card = function (title, sub, body) { return '<section class="card sec"><div class="shead"><h2>' + title + '</h2><p class="muted">' + sub + '</p></div>' + body + '</section>'; };
-  return '<div class="src"><div class="src-grid">' + card(L('مسؤول التوريد', 'Sourcing agent'), L('كل مين إله حساب هون غيرك بيشوف حصة هالشخص بس، لا ربحك ولا عمولتك.', 'Everyone with access here except you sees only this person\'s share, never your profit or commission.'), srcForm('agent', 'agent', 0, srcSel('agent', 'agent', L('مين', 'Who'), srcNameOpts(S.data.people, s.agent, L('اختار…', 'Choose…')), 'full', 'required') + srcEnd(L('احفظ', 'Save'), ''))) +
+  return '<div class="src"><div class="src-grid">' + card(L('مسؤول التوريد', 'Sourcing agent'), L('هالشخص بيقدر يدعي موظفينه. هو وهم بيشوفوا العمولات، بس ما بيشوفوا شو الزبون دفعلك ولا الإعدادات.', 'This person can invite their own staff. They see the commissions, but not what clients paid you, nor the settings.'), srcForm('agent', 'agent', 0, srcSel('agent', 'agent', L('مين', 'Who'), srcNameOpts(S.data.people, s.agent, L('اختار…', 'Choose…')), 'full', 'required') + srcEnd(L('احفظ', 'Save'), ''))) +
     card(L('الحسابات', 'Accounts'), L('لوين بتندفع المصاري.', 'Where money is paid to.'), '<div class="items">' + d.accounts.map(function (a) { var key = 'account:' + a.id; return SRC.open[key] ? '<div class="item">' + srcAccountForm(key, a) + '</div>' : '<div class="item"><span class="txt"><b class="strong">' + esc(a.name) + '</b><span class="sub">' + esc(a.person) + '</span></span>' + srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + a.name) + '"', 'tbtn') + '</div>'; }).join('') + '</div>' +
       (SRC.open['account:0'] ? srcAccountForm('account:0') : '<div>' + srcBtn('open', L('+ حساب', '+ Account'), srcKeyAttr('account:0')) + '</div>')) + '</div></div>';
 }
