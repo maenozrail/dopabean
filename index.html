@@ -89,6 +89,9 @@ textarea.fld{padding:10px 12px;min-height:70px;resize:vertical;line-height:1.6}
 .danger{border-color:var(--bad);color:var(--bad)}.danger.on,.danger:hover{background:var(--bad);color:#fff;border-color:var(--bad)}
 .atts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .att{font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:5px;max-width:240px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;color:var(--brand);cursor:pointer}
+.att img{border-radius:5px;object-fit:cover;flex:none}.att:has(img){padding-inline-start:3px}
+.pic{flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--field,#fff);overflow:hidden;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font:600 17px/1 inherit;font-family:inherit}button.pic{cursor:pointer}.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic.add{border:1px dashed var(--line-strong);background:none}.pic .sh-ic{width:20px;height:20px}.pic:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.withpic{display:flex;align-items:center;gap:10px;min-width:0}.withpic>div{min-width:0;flex:1}
 .att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .att:hover{border-color:var(--brand)}
 .up{font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:8px;border:1px dashed var(--warn);background:transparent;color:var(--muted);cursor:pointer}
@@ -264,6 +267,8 @@ button.sh-item:focus-visible,.sh-item:focus-visible,.sh-switch:focus-visible,.sh
   .sh-sheet{inset:72px calc(var(--sh-side) - 8px) auto auto;width:320px;max-height:calc(100vh - 96px);margin:0;border-bottom:1px solid var(--line);border-radius:var(--r3);padding:8px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.sh-can{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.sh-edit{align-self:flex-start;margin-block-start:16px;margin-inline:0 10px;min-height:44px;flex:none}[data-fold]{scroll-margin-top:72px}
 
 /* ---------- scale: type, space, corners. Nothing outside these numbers ---------- */
 :root{--t1:13px;--t2:14px;--t3:15px;--t4:17px;--t5:20px;--t6:24px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r1:8px;--r2:10px;--r3:14px;--hit:44px}
@@ -579,7 +584,7 @@ td.s-need.some{background:none;color:var(--warn-ink)}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:2px 0;min-height:48px}.srow .lbl{display:block}.srow.on{display:grid;justify-content:stretch;background:var(--bg);border-radius:var(--r2);padding:14px;border:0}.srow.on p{margin:0}
 .sdel{color:var(--bad)!important;margin-inline-start:auto}.sform{display:grid;gap:14px}
 .smods{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 16px}.scheck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.scheck input{width:20px;height:20px;accent-color:var(--brand)}
-.sbrand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:620px;padding-bottom:12px}.sbrand>.w2,.sbrand>.row,.slogo{grid-column:1/-1}.slogo{display:flex;align-items:center;gap:16px}.slogo label{position:relative;cursor:pointer}.scolor{padding:4px;height:46px;cursor:pointer}
+.sbrand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:620px;padding-bottom:12px}.sbrand>.w2,.sbrand>.row,.slogo{grid-column:1/-1}.slogo{display:flex;align-items:center;gap:16px}.slogo label{position:relative;cursor:pointer;display:inline-flex;align-items:center}.scolor{padding:4px;height:46px;cursor:pointer}
 
 /* numbers, due dates, currencies, void */
 .docno{font-size:13px;color:var(--muted);font-weight:400}.bad,.sub.bad{color:var(--bad);font-weight:500}
@@ -606,7 +611,7 @@ td.s-need.some{background:none;color:var(--warn-ink)}
 .src-card[open]>summary>.sh-ic{transform:rotate(180deg)}
 .src-card.mine>summary{box-shadow:inset 3px 0 0 var(--accent)}
 [dir=rtl] .src-card.mine>summary{box-shadow:inset -3px 0 0 var(--accent)}
-.src-title{min-width:0;flex:1 1 0;display:flex;flex-direction:column}
+.src-title{min-width:0;flex:1 1 0}.src-tt{min-width:0;flex:1;display:flex;flex-direction:column}
 .src-tags{flex:none;gap:var(--s1) var(--s3)}
 .src-sum{font-weight:600;white-space:nowrap}
 @media(min-width:701px){.src-card .src-tags{width:300px}.src-card .src-sum{width:130px;text-align:end}}
@@ -720,6 +725,7 @@ td.s-need.some{background:none;color:var(--warn-ink)}
     <div class="mhead">
       <div class="mname" id="mname"></div>
       <div class="row" style="flex-wrap:nowrap">
+        <button class="btn2" data-act="photo" id="mphoto" hidden>غيّر الصورة</button>
         <button class="btn2" data-act="dl">تحميل</button>
         <button class="pill" data-act="close" aria-label="إغلاق">إغلاق ✕</button>
       </div>
@@ -761,7 +767,7 @@ var API_URL = /\.github\.io$/.test(location.hostname) ? 'https://dopabean.fast-b
 // بينحفظ على الجهاز رمز دخول، مش كلمة السر
 var TOK_AT = 'hb_login', TOK = ''; try { TOK = localStorage.getItem(TOK_AT) || ''; } catch (e) {}
 function setTok(t) { TOK = t || ''; try { if (t) localStorage.setItem(TOK_AT, t); else localStorage.removeItem(TOK_AT); } catch (e) {} }
-var HUBS = { companies: 1, people: 1, makePass: 1, dropPass: 1, setAccess: 1, setOn: 1, addCompany: 1, saveCompany: 1, dropCompany: 1, login: 1, setup: 1, accept: 1, info: 1, inviteInfo: 1, forgot: 1, recover: 1, recovery: 1, password: 1, logout: 1, mailCode: 1, reset: 1, setEmail: 1, confirmEmail: 1 };
+var HUBS = { companies: 1, people: 1, makePass: 1, dropPass: 1, setAccess: 1, setOn: 1, addCompany: 1, saveCompany: 1, newCompany: 1, dropCompany: 1, login: 1, setup: 1, accept: 1, info: 1, inviteInfo: 1, forgot: 1, recover: 1, recovery: 1, password: 1, logout: 1, mailCode: 1, reset: 1, setEmail: 1, confirmEmail: 1 };
 // كل شركة إلها عنوان: /slug من بياناتها، و/app للصفحة العامة. WANT = العنوان اللي انفتح ولسا ما وصلناه
 function pathSlug() { var p = API_URL === '/' ? location.pathname.replace(/^\/|\/$/g, '') : ''; return p === 'app' ? '' : p; }
 var WANT = pathSlug();
@@ -836,7 +842,7 @@ function can(area, edit) { var c = S.data && S.data.me && S.data.me.can[area]; r
 // الملف بيروح لجوجل درايف، والباقي لقاعدة البيانات
 function send(fn, args) {
   if (fn !== 'uploadFile') return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t: TOK, c: CO || undefined, fn: fn, args: args || [] }) });
-  return fetch(API_URL.replace(/\/$/, '') + '/file', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Meta': encodeURIComponent(JSON.stringify({ type: args[0], id: args[1], t: TOK, c: CO || undefined })) }, body: JSON.stringify({ fn: 'putFile', args: [args[2], args[3], args[4]] }) });
+  return fetch(API_URL.replace(/\/$/, '') + '/file', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Meta': encodeURIComponent(JSON.stringify({ type: args[0], id: args[1], thumb: args[6], t: TOK, c: CO || undefined })) }, body: JSON.stringify({ fn: 'putFile', args: [args[2], args[3], args[4]] }) });
 }
 function api(fn, args, ok, fail) {
   if (!READS[fn]) SEQ++;
@@ -900,23 +906,42 @@ function taskIdByTitle(title) { var t = S.data.tasks.filter(function (x) { retur
 function attBar(type, id, withUpload, extra) {
   var list = attsFor(type, id).concat(extra || []);
   if (!list.length && !withUpload) return '';
-  var h = list.map(function (a) { return '<button class="att" data-act="view" data-fid="' + esc(a.fileId) + '" title="' + esc(a.name) + '">' + CLIP + '<span>' + esc(a.name) + '</span></button>'; }).join('');
+  var h = list.map(function (a) { return '<button class="att" data-act="view" data-fid="' + esc(a.fileId) + '" title="' + esc(a.name) + '">' + (a.thumb ? '<img src="' + esc(a.thumb) + '" alt="" width="28" height="28">' : CLIP) + '<span>' + esc(a.name) + '</span></button>'; }).join('');
   if (withUpload) h += '<button class="up" data-act="upload" data-type="' + type + '" data-id="' + id + '">' + CLIP + 'إرفاق ملف</button>';
   return '<div class="atts">' + h + '</div>';
 }
 var FILES = {}, CUR = null;
 function b64ToBytes(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
-function pickAndUpload(type, id) {
+/* صورة صغيرة بتيجي مع البيانات، فبتبين فوراً. اللمس عليها بيفتح الأصلية من درايف */
+var PHOTO_AREA = { 'صنف': 'stock', 'جهة': 'contacts', 'طلب': 'sourcing', 'صفقة': 'sourcing' };
+function photoOf(type, id) { return attsFor(type, id).filter(function (a) { return a.thumb; }).pop(); }
+function pic(type, id, name, other) {
+  var a = photoOf(type, id) || other;
+  if (a) return '<button type="button" class="pic" data-act="view" data-fid="' + esc(a.fileId) + '" aria-label="' + esc(L('صورة ', 'Photo of ') + name) + '"><img src="' + esc(a.thumb) + '" alt="" width="44" height="44"></button>';
+  if (can(PHOTO_AREA[type], 1)) return '<button type="button" class="pic add" data-act="photo" data-type="' + type + '" data-id="' + esc(id) + '" aria-label="' + esc(L('ضيف صورة لـ ', 'Add a photo of ') + name) + '">' + shIcon('camera') + '</button>';
+  return '<span class="pic none" aria-hidden="true">' + esc(Array.from(String(name || '?').trim())[0] || '?') + '</span>';
+}
+function withPic(p, html) { return p ? '<div class="withpic">' + p + '<div>' + html + '</div></div>' : html; }
+function itemPic(name) { var i = name && (S.data.items || []).filter(function (x) { return x.name === name; })[0]; return i ? pic('صنف', i.id, i.name) : ''; }
+/* بترسم الصورة بحجم أصغر. side = مربّع مقصوص من النص */
+function shrink(im, max, side) {
+  var c = document.createElement('canvas'), x = c.getContext('2d'), w = im.naturalWidth, h = im.naturalHeight, k = side ? side / Math.min(w, h) : Math.min(1, max / Math.max(w, h));
+  c.width = side || Math.round(w * k); c.height = side || Math.round(h * k); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, (c.width - w * k) / 2, (c.height - h * k) / 2, w * k, h * k); return c;
+}
+function thumbFrom(im) { var c = shrink(im, 0, 132), t = c.toDataURL('image/jpeg', .75); return t.length > 9000 ? c.toDataURL('image/jpeg', .4) : t; }
+function pickAndUpload(type, id, photo) {
   var inp = document.createElement('input');
-  inp.type = 'file';
+  inp.type = 'file'; if (photo) inp.accept = 'image/jpeg,image/png,image/webp';
   inp.onchange = function () {
     var f = inp.files[0]; if (!f) return;
-    var max = (S.data.maxUploadMb || 10) * 1024 * 1024;
-    if (f.size > max) { toast('الملف أكبر من ' + (S.data.maxUploadMb || 10) + ' ميغا'); return; }
-    var r = new FileReader();
-    r.onload = function () { var b64 = String(r.result).split(',')[1] || ''; toast('بيرفع «' + f.name + '»…'); call('uploadFile', [type, id, f.name, f.type || 'application/octet-stream', b64, S.me], 'انرفع الملف'); };
-    r.onerror = function () { toast('ما قدرنا نقرأ الملف'); };
-    r.readAsDataURL(f);
+    var max = (S.data.maxUploadMb || 10) * 1024 * 1024, isImg = /^image\//.test(f.type);
+    if (f.size > max && !photo) { toast('الملف أكبر من ' + (S.data.maxUploadMb || 10) + ' ميغا'); return; }
+    function up(name, mime, url, thumb) { toast(photo ? 'بيرفع الصورة…' : 'بيرفع «' + f.name + '»…'); call('uploadFile', [type, id, name, mime, url.split(',')[1] || '', S.me, thumb], photo ? 'انحفظت الصورة' : 'انرفع الملف'); }
+    function asIs(thumb) { var r = new FileReader(); r.onload = function () { up(f.name, f.type || 'application/octet-stream', String(r.result), thumb); }; r.onerror = function () { toast('ما قدرنا نقرأ الملف'); }; r.readAsDataURL(f); }
+    if (!photo && !isImg) return asIs();
+    var im = new Image(), u = URL.createObjectURL(f);
+    im.onload = function () { URL.revokeObjectURL(u); var t = thumbFrom(im); if (photo) up((f.name.replace(/\.[^.]*$/, '') || 'photo') + '.jpg', 'image/jpeg', shrink(im, 1600).toDataURL('image/jpeg', .85), t); else asIs(t); };
+    im.onerror = function () { URL.revokeObjectURL(u); if (photo) toast('ما قدرنا نفتح الصورة'); else asIs(); }; im.src = u;
   };
   inp.click();
 }
@@ -924,6 +949,7 @@ function openViewer(fid) {
   var a = (S.data.attachments || []).filter(function (x) { return x.fileId === fid; })[0];
   CUR = { fid: fid, name: a ? a.name : 'ملف' };
   document.getElementById('mname').textContent = CUR.name;
+  var ch = document.getElementById('mphoto'), one = a && /^(صنف|جهة)$/.test(a.refType) && can(PHOTO_AREA[a.refType], 1); ch.hidden = !one; if (one) { ch.setAttribute('data-type', a.refType); ch.setAttribute('data-id', a.refId); }
   document.getElementById('mbody').innerHTML = '<div class="muted" style="padding:40px">بيفتح الملف…</div>';
   document.getElementById('modal').classList.add('on');
   if (FILES[fid]) return showFile(FILES[fid]);
@@ -1168,6 +1194,8 @@ document.addEventListener('click', function (e) {
   else if (a === 'sub') { var ls = parseSubs(task(id).subs); var i = Number(v); if (ls[i]) { ls[i].done = !ls[i].done; saveSubs(id, ls); } }
   else if (a === 'view') { openViewer(b.getAttribute('data-fid')); }
   else if (a === 'upload') { pickAndUpload(b.getAttribute('data-type'), id); }
+  else if (a === 'photo') { if (CUR) closeViewer(); pickAndUpload(b.getAttribute('data-type'), id, 1); }
+  else if (a === 'coedit' || a === 'conew') { var fd = document.querySelector('[data-fold="' + (a === 'conew' ? 'conew' : 'b-' + id) + '"]'), up = fd.parentNode.closest('details'); if (up) up.open = true; fd.open = true; fd.scrollIntoView({ block: 'start' }); fd.querySelector('[name=name]').focus({ preventScroll: true }); }
   else if (a === 'dl') { downloadCur(); }
   else if (a === 'close') { closeViewer(); }
   else if (a === 'drop') { call('dropIdea', [id, S.me], 'انستبعدت الفكرة'); }
@@ -1272,7 +1300,7 @@ var setLang;
   /* ----- dictionary: one "Arabic|English" per line ----- */
   var D = Object.create(null);
   ('شركاتي|My companies\nالنظام|System\n' +
-  'كل الشركات|All companies\nإدارة القائمة|Manage the list\nإضافة وحذف الروابط|Add and remove links\nطلبات مفتوحة|Open requests\nصفقات مفتوحة|Open deals\nباقي على الزباين|Customers still owe\nكيف انحسبت؟|How is this calculated?\nحساب الشريك: اللي دفعه من جيبه ناقص اللي قبضه|Partner account: what they paid from their own pocket minus what they received\nشو انباع|What was sold\nشو اشترينا|What we bought\nالدفع والتسليم|Payment and delivery\nإضافي (اختياري)|Extra (optional)\nلسا ما تسلّم|Not delivered yet\n' +
+  'كل الشركات|All companies\nإدارة الشركات|Manage companies\n+ شركة جديدة|+ New company\nشركة جديدة|New company\nعدّل|Edit\nتعديل الشركات: الاسم واللوجو والألوان|Edit companies: name, logo and colours\nحط اللوجو|Add a logo\nعملة الشركة|Company currency\nنفس أقسام وقوائم|Same sections and lists as\nبتبلّش فاضية: بس الأقسام والبنود والأدوار بتنتسخ. بعدها بتغيّر اللي بدك ياه من إعداداتها.|It starts empty: only the sections, categories and roles are copied. Change anything later in its settings.\nافتح الشركة|Create company\nصارت الشركة جاهزة|The company is ready\nاكتب العملة|Write the currency\nاكتب عنوان الصفحة|Write the page address\nغيّر الصورة|Change photo\nبيرفع الصورة…|Uploading photo…\nانحفظت الصورة|Photo saved\nما قدرنا نفتح الصورة|Could not open the photo\nالصورة كبيرة أو نوعها مش مدعوم|The photo is too large or not supported\nإضافة وحذف الروابط|Add and remove links\nطلبات مفتوحة|Open requests\nصفقات مفتوحة|Open deals\nباقي على الزباين|Customers still owe\nكيف انحسبت؟|How is this calculated?\nحساب الشريك: اللي دفعه من جيبه ناقص اللي قبضه|Partner account: what they paid from their own pocket minus what they received\nشو انباع|What was sold\nشو اشترينا|What we bought\nالدفع والتسليم|Payment and delivery\nإضافي (اختياري)|Extra (optional)\nلسا ما تسلّم|Not delivered yet\n' +
   /* sections and frame */
   'الرئيسية|Home\nالمبيعات|Sales\nالمشتريات|Purchases\nالأصناف|Items\nالموردين والزباين|Suppliers and customers\nالمهام|Tasks\nسجل القرارات|Decision log\nالإعدادات|Settings\nالمستخدمين|Users\n' +
   'الرئيسية العامة|All companies home\nحسابي|My account\nالحسابات والصلاحيات|Accounts and permissions\nالصلاحيات|Access\nالموردين|Suppliers\nالقرارات|Decisions\nالمزيد|More\nالمشاريع|Projects\nكل المشاريع|All projects\nالأقسام|Sections\nخروج|Log out\nإغلاق|Close\nالصفحة القديمة|Old page\n' +
@@ -1689,6 +1717,7 @@ var SH_PATH = {
   src_deals: '<path d="M6 3h9l3.500 3.500V21H6Z"/><path d="m9 13.500 2.200 2.200 4-4.500"/>',
   src_money: '<rect x="3.500" y="6" width="17" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>',
   src_contacts: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c2 .7 3.200 2.500 3.500 5.200"/>',
+  camera: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4Z"/><circle cx="12" cy="13" r="3.300"/>',
   more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
   logout: '<path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/>',
   switcher: '<path d="m8 10 4-4 4 4M8 14l4 4 4-4"/>',
@@ -1970,15 +1999,15 @@ function hubTab() {
   var tiles = c.list.map(function (x) {
     var link = x.kind === 'link', mine = x.id === here, d = link ? null : shPeek(x.id);
     var inner = shProjectLogo(x.id, 44, x.name) + '<span class="sh-rt"><b>' + esc(x.name) + '</b><small>' + esc(x.about || '') + '</small></span>' + shIcon(link ? 'out' : 'go') + shWith(d, shStats);
-    return '<div class="sh-tile' + (mine ? ' wide' : '') + '"' + (/^#[0-9a-f]{6}$/i.test(x.color || '') ? ' style="--c:' + x.color + '"' : '') + '>' + (mine ? '<button type="button" class="sh-open" data-act="tab" data-v="overview">' + inner + '</button>' : !link ? '<button type="button" class="sh-open" data-co="' + esc(x.id) + '">' + inner + '</button>' : '<a class="sh-open" href="' + esc(x.url || '#') + '">' + inner + '</a>') + '</div>';
+    return '<div class="sh-tile' + (mine ? ' wide' : '') + '"' + (/^#[0-9a-f]{6}$/i.test(x.color || '') ? ' style="--c:' + x.color + '"' : '') + '>' + (mine ? '<button type="button" class="sh-open" data-act="tab" data-v="overview">' + inner + '</button>' : !link ? '<button type="button" class="sh-open" data-co="' + esc(x.id) + '">' + inner + '</button>' : '<a class="sh-open" href="' + esc(x.url || '#') + '">' + inner + '</a>') + (c.owner ? '<button type="button" class="tbtn sh-edit" data-act="coedit" data-id="' + esc(x.id) + '" aria-label="' + esc(L('عدّل ', 'Edit ') + x.name) + '">عدّل</button>' : '') + '</div>';
   }).join('');
-  return '<div class="sh-hello"><h1>كل الشركات</h1><div class="muted">أهلاً ' + esc(name) + ' · ' + fmtDate(today()) + '</div></div>' +
+  return '<div class="sh-hello' + (c.owner ? ' sh-can' : '') + '"><div><h1>كل الشركات</h1><div class="muted">أهلاً ' + esc(name) + ' · ' + fmtDate(today()) + '</div></div>' + (c.owner ? '<button type="button" class="btn" data-act="conew">+ شركة جديدة</button>' : '') + '</div>' +
     (c.fresh ? '<section class="card pcard pask"><div><b>في حسابات جديدة</b> بتستنى تفتحلها صلاحيات.</div><div><button type="button" class="btn" data-act="tab" data-v="people">شوفهم</button></div></section>' : '') +
     (none ? '<div class="card sh-pad">حسابك جاهز. لما صاحب النظام يفتحلك صلاحية، بتبين شركاتك هون. افتح الصفحة مرة ثانية بعدها.<div style="margin-top:12px"><button type="button" class="btn2" data-act="logout">خروج</button></div></div>' : '') +
     (none && !c.list.length ? '' : '<div class="sh-tiles sh-home">' + tiles + '</div>' + shAttention() +
-    (c.owner ? '<section class="sh-sec sh-manage"><h2>إدارة القائمة</h2><details class="fold" data-fold="hublist"' + (S.open && S.open.hublist ? ' open' : '') + '><summary>إضافة وحذف الروابط</summary><div class="card body"><form data-form="addco" class="form"><label class="f"><span class="lbl">الاسم</span><input class="fld" name="name" required></label><label class="f"><span class="lbl">الرابط</span><input class="fld" name="url" type="url" dir="ltr" placeholder="https://" required></label><div class="end"><button class="btn2" type="submit">+ أضف داشبورد برابط</button></div></form>' +
+    (c.owner ? '<section class="sh-sec sh-manage"><h2>إدارة الشركات</h2>' + newCoFold() + brandsFold() + '<details class="fold" data-fold="hublist"' + (S.open && S.open.hublist ? ' open' : '') + '><summary>إضافة وحذف الروابط</summary><div class="card body"><form data-form="addco" class="form"><label class="f"><span class="lbl">الاسم</span><input class="fld" name="name" required></label><label class="f"><span class="lbl">الرابط</span><input class="fld" name="url" type="url" dir="ltr" placeholder="https://" required></label><div class="end"><button class="btn2" type="submit">+ أضف داشبورد برابط</button></div></form>' +
       (old.length ? '<div class="items">' + old.map(function (x) { return '<div class="item"><span class="txt"><b class="strong">' + esc(x.name) + '</b></span><button type="button" class="tbtn danger" data-act="dropco" data-id="' + esc(x.id) + '" data-v="' + esc(x.name) + '" aria-label="شيل ' + esc(x.name) + ' من القائمة">شيل</button></div>'; }).join('') + '</div>' : '') +
-      '</div></details>' + brandsFold() + '<p class="muted">هالقائمة الكاملة بتبين إلك بس. كل شخص ثاني بيشوف المشاريع اللي هو مشارك فيها.</p></section>' : ''));
+      '</div></details><p class="muted">هالقائمة الكاملة بتبين إلك بس. كل شخص ثاني بيشوف المشاريع اللي هو مشارك فيها.</p></section>' : ''));
 }
 
 /* ---------- حسابي ---------- */
@@ -2091,7 +2120,7 @@ function summary() {
 }
 function deliverCard() {
   var l = S.data.deliver || []; if (!l.length) return '';
-  return listCard('لازم يتسلّم', '<div class="items">' + l.map(function (x) { return '<div class="item"><span class="txt"><b class="strong">' + money(x.qty) + ' × ' + esc(x.item) + '</b>' + (x.client ? ' لـ ' + esc(x.client) : '') + '</span><button class="btn2" data-act="delivered" data-id="' + x.id + '">تسلّم ✓</button></div>'; }).join('') + '</div>');
+  return listCard('لازم يتسلّم', '<div class="items">' + l.map(function (x) { return '<div class="item">' + itemPic(x.stock || x.item) + '<span class="txt"><b class="strong">' + money(x.qty) + ' × ' + esc(x.item) + '</b>' + (x.client ? ' لـ ' + esc(x.client) : '') + '</span><button class="btn2" data-act="delivered" data-id="' + x.id + '">تسلّم ✓</button></div>'; }).join('') + '</div>');
 }
 function stockCard() {
   var rows = stockRows(); if (!rows.length) return '';
@@ -2101,7 +2130,7 @@ function stockCard() {
     (gaps.length ? '<div class="alert bad"><b>انتبه: الناقص والأرباح مش كاملين</b>' + gaps.map(function (g) { return '<div>' + esc(g) + '</div>'; }).join('') + '</div>' : '') +
     need.map(function (r) { return '<div class="alert"><b>لازم نشتري ' + money(r.need) + ' ' + esc(r.name) + '</b><div class="muted">باقي نسلّم ' + money(r.wait) + ' وموجود ' + money(r.have) + (Number(r.price) ? ' · التكلفة تقريباً ' + money(Math.round(r.need * r.price)) + ' ' + cur() + '' : '') + '</div></div>'; }).join('') +
     rtable(['الصنف', ['موجود هلأ', 's-have'], ['لازم نشتري', 's-need'], ['انشرى', 'num-c'], ['انباع', 'num-c'], ['تسلّم', 'num-c'], ['باقي نسلّمه', 'num-c']],
-      rows.map(function (r) { return '<tr>' + tc('', '<span class="strong">' + esc(r.name) + '</span>' + (r.adj ? '<span class="sub">تعديل جرد ' + signed(r.adj) + '</span>' : ''), 'ttl') + big('موجود هلأ', r.have, 's-have') + big('لازم نشتري', r.need, 's-need') + num('انشرى', r.bought) + num('انباع', r.sold) + num('تسلّم', r.given) + num('باقي نسلّمه', r.wait) + '</tr>'; }).join(''), 'stk'));
+      rows.map(function (r) { return '<tr>' + tc('', withPic(itemPic(r.name), '<span class="strong">' + esc(r.name) + '</span>' + (r.adj ? '<span class="sub">تعديل جرد ' + signed(r.adj) + '</span>' : '')), 'ttl') + big('موجود هلأ', r.have, 's-have') + big('لازم نشتري', r.need, 's-need') + num('انشرى', r.bought) + num('انباع', r.sold) + num('تسلّم', r.given) + num('باقي نسلّمه', r.wait) + '</tr>'; }).join(''), 'stk'));
 }
 function months() {
   var m = {};
@@ -2244,7 +2273,7 @@ function salesTab() {
       fin('الوصف', 'desc', '')) + '<div class="end"><button class="btn" type="submit">+ سجّل مبيعة</button></div></form>';
   var rows = list.length ? newest(list).map(function (x) {
     var late = x.delivered === 'لسا', key = 's' + x.id, on = x.date ? esc(String(x.date).slice(0, 10)) : 'لسا';
-    return trow(key, tc('', '<span class="strong">' + esc(x.item) + '</span>' + phoneLine([esc(x.client), x.date ? esc(fmtDate(x.date)) : 'لسا']) + (x.desc ? '<span class="sub">' + esc(x.desc) + '</span>' : '') + (x.notes ? '<span class="sub">' + esc(x.notes) + '</span>' : '') + docNo(x, 1), 'ttl') +
+    return trow(key, tc('', withPic(itemPic(x.stock || x.item), '<span class="strong">' + esc(x.item) + '</span>' + phoneLine([esc(x.client), x.date ? esc(fmtDate(x.date)) : 'لسا']) + (x.desc ? '<span class="sub">' + esc(x.desc) + '</span>' : '') + (x.notes ? '<span class="sub">' + esc(x.notes) + '</span>' : '') + docNo(x, 1)), 'ttl') +
       tc('التاريخ', on, 'nw det') + tc('العميل', esc(x.client) || '—', 'det') + tc('الكمية', esc(x.qty) || '—', 'det') + tc('المبلغ', money(x.amount) + fxSub(x), 'nw amt') +
       tc('التسليم', late ? '<span class="chip c-doing">لسا ما تسلّم</span>' : '<span class="fine">تسلّم</span>', 'st') +
       tc('الدفع', x.left ? payLeft(x) + dueTag(x) : '<span class="fine">' + esc(x.paid) + '</span>', 'st') + tc('طريقة الدفع', x.method ? esc(x.method) : '—', 'det only') +
@@ -2279,7 +2308,7 @@ function expensesTab() {
   var list = S.data.expenses, t = totals();
   var rows = list.length ? newest(list).map(function (x) {
     var key = 'e' + x.id;
-    return trow(key, tc('', '<span class="strong">' + esc(x.item || x.desc) + '</span>' + phoneLine([esc(x.supplier || x.cat), x.date ? esc(fmtDate(x.date)) : 'لسا']) + (x.item && x.desc ? '<span class="sub">' + esc(x.desc) + '</span>' : '') + docNo(x, 1), 'ttl') +
+    return trow(key, tc('', withPic(itemPic(x.item), '<span class="strong">' + esc(x.item || x.desc) + '</span>' + phoneLine([esc(x.supplier || x.cat), x.date ? esc(fmtDate(x.date)) : 'لسا']) + (x.item && x.desc ? '<span class="sub">' + esc(x.desc) + '</span>' : '') + docNo(x, 1)), 'ttl') +
       tc('التاريخ', x.date ? esc(String(x.date).slice(0, 10)) : 'لسا', 'nw det') + tc('البند', esc(x.cat), 'det') + tc('المورد', esc(x.supplier || '—'), 'det') + tc('العدد', x.qty ? esc(x.qty) + (x.price ? ' × ' + money(x.price) : '') : '—', 'nw det') +
       tc('المجموع', money(x.amount) + fxSub(x), 'nw amt') + tc('مين دفع', esc(x.paidBy), 'det') + tc('الدفع', x.left ? payLeft(x) + dueTag(x) : '<span class="fine">مدفوع</span>', 'st') + moreCell(key, x.item || x.desc, payBtn('exp', x) + rowActs('delexp', x.id)));
   }).join('') : emptyRow(9, 'لسا ما في مشتريات مسجّلة.');
@@ -2321,7 +2350,7 @@ function itemEditCard() {
     '<div class="end"><button class="btn" type="submit">حفظ</button><button class="btn2" type="button" data-act="itemedit">إلغاء</button></div></form>';
 }
 function countForm(i) { return isGoods(i.cat) ? '<form data-form="count" data-id="' + esc(i.id) + '" class="count"><input class="fld" name="count" aria-label="الموجود فعلياً من ' + esc(i.name) + '" type="number" min="0" step="any" required><button class="btn2" type="submit">حفظ</button></form>' : ''; }
-function itemName(i) { return '<span class="strong">' + esc(i.name) + '</span>' + (i.notes ? '<span class="sub">' + esc(i.notes) + '</span>' : ''); }
+function itemName(i, more) { return withPic(pic('صنف', i.id, i.name), '<span class="strong">' + esc(i.name) + '</span>' + (i.notes ? '<span class="sub">' + esc(i.notes) + '</span>' : '') + (more || '')); }
 function shortItems() {
   var l = S.data.items || [];
   return listCard('الأصناف', rtable(['الصنف', 'البند', 'جرد: الموجود فعلياً', ''], l.length ? l.map(function (i) {
@@ -2337,7 +2366,7 @@ function itemsTab() {
   if (!cost) return top + shortItems();
   var rows = list.length ? list.map(function (i) {
     var b = S.data.expenses.filter(function (x) { return x.item === i.name; }), q = b.reduce(function (n, x) { return n + (Number(x.qty) || 0); }, 0), a = sum(b), c = countForm(i);
-    return trow('i' + i.id, tc('', itemName(i) + phoneLine([esc(i.cat)]), 'ttl') + tc('البند', esc(i.cat), 'det') +
+    return trow('i' + i.id, tc('', itemName(i, phoneLine([esc(i.cat)])), 'ttl') + tc('البند', esc(i.cat), 'det') +
       tc('السعر المسجّل', (i.price ? money(i.price) : '—') + parsePrices(i).map(function (p) { return '<span class="sub">' + esc(p.kind) + (p.label ? ' · ' + esc(p.label) : '') + ': ' + money(p.price) + '</span>'; }).join(''), 'amt') +
       tc('العدد اللي اشتريناه', money(q), 'num-c det') + tc('متوسط السعر', q ? money(Math.round(a / q * 100) / 100) : '—', 'num-c det') + tc('المجموع', money(a), 'num-c det') +
       tc('جرد: الموجود فعلياً', c, c ? 'det' : 'nil') +
@@ -2359,7 +2388,7 @@ function phoneOnly(t) { return '<span class="ponly">' + t + ' </span>'; }
 function customersCard() {
   var rows = S.data.customers.map(function (c) {
     var l = S.data.sales.filter(function (x) { return x.client === c.name; }), left = total(l, 'left');
-    return trow('c' + c.id, tc('', '<span class="strong">' + esc(c.name) + '</span>', 'ttl') + tc('اشترى', can('sales') ? money(sum(l)) : '—', 'amt') + tc('باقي عليه', left ? '<span class="chip c-late">' + phoneOnly('باقي عليه') + money(left) + '</span>' : '—', 'st') +
+    return trow('c' + c.id, tc('', withPic(pic('جهة', c.id, c.name), '<span class="strong">' + esc(c.name) + '</span>'), 'ttl') + tc('اشترى', can('sales') ? money(sum(l)) : '—', 'amt') + tc('باقي عليه', left ? '<span class="chip c-late">' + phoneOnly('باقي عليه') + money(left) + '</span>' : '—', 'st') +
       tc('التلفون', '<span dir="ltr">' + esc(c.phone || '—') + '</span>', 'det') + tc('ملاحظات', esc(c.notes), c.notes ? 'det' : 'nil') + cBtns(c, l.length));
   }).join('') || emptyRow(6, 'الزبون بينضاف لحاله مع أول مبيعة.');
   return listCard('الزباين', rtable(['الزبون', ['اشترى', 'amt'], 'باقي عليه', 'التلفون', 'ملاحظات', ''], rows));
@@ -2371,7 +2400,7 @@ function suppliersTab() {
   var list = S.data.suppliers.slice().sort(function (a, b) { return (spent[b.name] || 0) - (spent[a.name] || 0); });
   var form = '<form data-form="sup" class="form">' + fin('مورد جديد', 'name', ' required', 'w2') + fin('شو منشتري منه', 'item', '', 'w2') + fin('ملاحظات', 'notes', '', 'full') + '<div class="end"><button class="btn" type="submit">+ أضف مورد</button></div></form>';
   var rows = list.map(function (s) {
-    return trow('c' + s.id, tc('', '<span class="strong">' + esc(s.name) + '</span>' + phoneLine([esc(s.item)]), 'ttl') + tc('المنتج', esc(s.item) || '—', 'det') + tc('اشترينا منه', spent[s.name] ? money(Math.round(spent[s.name] * 100) / 100) : '—', 'amt') +
+    return trow('c' + s.id, tc('', withPic(pic('جهة', s.id, s.name), '<span class="strong">' + esc(s.name) + '</span>' + phoneLine([esc(s.item)])), 'ttl') + tc('المنتج', esc(s.item) || '—', 'det') + tc('اشترينا منه', spent[s.name] ? money(Math.round(spent[s.name] * 100) / 100) : '—', 'amt') +
       tc('الحالة', s.status === BUY_FROM ? '<span class="fine">' + esc(s.status) + '</span>' : '<span class="chip c-owner">' + esc(s.status) + '</span>', 'st') + tc('السعر', esc(s.price || '—'), 'det') + tc('أقل كمية', esc(s.moq || '—'), 'det') +
       tc('ملاحظات', esc(s.notes), s.notes ? 'det' : 'nil') + cBtns(s, spent[s.name]));
   }).join('') || emptyRow(8, 'لسا ما في موردين.');
@@ -2544,12 +2573,15 @@ function r4(n) { return Math.round(n * 1e4) / 1e4; }
 /* شكل الشركة: الاسم واللون واللوجو */
 function brandForm(c) {
   var col = function (name, label, v) { return '<label class="f"><span class="lbl">' + label + '</span><input type="color" class="fld scolor" name="' + name + '" value="' + esc(v || '#4a5260') + '"></label>'; };
-  return '<form class="sbrand" data-sform="brand" data-id="' + esc(c.id) + '"><div class="slogo">' + projectLogo(c.id, 72, c.name) + '<label class="btn2">غيّر اللوجو<input type="file" accept="image/png,image/jpeg,image/webp" data-slogo class="sr"></label></div>' +
-    fin('الاسم', 'name', 'required maxlength="60" value="' + esc(c.name) + '"', 'w2') + fin('وصف قصير', 'about', 'maxlength="80" value="' + esc(c.about) + '"', 'w2') + fin('عنوان الصفحة بعد /', 'slug', 'dir="ltr" maxlength="31" autocapitalize="off" spellcheck="false" value="' + esc(c.slug) + '"', 'w2') + col('color', 'اللون', c.color) + col('accent', 'لون الأزرار', c.accent || c.color) + '<div class="row"><button class="btn" type="submit">احفظ</button></div></form>';
+  return '<form class="sbrand" data-sform="' + (c.id ? 'brand' : 'newco') + '" data-id="' + esc(c.id) + '"><div class="slogo">' + projectLogo(c.id, 72, c.name) + '<label class="btn2">' + (c.id ? 'غيّر اللوجو' : 'حط اللوجو') + '<input type="file" accept="image/png,image/jpeg,image/webp" data-slogo class="sr"></label></div>' +
+    fin('الاسم', 'name', 'required maxlength="60" value="' + esc(c.name) + '"', 'w2') + fin('وصف قصير', 'about', 'maxlength="80" value="' + esc(c.about) + '"', 'w2') + fin('عنوان الصفحة بعد /', 'slug', (c.id ? '' : 'required placeholder="my-company" ') + 'dir="ltr" maxlength="31" autocapitalize="off" spellcheck="false" value="' + esc(c.slug) + '"', 'w2') + col('color', 'اللون', c.color) + col('accent', 'لون الأزرار', c.accent || c.color) +
+    (c.id ? '' : fin('عملة الشركة', 'currency', 'required maxlength="10"') + fsel('لغة الشاشة', 'lang', '<option value="ar">العربية</option><option value="en">English</option>') + '<div class="w2">' + fsel('نفس أقسام وقوائم', 'from', S.cos.list.filter(function (x) { return x.kind === 'board'; }).map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('')) + '<p class="muted">بتبلّش فاضية: بس الأقسام والبنود والأدوار بتنتسخ. بعدها بتغيّر اللي بدك ياه من إعداداتها.</p></div>') +
+    '<div class="row"><button class="btn" type="submit">' + (c.id ? 'احفظ' : 'افتح الشركة') + '</button></div></form>';
 }
+function newCoFold() { return '<details class="fold" data-fold="conew"' + (S.open && S.open.conew ? ' open' : '') + '><summary>شركة جديدة</summary><div class="card body">' + brandForm({ id: '', name: '', about: '', slug: '', color: '' }) + '</div></details>'; }
 function brandsFold() { // كل المشاريع، من الرئيسية العامة
   var c = S.cos; if (!c || !c.owner) return '';
-  return '<details class="fold" data-fold="brands"' + (S.open && S.open.brands ? ' open' : '') + '><summary>الأسماء واللوجوهات والألوان</summary><div class="card body">' + c.list.map(function (x) { return '<details class="sold" data-fold="b-' + esc(x.id) + '"' + (S.open && S.open['b-' + x.id] ? ' open' : '') + '><summary>' + esc(x.name) + '</summary>' + brandForm(x) + '</details>'; }).join('') + '</div></details>';
+  return '<details class="fold" data-fold="brands"' + (S.open && S.open.brands ? ' open' : '') + '><summary>تعديل الشركات: الاسم واللوجو والألوان</summary><div class="card body">' + c.list.map(function (x) { return '<details class="sold" data-fold="b-' + esc(x.id) + '"' + (S.open && S.open['b-' + x.id] ? ' open' : '') + '><summary>' + esc(x.name) + '</summary>' + brandForm(x) + '</details>'; }).join('') + '</div></details>';
 }
 
 function settingsTab() {
@@ -2603,9 +2635,10 @@ document.addEventListener('submit', function (e) {
   else if (k === 'cat') sCall('saveCategory', [Number(id), v, S.me], 'انحفظ البند');
   else if (k === 'currency') { var ow = curs().filter(function (x) { return x.id === Number(id); })[0]; if (ow && ow.rate && !!ow.inverse === !!Number(v.inverse) && Number(v.rate) === r4(ow.inverse ? 1 / ow.rate : ow.rate)) v.rate = ow.rate; else if (Number(v.inverse) && Number(v.rate) > 0) v.rate = 1 / Number(v.rate); sCall('saveCurrency', [Number(id), v, S.me], 'انحفظت العملة'); }
   else if (k === 'method' || k === 'phase') { v.kind = k; sCall('saveListItem', [Number(id), v, S.me], 'انحفظ'); }
+  else if (k === 'newco') { if (f.sLogo) v.logo = f.sLogo; var nb = f.querySelector('[type=submit]'); nb.disabled = true; api('newCompany', [v], function (r) { S.cos = r; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (x) {} S.people = null; S.open.conew = false; sDone(); toast('صارت الشركة جاهزة'); render(); scrollTo(0, 0); }, function (x) { nb.disabled = false; toast(x.message); }); }
   else if (k === 'brand') { if (f.sLogo) v.logo = f.sLogo; api('saveCompany', [id, v], function (r) { S.cos = r; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (x) {} sDone(); toast('انحفظ الشكل'); render(); }, function (x) { toast(x.message); }); }
 });
-READS.saveCompany = 1;
+READS.saveCompany = READS.newCompany = 1;
 
 /* ---------- أمان الفلوس: أرقام المستندات، الإلغاء مع سبب، المواعيد، العملات ---------- */
 function docOf(kind, id) { return (kind === 'exp' ? S.data.expenses : S.data.sales || []).filter(function (x) { return String(x.id) === String(id); })[0]; }
@@ -2886,7 +2919,7 @@ function srcReqCard(r) {
   if (edit && SRC.open[key]) return '<article class="card src-card editing src-wide"><h3>' + L('تعديل الطلب ', 'Edit request ') + docNo(r) + '</h3>' + srcReqForm(key, r) + '</article>';
   var closed = Number(r.closed), nkey = 'quote:' + r.id + ':0', rkey = 'reply:' + r.id;
   var turn = closed ? '<span class="chip c-owner">' + L('مسكّر', 'Closed') + '</span>' : r.ball ? '<span class="chip ' + (srcIsMe(r.ball) ? 'c-late' : 'c-owner') + '">' + L('الدور عند ', 'Turn: ') + esc(srcPerson(r.ball)) + '</span>' : '';
-  var head = '<span class="src-title"><b class="ttl">' + esc(r.what) + '</b><span class="muted">' + ['<bdi>' + esc(srcClient(r.client)) + '</bdi>', r.qty ? L('الكمية ', 'Qty ') + '<bdi>' + esc(r.qty) + '</bdi>' : ''].filter(Boolean).join(' · ') + '</span></span><span class="row src-tags">' + turn + (r.status && !closed ? '<span class="muted">' + esc(srcName(d.statuses, r.status)) + '</span>' : '') + '</span>';
+  var head = '<span class="src-title withpic">' + pic('طلب', r.id, r.what) + '<span class="src-tt"><b class="ttl">' + esc(r.what) + '</b><span class="muted">' + ['<bdi>' + esc(srcClient(r.client)) + '</bdi>', r.qty ? L('الكمية ', 'Qty ') + '<bdi>' + esc(r.qty) + '</bdi>' : ''].filter(Boolean).join(' · ') + '</span></span></span><span class="row src-tags">' + turn + (r.status && !closed ? '<span class="muted">' + esc(srcName(d.statuses, r.status)) + '</span>' : '') + '</span>';
   var meta = '<div class="src-meta muted">' + docNo(r) + (r.date ? '<span>' + srcDate(r.date) + '</span>' : '') + (quotes.length ? '<span>' + L('عروض الموردين', 'Supplier quotes') + ': ' + quotes.length + '</span>' : '') + '</div>';
   var status = edit ? '<label class="f src-status"><span class="lbl">' + L('الحالة', 'Status') + '</span><select class="fld" id="src-st-' + r.id + '" data-srcset="status" data-id="' + r.id + '">' + srcOpts(d.statuses, r.status, '—') + '</select></label>' : '';
   var links = (r.deals || []).map(function (id) { var x = srcFind(d.deals, id); return x ? srcGo('src_deals', L('الصفقة ', 'Deal ') + '<bdi dir="ltr">' + esc(x.no) + '</bdi>', 'data-srcshow="src-d' + x.id + '"') : ''; }).join('');
@@ -3039,7 +3072,7 @@ function srcDealCard(x) {
   if (price && open && SRC.open[key]) return '<article class="card src-card editing src-wide"><h3>' + L('تعديل ', 'Edit ') + docNo(x) + '</h3>' + (x.state === 'sent' ? '<div class="alert">' + L('العرض انبعت للزبون. أي تغيير بيعمل نسخة جديدة، وبترجع مسودة لتنبعت من جديد.', 'This offer was already sent. A change makes a new version, back as a draft to send again.') + '</div>' : '') + srcDealForm(key, x) + '</article>';
   var req = x.request ? srcFind(d.requests, x.request) : null, m = can('money');
   var due = srcDue(x), what = (x.lines || []).map(function (l) { return esc(l.what || srcKind(l.kind)); });
-  var head = '<span class="src-title"><b class="ttl">' + esc(srcClient(x.client)) + '</b><span class="muted">' + [docNo(x), what[0] ? '<bdi>' + what[0] + '</bdi>' + (what.length > 1 ? ' <bdi dir="ltr">+' + (what.length - 1) + '</bdi>' : '') : ''].filter(Boolean).join(' · ') + '</span></span>' + (m ? '<b class="src-sum">' + srcM(x.total) + '</b>' : '') +
+  var head = '<span class="src-title withpic">' + pic('صفقة', x.id, srcClient(x.client), x.request && photoOf('طلب', x.request)) + '<span class="src-tt"><b class="ttl">' + esc(srcClient(x.client)) + '</b><span class="muted">' + [docNo(x), what[0] ? '<bdi>' + what[0] + '</bdi>' + (what.length > 1 ? ' <bdi dir="ltr">+' + (what.length - 1) + '</bdi>' : '') : ''].filter(Boolean).join(' · ') + '</span></span></span>' + (m ? '<b class="src-sum">' + srcM(x.total) + '</b>' : '') +
     '<span class="row src-tags"><span class="chip ' + (SRC_STATE_CLS[x.state] || 'c-owner') + '">' + esc(srcDealState(x.state)) + '</span>' + (x.step ? '<span class="muted">' + esc(srcName(d.steps, x.step)) + '</span>' : '') + (m && x.state === 'approved' && Number(x.left) > 0 ? '<span class="' + (srcOverdue(x) ? 'src-bad' : 'muted') + '">' + L('باقي ', 'Left ') + srcM(x.left) + '</span>' : '') + '</span>';
   var h = '<div class="src-meta muted">' + (x.date ? '<span>' + srcDate(x.date) + '</span>' : '') + (Number(x.version) > 1 ? '<span>' + L('نسخة ', 'Version ') + esc(x.version) + '</span>' : '') + (req ? '<span>' + L('الطلب', 'Request') + ' <bdi dir="ltr">' + esc(req.no) + '</bdi></span>' : '') + (x.approvedOn ? '<span>' + L('الموافقة', 'Approved') + ' ' + srcDate(x.approvedOn) + ' · ' + esc(x.approvedBy) + (x.approvedNote ? ' · ' + esc(x.approvedNote) : '') + '</span>' : '') + '</div>';
   if (d.steps.length) h += edit ? '<label class="f src-status"><span class="lbl">' + L('المرحلة', 'Step') + '</span><select class="fld" id="src-step-' + x.id + '" data-srcset="step" data-id="' + x.id + '">' + srcOpts(d.steps, x.step, '—') + '</select></label>' : '';
@@ -3190,7 +3223,7 @@ function srcSupForm(key, c) {
 function srcContactRow(prefix, c, extra, form, edit) {
   var key = prefix + ':' + c.id;
   if (edit && SRC.open[key]) return '<div class="item">' + form(key, c) + '</div>';
-  return '<div class="item"><div class="txt"><b class="strong">' + esc(c.name) + '</b>' + (c.phone ? ' <bdi class="muted" dir="ltr">' + esc(c.phone) + '</bdi>' : '') + extra + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>' + (edit ? srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + c.name) + '"', 'tbtn') : '') + '</div>';
+  return '<div class="item">' + pic('جهة', c.id, c.name) + '<div class="txt"><b class="strong">' + esc(c.name) + '</b>' + (c.phone ? ' <bdi class="muted" dir="ltr">' + esc(c.phone) + '</bdi>' : '') + extra + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>' + (edit ? srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + c.name) + '"', 'tbtn') : '') + '</div>';
 }
 function srcContactsTab() {
   srcSettle();
