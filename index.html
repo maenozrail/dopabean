@@ -756,7 +756,7 @@ var API_URL = /\.github\.io$/.test(location.hostname) ? 'https://dopabean.fast-b
 // بينحفظ على الجهاز رمز دخول، مش كلمة السر
 var TOK_AT = 'hb_login', TOK = ''; try { TOK = localStorage.getItem(TOK_AT) || ''; } catch (e) {}
 function setTok(t) { TOK = t || ''; try { if (t) localStorage.setItem(TOK_AT, t); else localStorage.removeItem(TOK_AT); } catch (e) {} }
-var HUBS = { companies: 1, people: 1, makePass: 1, dropPass: 1, setAccess: 1, setOn: 1, addCompany: 1, saveCompany: 1, newCompany: 1, dropCompany: 1, login: 1, setup: 1, accept: 1, info: 1, inviteInfo: 1, forgot: 1, recover: 1, recovery: 1, password: 1, logout: 1, mailCode: 1, reset: 1, setEmail: 1, confirmEmail: 1 };
+var HUBS = { companies: 1, people: 1, makePass: 1, dropPass: 1, setAccess: 1, setOn: 1, addCompany: 1, saveCompany: 1, newCompany: 1, dropCompany: 1, login: 1, setup: 1, accept: 1, info: 1, inviteInfo: 1, forgot: 1, recover: 1, recovery: 1, password: 1, logout: 1, mailCode: 1, reset: 1, setEmail: 1, confirmEmail: 1, assistant: 1 };
 // كل شركة إلها عنوان: /slug من بياناتها، و/app للصفحة العامة. WANT = العنوان اللي انفتح ولسا ما وصلناه
 function pathSlug() { var p = API_URL === '/' ? location.pathname.replace(/^\/|\/$/g, '') : ''; return p === 'app' ? '' : p; }
 var WANT = pathSlug();
@@ -808,7 +808,7 @@ function doLogin(mode, v, f) {
 }
 function logout() { setCo(''); try { localStorage.removeItem('hb_home'); localStorage.removeItem('hb_cos'); } catch (e) {} api('logout', [], function () {}, function () {}); setTok(''); askPass('طلعت من حسابك'); }
 // كل الداشبوردات اللي إلك دخول عليها
-function getCos() { api('companies', [], function (r) { S.cos = r; if (S.tab !== 'people') S.people = null; if (!wanted(r.list) && S.noacc && coNext(r)) return; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (e) {} var many = r.list.length > 1; try { localStorage.setItem('hb_home', many ? '1' : ''); } catch (e) {} if (goWanted(r)) return; if (S.land && many) S.tab = 'hub'; else if (!many && !r.owner && S.tab === 'hub') S.tab = 'overview'; S.land = false; if (!busy()) render(); else S.pending = true; }, function () { S.land = false; }); }
+function getCos() { api('companies', [], function (r) { S.cos = r; S.cosNew = true; if (S.tab !== 'people') S.people = null; if (!wanted(r.list) && S.noacc && coNext(r)) return; try { localStorage.setItem('hb_cos', JSON.stringify(r)); } catch (e) {} var many = r.list.length > 1; try { localStorage.setItem('hb_home', many ? '1' : ''); } catch (e) {} if (goWanted(r)) return; if (S.land && many) S.tab = 'hub'; else if (!many && !r.owner && S.tab === 'hub') S.tab = 'overview'; S.land = false; if (!busy()) render(); else S.pending = true; }, function () { S.land = false; }); }
 // فتح شركة ثانية بنفس الصفحة
 function setCo(c) { CO = c || ''; STORE = coStore(CO); try { if (CO) localStorage.setItem('hb_co', CO); else localStorage.removeItem('hb_co'); } catch (e) {} }
 function openCo(c, tab) {
@@ -854,7 +854,7 @@ function call(fn, args, msg) {
     function (e) { document.getElementById('sync').textContent = 'صار خطأ بالحفظ'; toast('ما انحفظ: ' + (e && e.message || e)); if (S.data) S.data.ver = 0; load(); });
 }
 function load() {
-  api('getData', S.data && S.data.ver ? [S.data.ver] : [], function (d) { if (d.same) { S.stale = false; var f0 = (S.data.sync || {}).failing; S.data.sync = d.sync; if (S.waiting || !f0 !== !d.sync.failing) { if (busy()) S.pending = true; else render(); } document.getElementById('sync').textContent = 'محدّث'; if (!S.cos) getCos(); runWaiting(); return; } var was = S.locked; S.locked = false; S.data = d; S.noacc = false; if (!S.cos) getCos(); document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); if (!was && busy()) S.pending = true; else render(); runWaiting(); },
+  api('getData', S.data && S.data.ver ? [S.data.ver] : [], function (d) { if (d.same) { S.stale = false; var f0 = (S.data.sync || {}).failing; S.data.sync = d.sync; if (S.waiting || !f0 !== !d.sync.failing) { if (busy()) S.pending = true; else render(); } document.getElementById('sync').textContent = 'محدّث'; if (!S.cos || !S.cosNew) getCos(); runWaiting(); return; } var was = S.locked; S.locked = false; S.data = d; S.noacc = false; if (!S.cos || !S.cosNew) getCos(); document.getElementById('sync').textContent = 'محدّث · ' + d.now.slice(11); if (!was && busy()) S.pending = true; else render(); runWaiting(); },
     function (e) {
       if (S.data) { document.getElementById('sync').textContent = 'ما قدرنا نحدّث · نسخة ' + S.data.now; if (S.waiting) { S.waiting = null; toast('ما في اتصال، جرّب كمان شوي'); } return; }
       document.getElementById('app').innerHTML = '<div class="card" style="padding:16px">ما قدرنا نقرأ البيانات: ' + esc(e && e.message || e) + '</div>'; });
@@ -1154,6 +1154,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'invite') { var us = S.team.users.filter(function (x) { return x.name === id; })[0], rs = b.closest('.trow').querySelector('[data-urole]'); if (!us.username || confirm('تعمل رابط كلمة سر جديدة لـ ' + id + '؟')) teamCall('invite', [{ person: id, role: rs && rs.value }]); }
   else if (a === 'useroff') { if (confirm('توقف حساب ' + id + '؟ بيطلع من كل أجهزته هلأ.')) teamCall('setUser', [id, { active: 0 }], 'انوقف'); }
   else if (a === 'useron') { teamCall('setUser', [id, { active: 1 }], 'رجع شغّال'); }
+  else if (a === 'bot') { if (v === 'off' || !(BOT && BOT.on) || confirm(L('المفتاح القديم بيوقف. تكمّل؟', 'The old key stops working. Continue?'))) botCall(v); }
   else if (a === 'copylink') { var il = document.getElementById('invlink'); il.select(); if (navigator.clipboard) navigator.clipboard.writeText(il.value).then(function () { toast('انتسخ'); }, function () { toast('اضغط مطوّل وانسخه'); }); }
   else if (a === 'hidelink') { S.link = null; render(); }
   else if (a === 'dropco') { if (confirm('تشيل «' + v + '» من القائمة؟ الداشبورد نفسها ما بتنحذف.')) api('dropCompany', [id], function (r) { S.cos = r; render(); }, function (e) { toast(e.message); }); }
@@ -1997,12 +1998,23 @@ function hubTab() {
 }
 
 /* ---------- حسابي ---------- */
+/** The key the owner's AI assistant (claude.ai) works with. Shown once, right after it is made */
+var BOT = null;
+function botCall(op) { api('assistant', [op], function (r) { BOT = r; render(); if (op) toast(op === 'new' ? L('المفتاح جاهز', 'The key is ready') : L('انوقف', 'Stopped')); }, function (e) { if (op) toast(e.message); }); }
+function botCard() {
+  var b = BOT, day = function (v) { return '<bdi dir="ltr">' + esc(v.slice(0, 10)) + '</bdi>'; }; if (!b) { b = BOT = {}; botCall(); }
+  return '<section class="card login" data-bot><h2>' + L('مساعد ذكي', 'AI assistant') + '</h2><div class="muted">' + L('مفتاح واحد لكل شركاتك. بيخلّي Claude يشوف كل إشي، ويسجّل باسمك مبيعات ومشتريات ومصاريف ودفعات ومهام وطلبات. ما بيقدر يعدّل أو يلغي، ولا يغيّر النسب أو الإعدادات.', 'One key for all your companies. Lets Claude see everything and, in your name, record sales, purchases, expenses, payments, tasks and requests. It cannot edit or void, nor change percentages or settings.') + '</div>' +
+    (b.key ? '<div class="strong">' + L('انسخه هلأ، ما بيظهر مرة ثانية. لا تبعته لحدا.', 'Copy it now, it is not shown again. Do not send it to anyone.') + '</div><div class="row" style="flex-wrap:nowrap"><input class="fld" id="invlink" readonly dir="ltr" value="' + esc(b.key) + '" aria-label="' + L('المفتاح', 'Key') + '" style="min-width:0"><button type="button" class="btn" data-act="copylink">' + L('انسخ', 'Copy') + '</button></div>' : '') +
+    '<div>' + L('العنوان: ', 'Address: ') + '<bdi dir="ltr">' + esc(location.origin) + '/mcp</bdi></div><div class="lbl">' + (b.on ? L('شغّال من ', 'On since ') + day(b.made) + ' · ' + (b.used ? L('آخر استعمال ', 'last used ') + day(b.used) : L('لسا ما انستعمل', 'not used yet')) : L('مش مربوط', 'Not connected')) + '</div>' +
+    '<div class="row"><button type="button" class="btn2" data-act="bot" data-v="new">' + (b.on ? L('مفتاح جديد', 'New key') : L('اعمل مفتاح', 'Make a key')) + '</button>' + (b.on ? '<button type="button" class="tbtn danger" data-act="bot" data-v="off">' + L('وقّفه', 'Stop it') + '</button>' : '') + '</div></section>';
+}
 function accountTab() {
   var m = S.data.me;
   return '<div class="sh-account"><div class="card sh-pad sh-profile">' + shLetter(m.name, 56) + '<div class="sh-rt"><h1>حسابي</h1><div class="muted">' + esc(m.name) + ' · <span dir="ltr">' + esc(m.username) + '</span> · ' + (m.owner ? 'صاحب النظام' : esc(m.role)) + '</div></div></div>' +
     '<form data-form="mypass" class="card login"><h2>تغيير كلمة السر</h2><input type="text" autocomplete="username" value="' + esc(m.username) + '" hidden readonly>' +
     '<label class="f"><span class="lbl">كلمة السر الحالية</span><input class="fld" name="old" type="password" autocomplete="current-password" dir="ltr" required></label><label class="f"><span class="lbl">كلمة السر الجديدة (8 أحرف أو أكثر)</span><input class="fld" name="pass" type="password" autocomplete="new-password" dir="ltr" required></label><label class="f"><span class="lbl">الجديدة مرة ثانية</span><input class="fld" name="pass2" type="password" autocomplete="new-password" dir="ltr" required></label>' +
     '<button class="btn" type="submit">غيّر كلمة السر</button><div class="lbl">بعد التغيير، أي جهاز ثاني فاتح حسابك بيطلع منه.</div></form>' +
+    (m.owner ? botCard() : '') +
     '<button type="button" class="sh-logout" data-act="logout">' + shIcon('logout') + '<span>خروج من هالجهاز</span></button></div>';
 }
 
@@ -2991,22 +3003,13 @@ function srcAccountForm(key, a) {
   var s = srcState(key, function () { return a ? { name: a.name, person: a.person } : { name: '', person: '' }; });
   return srcForm('account', key, a ? a.id : 0, srcIn(key, 'name', L('اسم الحساب', 'Account name'), s.name, 'text', 'full', 'required maxlength="60"') + srcSel(key, 'person', L('حساب مين', 'Whose account'), srcNameOpts(S.data.people, s.person, L('مش لحدا لحاله', "Nobody's own")), 'full') + srcEnd(L('احفظ الحساب', 'Save account'), key));
 }
-/** The key an AI assistant (claude.ai) works with. Shown once, right after it is made */
-function srcBot(op) { api('assistant', [op], function (r) { r.co = CO; SRC.bot = r; render(); if (op) toast(op === 'new' ? L('المفتاح جاهز', 'The key is ready') : L('انوقف', 'Stopped')); }, function (e) { if (op) toast(e.message); }); }
-function srcBotCard() {
-  var b = SRC.bot; if (!b || b.co !== CO) { b = SRC.bot = { co: CO }; srcBot(); }
-  return (b.key ? '<div class="muted">' + L('انسخه هلأ، ما بيظهر مرة ثانية. لا تبعته لحدا.', 'Copy it now, it is not shown again. Do not send it to anyone.') + '</div><div class="row" style="flex-wrap:nowrap"><input class="fld" id="invlink" readonly dir="ltr" value="' + esc(b.key) + '" aria-label="' + L('المفتاح', 'Key') + '" style="min-width:0"><button type="button" class="btn" data-act="copylink">' + L('انسخ', 'Copy') + '</button></div>' : '') +
-    '<div><b class="strong">' + L('العنوان: ', 'Address: ') + '</b><bdi dir="ltr">' + esc(location.origin) + '/mcp</bdi></div><div class="muted">' + (b.on ? L('شغّال من ', 'On since ') + srcDate(srcD10(b.made)) + ' · ' + (b.used ? L('آخر استعمال ', 'last used ') + srcDate(srcD10(b.used)) : L('لسا ما انستعمل', 'not used yet')) : L('مش مربوط', 'Not connected')) + '</div>' +
-    '<div class="src-acts">' + srcBtn('bot', b.on ? L('مفتاح جديد', 'New key') : L('اعمل مفتاح', 'Make a key'), 'data-v="new"') + (b.on ? srcBtn('bot', L('وقّفه', 'Stop it'), 'data-v="off"', 'tbtn danger') : '') + '</div>';
-}
 function srcSettings() {
   srcSettle();
   if (!srcOwner()) return '';
   var d = srcData(), s = srcState('agent', function () { return { agent: d.agent }; }), card = function (title, sub, body) { return '<section class="card sec"><div class="shead"><h2>' + title + '</h2><p class="muted">' + sub + '</p></div>' + body + '</section>'; };
   return '<div class="src"><div class="src-grid">' + card(L('مسؤول التوريد', 'Sourcing agent'), L('هالشخص بيقدر يدعي موظفينه. هو وهم بيشوفوا العمولات، بس ما بيشوفوا شو الزبون دفعلك ولا الإعدادات.', 'This person can invite their own staff. They see the commissions, but not what clients paid you, nor the settings.'), srcForm('agent', 'agent', 0, srcSel('agent', 'agent', L('مين', 'Who'), srcNameOpts(S.data.people, s.agent, L('اختار…', 'Choose…')), 'full', 'required') + srcEnd(L('احفظ', 'Save'), ''))) +
     card(L('الحسابات', 'Accounts'), L('لوين بتندفع المصاري.', 'Where money is paid to.'), '<div class="items">' + d.accounts.map(function (a) { var key = 'account:' + a.id; return SRC.open[key] ? '<div class="item">' + srcAccountForm(key, a) + '</div>' : '<div class="item"><span class="txt"><b class="strong">' + esc(a.name) + '</b><span class="sub">' + esc(a.person) + '</span></span>' + srcBtn('open', L('عدّل', 'Edit'), srcKeyAttr(key) + ' aria-label="' + esc(L('عدّل ', 'Edit ') + a.name) + '"', 'tbtn') + '</div>'; }).join('') + '</div>' +
-      (SRC.open['account:0'] ? srcAccountForm('account:0') : '<div>' + srcBtn('open', L('+ حساب', '+ Account'), srcKeyAttr('account:0')) + '</div>')) +
-    card(L('مساعد ذكي', 'AI assistant'), L('بيخلّي Claude يشوف الطلبات ويبعت طلب، يختار خيار، يعمل أوردر ويسجّل دفعة باسمك. ما بيقدر يغيّر العمولات أو الإعدادات أو يلغي إشي.', 'Lets Claude see the requests and, in your name, send a request, choose an option, make an order and record a payment. It cannot change commissions or settings, or void anything.'), srcBotCard()) + '</div></div>';
+      (SRC.open['account:0'] ? srcAccountForm('account:0') : '<div>' + srcBtn('open', L('+ حساب', '+ Account'), srcKeyAttr('account:0')) + '</div>')) + '</div></div>';
 }
 
 /* ================= events ================= */
@@ -3049,7 +3052,6 @@ document.addEventListener('click', function (e) {
     render();
   }
   else if (a === 'choose') srcCall('chooseQuote', [id, Number(v)], L('انحفظ الاختيار', 'Choice saved'));
-  else if (a === 'bot') { if (v === 'off' || !(SRC.bot && SRC.bot.on)) srcBot(v); else if (confirm(L('المفتاح القديم بيوقف. تكمّل؟', 'The old key stops working. Continue?'))) srcBot(v); }
   else if (a === 'state') srcCall('setDealState', [id, v], L('انحفظ', 'Saved'));
   else if (a === 'void' && !srcStale()) {
     var fn = b.getAttribute('data-fn');
